@@ -203,6 +203,7 @@
   /* ---------- Menu and settings import/export ---------- */
   .header-brand{display:flex;align-items:center;gap:12px;min-width:0}
   header #menuBtn{display:grid;place-items:center;width:36px;height:36px;padding:0;flex:0 0 auto;border-radius:2px}
+  header .brand-logo{display:block;width:36px;height:36px;flex:0 0 auto;border-radius:2px;object-fit:cover}
   #menuBtn svg{width:21px;height:21px}
   header #menuBtn[aria-expanded="true"]{background:rgba(255,255,255,.25)}
   header .top-actions{margin-left:auto;justify-content:flex-end}
@@ -233,7 +234,9 @@
   .app-menu{width:238px;max-height:calc(100vh - 70px);overflow-y:auto}
   .app-menu .menu-divider{height:1px;background:var(--line);margin:5px 4px}
   .app-menu .menu-key{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted)}
-  .app-menu .menu-dice{display:flex;width:17px;height:17px;flex:0 0 auto}
+  .preview-foot #randomBtn{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;flex:0 0 auto;width:36px;min-height:36px;padding:0;margin-left:auto;line-height:0;box-sizing:border-box}
+  .preview-foot .count{flex:1 0 100%;margin-left:0}
+  .preview-foot .count:empty{display:none}
   .app-menu button:disabled{opacity:.4;cursor:default;background:transparent}
   .app-menu .theme-switch{position:relative;display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:8px 10px;border-radius:2px;color:var(--ink);font-size:13px;font-weight:500}
   .app-menu .theme-switch:hover{background:var(--accent-soft)}
@@ -290,12 +293,66 @@
   .trim-bar button.btn-ghost{padding:4px 10px;font-size:12px;border-radius:2px}
   .link-btn{background:none;border:none;padding:0;color:var(--accent-dark);text-decoration:underline;font-size:12px;font-weight:600}
   body.dark .link-btn{color:#c5d0da}
+  /* ---------- Avoid row ---------- */
+  .avoid-row{min-width:0}
+  .avoid-row .avoid-sec{grid-column:auto}
+  body.intro .avoid-hr,body.intro #avoidGroupCol,body.intro #avoidBox{display:none !important}
+  .avoid-sec.avoid-locked{box-shadow:0 0 0 2px #a86666}
+  .avoid-sec.avoid-locked .shuffle,.avoid-sec.avoid-locked .avoid-add,.avoid-sec.avoid-locked .av,.avoid-sec.avoid-locked .av input{opacity:.55;pointer-events:none}
+
+  /* ---------- Desktop sticky prompt column ---------- */
+  @media (min-width:981px) and (min-height:560px){
+    .right-col{top:16px;height:calc(100vh - 38px);max-height:calc(100vh - 38px);display:flex;flex-direction:column;overflow:visible}
+    .right-col .preview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+    .preview > h2,.preview > .plat-row,.preview > .hint,.preview > .preview-foot{flex:0 0 auto}
+    .preview #out,.preview .summary-out{flex:1 1 auto;min-height:48px;max-height:none;overflow:auto}
+    .right-col > #clearBtn{flex:0 0 auto}
+  }
+
+  /* ---------- Phone layout ---------- */
+  .mobile-bar,.sheet-close,.sheet-backdrop{display:none}
+  .lbl-short{display:none}
+  @media (max-width:760px){
+    .lbl-full{display:none}.lbl-short{display:inline}
+    main{padding:14px 12px 96px;gap:16px}
+    .sections-wrap{display:flex;flex-direction:column;gap:10px}
+    .sections-wrap > .grp-col{flex-direction:row;justify-content:flex-start;align-items:center;gap:4px;padding:0 2px}
+    .sections-wrap > .grp-col .grp-lock,.sections-wrap > .grp-col .grp-rand,.sections-wrap > .grp-col .grp-clear{width:42px;height:42px}
+    .sections-wrap > .grp-col .grp-ic{padding:0 6px 0 2px}
+    .sections-wrap > .grp-col .grp-ic svg{width:22px;height:22px}
+    .sections-wrap > .grp-col button svg{width:20px;height:20px}
+    hr.divider.grp-hr{margin:6px 0}
+    #topSections{grid-template-columns:1fr}
+    .sections-wrap > .sections,.sections-wrap > .avoid-row,.sections-wrap > hr.grp-hr{width:100%}
+    body.intro #topSections{width:100%}
+    body.intro #topSections .section[data-sec="image_type"]{left:0;width:min(380px,100%)}
+    body.intro .intro-hint{text-align:center}
+    .right-col{display:none}
+    body.sheet-open{overflow:hidden}
+    body.sheet-open .right-col{display:flex;flex-direction:column;position:fixed;z-index:80;left:0;right:0;bottom:0;top:7vh;height:auto;max-height:none;overflow:hidden;background:var(--bg);border-radius:16px 16px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);gap:10px}
+    body.sheet-open .right-col .preview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+    body.sheet-open .preview #out,body.sheet-open .preview .summary-out{flex:1 1 auto;min-height:60px;max-height:none;overflow:auto}
+    .sheet-backdrop{display:block;position:fixed;inset:0;z-index:70;background:rgba(10,12,15,.55)}
+    .sheet-backdrop[hidden]{display:none}
+    .sheet-close{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;border:none;font-size:22px;line-height:1}
+    .preview h2{align-items:center;flex-wrap:wrap}
+    .preview-tabs .tab{min-height:40px;padding:6px 12px;font-size:12px}
+    .plat-row select{min-width:0;flex:1 1 160px;min-height:42px}
+    .preview-foot button{min-height:42px}
+    .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+    body.sheet-open .mobile-bar{display:none}
+    .mobile-bar button{min-height:44px;flex:1 1 auto}
+    .mobile-bar #mobileDice{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center}
+    .mobile-bar #mobileDice svg{width:20px;height:20px}
+    .toast{bottom:84px}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="header-brand">
     <button type="button" class="btn-light" id="menuBtn" data-tooltip="Menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <img src="logo.jpg" alt="VocalForge logo" class="brand-logo" width="36" height="36">
     <div>
     <h1>Image Concept Prompt Builder</h1>
     </div>
@@ -322,6 +379,14 @@
     <div class="sections" id="sections"></div>
     <div class="mid-spacer" id="midSpacer" aria-hidden="true"></div>
     <p class="mid-hint" id="midHint" hidden>Choose a subject type in Image Type to see its categories.</p>
+    <hr class="divider grp-hr avoid-hr">
+    <div class="grp-col" id="avoidGroupCol">
+      <div class="grp-ic" data-tooltip="Avoid list" role="img" aria-label="Avoid list"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></div>
+      <button type="button" class="grp-lock" id="avoidGroupLock" data-group="avoid" data-tooltip="Lock the avoid list" aria-label="Lock the avoid list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg></button>
+      <button type="button" class="grp-rand" id="avoidGroupRandom" data-group="avoid" data-tooltip="Randomize the avoid list" aria-label="Randomize the avoid list"></button>
+      <button type="button" class="grp-clear" id="avoidGroupClear" data-group="avoid" data-tooltip="Clear the avoid list" aria-label="Clear the avoid list" aria-haspopup="dialog" aria-expanded="false"></button>
+    </div>
+    <div class="avoid-row" id="avoidBox"></div>
   </div>
 
   <div class="right-col">
@@ -333,8 +398,9 @@
       </span>
       <span class="preview-tabs" id="tabs" data-tooltip="Prompt format (Generic platform only)">
         <button class="tab active" data-mode="structured">Structured</button>
-        <button class="tab" data-mode="flat">One paragraph</button>
+        <button class="tab" data-mode="flat"><span class="lbl-full">One paragraph</span><span class="lbl-short">Paragraph</span></button>
       </span>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close prompt">×</button>
     </h2>
     <div class="plat-row">
       <label for="platform">Image generation platform</label>
@@ -353,6 +419,7 @@
       <label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-weight:500">
         <input type="checkbox" id="includeNeg" checked> Include avoid list
       </label>
+      <button type="button" class="btn-ghost preview-random" id="randomBtn" data-tooltip="Randomize all" aria-label="Randomize all"></button>
       <span class="count" id="count"></span>
     <div class="length-box" id="lengthBox">
       <div class="len-meter green" id="lenMeter" hidden data-tooltip="Approximate length of the positive prompt only, excluding the avoid list and settings lines">
@@ -367,10 +434,15 @@
     </div>
     </div>
   </aside>
-  <div id="avoidBox"></div>
   <button type="button" id="clearBtn" class="clear-all-right" data-tooltip="Empty every field" aria-label="Clear all">Clear all</button>
   </div>
 </main>
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="mobile-bar" id="mobileBar">
+  <button type="button" class="btn-primary" id="mobileView" aria-label="View prompt">View prompt</button>
+  <button type="button" class="btn-ghost" id="mobileCopy" aria-label="Copy prompt">Copy</button>
+  <button type="button" class="btn-ghost" id="mobileDice" data-tooltip="Randomize all" aria-label="Randomize all"></button>
+</div>
 
 <div class="toast" id="toast">Copied to clipboard</div>
 
@@ -385,7 +457,6 @@
   <div class="menu-divider" role="separator"></div>
   <button type="button" role="menuitem" tabindex="-1" id="expandBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg><span>Expand all</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="collapseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></svg><span>Collapse all</span></button>
-  <button type="button" role="menuitem" tabindex="-1" id="randomBtn"><span id="menuDice" class="menu-dice"></span><span>Randomize all</span></button>
   <div class="menu-divider" role="separator"></div>
   <button type="button" role="menuitem" tabindex="-1" id="menuExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 14v6h14v-6"/></svg><span>Export settings</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="menuImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 14v6h14v-6"/></svg><span>Import settings</span></button>
@@ -653,7 +724,7 @@ function renderStage(animate){
     }
     const art = topCard(STAGE_ORDER[1]);
     if (art && next >= 1) anim(art, [{ opacity: 0, transform: "translateX(70px)" }, { opacity: 1, transform: "translateX(0)" }], { duration: 420, delay: 220, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" });
-    ["#sections", "#midGroupCol", ".sections-wrap > hr.grp-hr"].forEach(q => anim(document.querySelector(q), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 420, delay: 180, easing: "ease-out", fill: "backwards" }));
+    ["#sections", "#midGroupCol", ".sections-wrap > hr.grp-hr", "#avoidBox", "#avoidGroupCol", ".avoid-hr"].forEach(q => anim(document.querySelector(q), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 420, delay: 180, easing: "ease-out", fill: "backwards" }));
     return;
   }
   if (next === 0 && firstRect && itCard){
@@ -936,6 +1007,7 @@ function build(){
   wrap.addEventListener("change", onChange);
   wrap.addEventListener("input", onInput);
   wrap.addEventListener("click", e => {
+    if (avoidLocked && ["avoidAll","avoidNone","avoidAdd"].includes(e.target.id)) return;
     if (e.target.id === "avoidAll"){ avoidItems.forEach(x => x.on = true); renderAvoid(); pushHist(); changed(); return; }
     if (e.target.id === "avoidNone"){ avoidItems.forEach(x => x.on = false); renderAvoid(); pushHist(); changed(); return; }
     if (e.target.id === "avoidAdd"){ addAvoid(); return; }
@@ -950,9 +1022,9 @@ function build(){
     const l = e.target.closest(".lock-sec");
     if (l && l.dataset.sec) toggleLock(l.dataset.sec);
     const g = e.target.closest(".grp-lock");
-    if (g) toggleGroupLock(g.dataset.group);
+    if (g){ if (g.dataset.group === "avoid") toggleAvoidLock(); else toggleGroupLock(g.dataset.group); return; }
     const gr = e.target.closest(".grp-rand");
-    if (gr) { randomizeGroup(gr.dataset.group); return; }
+    if (gr) { if (gr.dataset.group === "avoid") randomizeAvoid(); else randomizeGroup(gr.dataset.group); return; }
     const gc = e.target.closest(".grp-clear");
     if (gc) { openClearPop(gc); return; }
   });
@@ -976,6 +1048,7 @@ function syncSelect(s){
 function onChange(e){
   const t = e.target;
   if (t.dataset && t.dataset.av !== undefined){
+    if (avoidLocked){ t.checked = avoidItems[+t.dataset.av].on; return; }
     avoidItems[+t.dataset.av].on = t.checked; t.closest(".av").classList.toggle("on", t.checked);
     pushHist(); changed(); return;
   }
@@ -1045,7 +1118,8 @@ function snapshot(){
     tc: stc ? stc.value : "",
     f: captureValues(),
     a: avoidItems,
-    r: revealStage
+    r: revealStage,
+    al: avoidLocked
   });
 }
 function pushHist(){
@@ -1088,8 +1162,10 @@ function restore(snap, restoreExtras = false){
     });
   });
   avoidItems = d.a.map(x => ({ ...x }));
+  if (typeof d.al === "boolean") avoidLocked = d.al;
   revealStage = typeof d.r === "number" ? normalizeStage(d.r) : (subjectChosen() ? 4 : 0);
   renderAvoid();
+  updateAvoidGroup();
   if (restoreExtras) applyExtraSettings(savedExtras);
   restoring = false;
   updateUndoButtons();
@@ -1179,7 +1255,7 @@ function clearAll(){
   document.querySelectorAll(".section[data-sec]").forEach(card => {
     if (!locked.has(card.dataset.sec)) card.classList.add("collapsed");
   });
-  avoidItems.forEach(x => x.on = false);
+  if (!avoidLocked) avoidItems.forEach(x => x.on = false);
   if (!subjectChosen()) revealStage = 0;
   refreshUI();
   renderAvoid();
@@ -1913,6 +1989,63 @@ function randomizeGroup(group){
   pushHist(); changed();
 }
 
+
+/* ---------- Avoid group ---------- */
+let avoidLocked = false;
+function avoidVisible(){ return subjectChosen() && revealStage > 0; }
+function updateAvoidGroup(){
+  const lock = $("#avoidGroupLock");
+  if (!lock) return;
+  lock.classList.toggle("on", avoidLocked);
+  lock.innerHTML = avoidLocked ? ICON_LOCKED : ICON_OPEN;
+  const t = avoidLocked ? "Unlock the avoid list" : "Lock the avoid list";
+  setTooltip(lock, t); lock.setAttribute("aria-label", t);
+  lock.setAttribute("aria-pressed", avoidLocked ? "true" : "false");
+  ["#avoidGroupRandom", "#avoidGroupClear"].forEach(q => { const b = $(q); if (b) b.classList.toggle("disabled-look", avoidLocked); });
+  const sec = document.querySelector(".avoid-sec");
+  if (sec){
+    sec.classList.toggle("avoid-locked", avoidLocked);
+    ["#avoidAll", "#avoidNone", "#avoidNew", "#avoidAdd"].forEach(q => { const el = $(q); if (el) el.disabled = avoidLocked; });
+  }
+}
+function toggleAvoidLock(){
+  avoidLocked = !avoidLocked;
+  updateAvoidGroup();
+}
+function avoidConflictsWithStyle(item){
+  const ri = SEC_BY_KEY.art_style.fields.findIndex(f => f.label === "Rendering style");
+  const mi = SEC_BY_KEY.art_style.fields.findIndex(f => f.label === "Medium");
+  const style = [ri >= 0 ? currentFieldValue("art_style", ri) : "", mi >= 0 ? currentFieldValue("art_style", mi) : "", valueOf("image_type", 1)].filter(Boolean).join(" | ").toLowerCase();
+  const t = item.toLowerCase();
+  if (!style) return false;
+  if (style.includes(t)) return true;
+  const photo = /photoreal|photograph/;
+  if (photo.test(t) && (photo.test(style) || isPhotoFormat())) return true;
+  if (/3d render|cgi/.test(t) && /\b3d\b|cgi/.test(style)) return true;
+  if (/cel shading/.test(t) && /cel/.test(style)) return true;
+  if (/vector/.test(t) && /vector/.test(style)) return true;
+  if (/anime/.test(t) && /anime/.test(style)) return true;
+  return false;
+}
+function randomizeAvoid(){
+  if (avoidLocked || !avoidVisible()) return;
+  pushHist();
+  const built = avoidItems.filter(x => !x.custom && !avoidConflictsWithStyle(x.t));
+  avoidItems.forEach(x => { if (!x.custom) x.on = false; });
+  const n = Math.min(built.length, 2 + Math.floor(Math.random() * 4));
+  built.slice().sort(() => Math.random() - 0.5).slice(0, n).forEach(x => x.on = true);
+  renderAvoid();
+  const sec = document.querySelector(".avoid-sec"); if (sec) sec.classList.remove("collapsed");
+  pushHist(); changed();
+}
+function clearAvoidGroup(){
+  if (avoidLocked) return;
+  pushHist();
+  avoidItems.forEach(x => x.on = false);
+  renderAvoid();
+  pushHist(); changed();
+}
+
 /* ---------- Clear all confirmation ---------- */
 let clearPopReturn = null;
 let clearPopAnchor = null;
@@ -1950,9 +2083,9 @@ function openClearPop(source){
     closeClearPop(false);
     if (same) return;
   }
-  if (btn.classList.contains("grp-clear") && groupAllLocked(btn.dataset.group)) return;
+  if (btn.classList.contains("grp-clear") && (btn.dataset.group === "avoid" ? avoidLocked : groupAllLocked(btn.dataset.group))) return;
   clearPopAnchor = btn;
-  $("#clearPopText").textContent = btn.id === "topGroupClear" ? "Clear these settings?" : btn.id === "midGroupClear" ? "Clear these categories?" : "Clear everything?";
+  $("#clearPopText").textContent = btn.id === "topGroupClear" ? "Clear these settings?" : btn.id === "midGroupClear" ? "Clear these categories?" : btn.id === "avoidGroupClear" ? "Clear the avoid list?" : "Clear everything?";
   clearPopReturn = document.activeElement;
   positionClearPop();
   btn.setAttribute("aria-expanded", "true");
@@ -2004,7 +2137,8 @@ function clearGroup(group){
 function confirmClear(){
   const btn = clearAnchor();
   closeClearPop(false);
-  if (btn.classList.contains("grp-clear")) clearGroup(btn.dataset.group);
+  if (btn.id === "avoidGroupClear") clearAvoidGroup();
+  else if (btn.classList.contains("grp-clear")) clearGroup(btn.dataset.group);
   else clearAll();
   btn.focus({ preventScroll: true });
 }
@@ -3640,12 +3774,14 @@ function positionTooltip(){
   tipEl = tip;
 
   let timer = null, described = null, focusEl = null, suppressed = null, keyboardNav = false;
+  const touchOnly = () => window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches && window.innerWidth <= 760;
   const find = node => {
     if (!node) return null;
     const el = node.nodeType === 1 ? node : node.parentElement;
     return el && el.closest ? el.closest("[data-tooltip]") : null;
   };
   const available = el => {
+    if (touchOnly()) return false;
     if (!el || !el.isConnected || !el.getAttribute("data-tooltip")) return false;
     if (el.closest("[inert]")) return false;
     const r = el.getBoundingClientRect();
@@ -3759,7 +3895,8 @@ function captureExtraSettings(){
     p: $("#platform").value,
     m: mode,
     n: $("#includeNeg").checked,
-    u: $("#live").checked
+    u: $("#live").checked,
+    al: avoidLocked
   };
 }
 
@@ -3827,7 +3964,7 @@ function normalizeSettings(d){
   if (own(d, "v") && d.v !== 1){
     if (typeof d.v === "number" && d.v > 1) throw new Error("This settings string uses a version that this builder cannot open.");
   }
-  const known = ["v", "t", "tc", "f", "a", "r", "l", "g", "p", "m", "n", "u"];
+  const known = ["v", "t", "tc", "f", "a", "r", "l", "g", "p", "m", "n", "u", "al"];
   if (!known.some(k => own(d, k))) bad();
 
   const pair = (x) => {
@@ -3928,7 +4065,8 @@ function normalizeSettings(d){
       p: typeof d.p === "string" && own(PLATFORMS, d.p) ? d.p : "generic",
       m: d.m === "flat" ? "flat" : "structured",
       n: bool("n", true),
-      u: bool("u", false)
+      u: bool("u", false),
+      al: bool("al", false)
     }
   };
 }
@@ -3943,6 +4081,8 @@ function applyExtraSettings(x){
   document.querySelectorAll(".tab:not(.view-tab)").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
   $("#includeNeg").checked = x.n !== false;
   $("#live").checked = x.u !== false;
+  if (typeof x.al === "boolean") avoidLocked = x.al;
+  updateAvoidGroup();
   $("#hint").textContent = PLATFORMS[$("#platform").value].hint;
   $("#tabs").style.visibility = $("#platform").value === "generic" ? "visible" : "hidden";
   applyLockView();
@@ -4031,6 +4171,25 @@ function traverseHistory(target){
   hi = target;
   restore(hist[target], crossing);
 }
+
+
+/* ---------- Phone prompt sheet ---------- */
+function openPromptSheet(){
+  document.body.classList.add("sheet-open");
+  $("#sheetBackdrop").hidden = false;
+  generate();
+  $("#sheetClose").focus({ preventScroll: true });
+}
+function closePromptSheet(){
+  document.body.classList.remove("sheet-open");
+  $("#sheetBackdrop").hidden = true;
+}
+$("#mobileView").addEventListener("click", openPromptSheet);
+$("#sheetClose").addEventListener("click", closePromptSheet);
+$("#sheetBackdrop").addEventListener("click", closePromptSheet);
+$("#mobileCopy").addEventListener("click", () => $("#copyBtn").click());
+$("#mobileDice").addEventListener("click", () => $("#randomBtn").click());
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sheet-open")) closePromptSheet(); });
 
 (function initSettingsMenu(){
   const button = $("#menuBtn"), menu = $("#appMenu");
@@ -4133,10 +4292,10 @@ function traverseHistory(target){
 
   $("#menuExport").addEventListener("click", () => openPanel("export"));
   $("#menuImport").addEventListener("click", () => openPanel("import"));
-  ["#menuDice", "#topGroupRandom", "#midGroupRandom"].forEach(q => { $(q).innerHTML = ICON_DICE; });
-  ["#topGroupClear", "#midGroupClear"].forEach(q => { $(q).innerHTML = ICON_X; });
+  ["#randomBtn", "#topGroupRandom", "#midGroupRandom", "#avoidGroupRandom", "#mobileDice"].forEach(q => { $(q).innerHTML = ICON_DICE; });
+  ["#topGroupClear", "#midGroupClear", "#avoidGroupClear"].forEach(q => { $(q).innerHTML = ICON_X; });
   $("#randomBtn").addEventListener("click", randomizeAll);
-  ["#undoBtn", "#redoBtn", "#expandBtn", "#collapseBtn", "#randomBtn"].forEach(q => {
+  ["#undoBtn", "#redoBtn", "#expandBtn", "#collapseBtn"].forEach(q => {
     $(q).addEventListener("click", () => closeMenu(true));
   });
   $("#themeToggle").addEventListener("keydown", e => {
