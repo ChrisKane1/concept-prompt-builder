@@ -199,7 +199,6 @@
   .clear-pop::before{content:"";position:absolute;top:-6px;left:var(--arrow,50%);margin-left:-6px;width:10px;height:10px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
   .clear-pop.above::before{top:auto;bottom:-6px;transform:rotate(225deg)}
   .clear-pop.side::before{top:var(--arrow);left:-6px;bottom:auto;margin:-6px 0 0;transform:rotate(-45deg)}
-  @media (prefers-reduced-motion: reduce){ *{transition-duration:.001ms !important;animation-duration:.001ms !important} }
   /* ---------- Fast custom tooltips ---------- */
   .cpb-tooltip{position:fixed;left:0;top:0;z-index:1000;max-width:min(240px,calc(100vw - 16px));padding:4px 8px;border:1px solid #8996a2;border-radius:3px;background:#3b444d;color:#fff;font-family:inherit;font-size:11px;font-weight:500;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 3px 10px rgba(0,0,0,.18);pointer-events:none;user-select:none}
   .cpb-tooltip[hidden]{display:none}
@@ -431,23 +430,33 @@
   .section > .fields{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .2s ease,opacity .2s ease,padding-top .2s ease,padding-bottom .2s ease}
   .section > .fields > .fields-inner{min-height:0;overflow:hidden;display:grid;gap:inherit}
   .section.collapsed > .fields{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0}
-  @media (prefers-reduced-motion: reduce){
-    .section > .fields{transition:none}
-  }
+  body.no-anim .section > .fields{transition:none}
 
-  .prompt-glow{border-radius:2px;animation:promptGlow 1.2s ease forwards}
-  .prompt-glow-all{animation:promptGlowAll 1.2s ease forwards}
-  @keyframes promptGlow{from{background:rgba(143,184,154,.55)}to{background:rgba(143,184,154,0)}}
-  @keyframes promptGlowAll{from{background:rgba(143,184,154,.22)}to{background:rgba(143,184,154,0)}}
-  @media (prefers-reduced-motion: reduce){
-    .prompt-glow,.prompt-glow-all{animation:none;background:rgba(143,184,154,.4)}
-  }
+  .prompt-glow{border-radius:2px;animation:promptGlow 6s linear forwards}
+  .prompt-glow-all{animation:promptGlowAll 6s linear forwards}
+  @keyframes promptGlow{0%,83.33%{background:rgba(143,184,154,.55)}100%{background:rgba(143,184,154,0)}}
+  @keyframes promptGlowAll{0%,83.33%{background:rgba(143,184,154,.22)}100%{background:rgba(143,184,154,0)}}
+  body.no-anim .prompt-glow,body.no-anim .prompt-glow-all{animation:none;background:rgba(143,184,154,.4)}
 
   .preview-foot #randomBtn{background:#d23c3c;border-color:#d23c3c;color:#fff}
   .preview-foot #randomBtn:hover{background:#b93232;border-color:#b93232;color:#fff}
   .preview-foot #randomBtn svg rect{fill:#d23c3c;stroke:#fff}
   .preview-foot #randomBtn:hover svg rect{fill:#b93232}
   .preview-foot #randomBtn svg g{fill:#fff}
+
+  /* ---------- Batch 48 ---------- */
+  .undo-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);z-index:95;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+  body.dark .undo-bar{background:#e4e7ea;color:#1b1f24}
+  .undo-bar.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .undo-bar[hidden]{display:none}
+  .undo-bar button{border:none;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:4px}
+  .undo-bar .undo-bar-undo{font-weight:700;text-decoration:underline;padding:2px 4px}
+  .undo-bar .undo-bar-x{width:24px;height:24px;display:grid;place-items:center;font-size:16px;line-height:1;opacity:.8}
+  .undo-bar button:hover{opacity:1;background:rgba(127,127,127,.18)}
+  .undo-bar button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+  @media (max-width:760px){ .undo-bar{bottom:84px} }
+  .app-menu .anim-switch .anim-state{min-width:22px;color:var(--muted);font-weight:500}
+  body.no-anim .section > .fields{transition:none !important}
 </style>
 </head>
 <body>
@@ -552,6 +561,7 @@
 </div>
 
 <div class="toast" id="toast">Copied to clipboard</div>
+<div class="undo-bar" id="undoBar" role="status" hidden><span>Cleared · </span><button type="button" class="undo-bar-undo" id="undoBarUndo">Undo</button><button type="button" class="undo-bar-x" id="undoBarClose" aria-label="Dismiss">×</button></div>
 
 <div class="clear-pop" id="clearPop" role="dialog" aria-labelledby="clearPopText" hidden>
   <p id="clearPopText">Clear everything?</p>
@@ -559,7 +569,9 @@
 </div>
 
 <div class="app-menu" id="appMenu" role="menu" aria-label="Menu" hidden>
-<button type="button" role="menuitem" tabindex="-1" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span><span class="menu-key">Ctrl+Z</span></button>
+<button type="button" role="menuitem" tabindex="-1" id="menuHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
+  <div class="menu-divider" role="separator"></div>
+  <button type="button" role="menuitem" tabindex="-1" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span><span class="menu-key">Ctrl+Z</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="redoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Redo</span><span class="menu-key">Ctrl+Y</span></button>
   <div class="menu-divider" role="separator"></div>
   <button type="button" role="menuitem" tabindex="-1" id="expandBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg><span>Expand all</span></button>
@@ -570,6 +582,7 @@
   <button type="button" role="menuitem" tabindex="-1" id="menuHistory" data-tooltip="Show recently generated or copied prompts" aria-label="Recent prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recent prompts</span></button>
   <div class="menu-divider" role="separator"></div>
   <label class="theme-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Light</span><input type="checkbox" id="themeToggle" role="switch" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span>Dark</span></label>
+  <label class="theme-switch anim-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.5-6 3 12 2.5-6h4"/></svg><span>Animations</span><span class="anim-state" id="animState">Off</span><input type="checkbox" id="animToggle" role="switch" aria-label="Animations" checked><span class="track"><span class="knob"></span></span><span class="anim-state" id="animStateOn">On</span></label>
   <div class="menu-divider" role="separator"></div>
   <div class="menu-credit">Created by Chris Kane, 2027</div>
 </div>
@@ -763,7 +776,7 @@ const STAGE_ORDER = ["image_type", "parameters", "art_style", "mood_lighting", "
 let revealStage = 0;      // 0 = intro (only Image Type); k>=1 means STAGE_ORDER[0..k] are revealed
 let renderedStage = null; // stage currently shown on screen
 let pendingAnim = null;   // "intro" | "cascade" | "fade" | "none"
-const REDUCED = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCED = () => document.body.classList.contains("no-anim");
 function topCard(key){ return document.querySelector(`#topSections .section[data-sec="${key}"]`); }
 function sectionHasValue(key){
   const sec = SEC_BY_KEY[key];
@@ -1359,6 +1372,7 @@ function toggleLock(secKey){
   updateGroupLocks();
 }
 function clearAll(){
+  if (typeof window.__showUndoBar === "function" && !restoring) window.__showUndoBar();
   if (!locked.has("image_type")){
     setField("image_type", 0, ""); cus("image_type", 0).value = "";
     setField("image_type", 1, ""); cus("image_type", 1).value = "";
@@ -4301,7 +4315,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && document.b
 
 (function initSettingsMenu(){
   const button = $("#menuBtn"), menu = $("#appMenu");
-  const allMenuItems = [...menu.querySelectorAll("[role=menuitem], #themeToggle")];
+  const allMenuItems = [...menu.querySelectorAll("[role=menuitem], #themeToggle, #animToggle")];
   const getItems = () => allMenuItems.filter(el => !el.disabled);
   const modal = $("#settingsModal");
   let activePanel = "";
@@ -4913,7 +4927,7 @@ document.addEventListener("keydown", e => {
     clearGlow(out);
     if (job.bulk){
       out.classList.add("prompt-glow-all");
-      setTimeout(() => out.classList.remove("prompt-glow-all"), 1300);
+      setTimeout(() => out.classList.remove("prompt-glow-all"), 6100);
       return;
     }
     const text=out.textContent;
@@ -4956,8 +4970,147 @@ document.addEventListener("keydown", e => {
       range.insertNode(span);
     }
     scrollToNode(out, span);
-    setTimeout(() => { if (span.isConnected){ const p=span.parentNode; while(span.firstChild) p.insertBefore(span.firstChild, span); p.removeChild(span); } }, 1300);
+    setTimeout(() => { if (span.isConnected){ const p=span.parentNode; while(span.firstChild) p.insertBefore(span.firstChild, span); p.removeChild(span); } }, 6100);
   }
+})();
+
+
+/* ---------- Batch 48: Home, undo bar, animation setting ---------- */
+(function batch48(){
+  const animOn = () => !document.body.classList.contains("no-anim");
+  let savedAnim = null;
+  try { savedAnim = localStorage.getItem("cpbAnimV1"); } catch(_) {}
+  const animToggle = $("#animToggle");
+  function setAnim(on){
+    document.body.classList.toggle("no-anim", !on);
+    if (animToggle) animToggle.checked = on;
+    try { localStorage.setItem("cpbAnimV1", on ? "on" : "off"); } catch(_) {}
+  }
+  setAnim(savedAnim !== "off");
+  if (animToggle) animToggle.addEventListener("change", e => setAnim(e.target.checked));
+
+  // Home
+  let homePending = false;
+  const homeBtn = $("#menuHome");
+  if (homeBtn) homeBtn.addEventListener("click", () => {
+    const menu = $("#appMenu");
+    menu.hidden = true;
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+    homePending = true;
+    openClearPop($("#menuBtn"));
+    $("#clearPopText").textContent = "Go home? This resets everything.";
+    clearPopAnchor = $("#menuBtn");
+    positionClearPop();
+  });
+
+  // Undo snackbar
+  const bar = $("#undoBar");
+  let barTimer = 0, hideTimer = 0;
+  function hideUndoBar(){
+    clearTimeout(barTimer);
+    bar.classList.remove("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { bar.hidden = true; }, animOn() ? 240 : 0);
+  }
+  function showUndoBar(){
+    window.__showUndoBar = showUndoBar;
+    clearTimeout(hideTimer);
+    bar.hidden = false;
+    requestAnimationFrame(() => bar.classList.add("show"));
+    clearTimeout(barTimer);
+    barTimer = setTimeout(hideUndoBar, 6000);
+  }
+  window.__showUndoBar = showUndoBar;
+  $("#undoBarUndo").addEventListener("click", () => { hideUndoBar(); undo(); });
+  $("#undoBarClose").addEventListener("click", hideUndoBar);
+
+  const origConfirm = confirmClear;
+  confirmClear = function(){
+    const goingHome = homePending;
+    homePending = false;
+    if (goingHome){
+      homePending = false;
+      closeClearPop(false);
+      clearAll();
+      return;
+    }
+    const btn = clearAnchor();
+    const fullClear = !(btn.id === "avoidGroupClear" || btn.classList.contains("grp-clear"));
+    origConfirm();
+  };
+  // If the confirmation is dismissed, forget a pending Home.
+  const origClose = closeClearPop;
+  closeClearPop = function(refocus){
+    const wasOpen = !$("#clearPop").hidden;
+    origClose(refocus);
+    if (wasOpen && homePending && $("#clearPop").hidden) homePending = false;
+  };
+
+  // Robust section open/close animation using explicit heights.
+  const lastH = new WeakMap();
+  function fieldsOf(sec){ return sec.querySelector(":scope > .fields"); }
+  function snapshotHeights(){
+    document.querySelectorAll(".section").forEach(sec => {
+      const f = fieldsOf(sec);
+      if (f) lastH.set(sec, f.getBoundingClientRect().height);
+    });
+  }
+  snapshotHeights();
+  const secObserver = new MutationObserver(records => {
+    const seen = new Set();
+    records.forEach(r => {
+      const sec = r.target;
+      if (!sec.classList || !sec.classList.contains("section") || seen.has(sec)) return;
+      seen.add(sec);
+      const f = fieldsOf(sec);
+      if (!f) return;
+      const collapsed = sec.classList.contains("collapsed");
+      const from = lastH.has(sec) ? lastH.get(sec) : (collapsed ? f.scrollHeight : 0);
+      f.style.transition = "none";
+      const to = collapsed ? 0 : f.scrollHeight;
+      if (!animOn() || Math.abs(from - to) < 1){
+        f.style.height = "";
+        f.style.overflow = "";
+        f.style.transition = "";
+        lastH.set(sec, to);
+        return;
+      }
+      f.style.overflow = "hidden";
+      f.style.height = from + "px";
+      f.getBoundingClientRect();
+      const a = f.animate(
+        [{ height: from + "px", opacity: collapsed ? 1 : 0 }, { height: to + "px", opacity: collapsed ? 0 : 1 }],
+        { duration: 200, easing: "ease" }
+      );
+      a.onfinish = () => {
+        f.style.height = "";
+        f.style.overflow = "";
+        f.style.transition = "";
+        lastH.set(sec, f.getBoundingClientRect().height);
+        window.dispatchEvent(new Event("resize"));
+      };
+      lastH.set(sec, to);
+    });
+  });
+  secObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+  // Fade the tile grid and the builder when switching between them.
+  let wasIntro = document.body.classList.contains("intro");
+  const introObserver = new MutationObserver(() => {
+    const intro = document.body.classList.contains("intro");
+    if (intro === wasIntro) return;
+    wasIntro = intro;
+    if (!animOn()) return;
+    const targets = intro
+      ? [$("#subjectPicker")]
+      : [$("#topSections"), $("#sections"), $("#avoidBox")];
+    targets.forEach(el => {
+      if (!el || !el.animate) return;
+      el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 230, easing: "ease" });
+    });
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 260);
+  });
+  introObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 
 </script>
