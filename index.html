@@ -61,7 +61,8 @@
   .plat-row{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--accent-soft)}
   .plat-row label{margin:0}
   .plat-row select{width:auto;min-width:220px}
-  .hint{font-size:12px;color:var(--muted);padding:8px 16px 0;margin:0}
+  .hint{font-size:12px;color:var(--muted);padding:8px 16px 10px;margin:0;border-bottom:1px solid var(--line);line-height:1.4}
+  .hint-meta{display:block;font-size:11px;color:var(--muted);opacity:.9;margin-bottom:3px;font-weight:600;letter-spacing:.01em}
   .stale{color:#b45309;font-weight:600}
   .gen{font-size:14px;padding:9px 18px}
   select.empty{color:var(--muted)}
@@ -753,6 +754,7 @@
   </div>
 </div>
 
+<script src="platform-rules.js"></script>
 <script>
 const CUSTOM = "__custom__";
 const NONE = "(none)";
@@ -765,23 +767,105 @@ const MID_SECTIONS = [{"key":"character","title":"Character","types":["character
 const ALL_SECTIONS = [...TOP_SECTIONS, ...MID_SECTIONS];
 const SEC_BY_KEY = Object.fromEntries(ALL_SECTIONS.map(s => [s.key, s]));
 
-const PLATFORMS = {
-  generic:    { name: "Generic (any generator)", hint: "Universal format. Use the tabs to switch between labeled blocks and one paragraph." },
-  gpt:        { name: "ChatGPT (GPT Image)", hint: "Paste straight into ChatGPT (GPT Image). Ordered natural language (scene, subject, details, style, constraints) with positive framing for exclusions." },
-  gemini:     { name: "Google Gemini (Nano Banana)", hint: "Also covers Google Flow. Natural descriptive paragraphs, no weighting, exclusions reworded positively. Set the aspect ratio in Gemini or Flow too, and remove any conflicting Style Packs or reference images." },
-  midjourney: { name: "Midjourney", hint: "Concise descriptive prompt with --ar, --raw, and --no flags at the end (Midjourney V9 uses --raw). Paste into /imagine or the web Imagine bar. Midjourney has no resolution flag." },
-  firefly:    { name: "Adobe Firefly", hint: "Paste PROMPT into Adobe Firefly or Photoshop (no 'create/generate' filler). Firefly has no negative prompt box, so exclusions are phrased positively. Set Content Type, Aspect Ratio, and Style in the left panel." },
-  ideogram:   { name: "Ideogram", hint: "Paste PROMPT into Ideogram's prompt box and NEGATIVE PROMPT into Negative Prompt (where supported). Set Aspect Ratio, Style Type, and Magic Prompt (Off for strict adherence, Auto to expand) in Ideogram's controls." },
-  recraft:    { name: "Recraft", hint: "Paste PROMPT into Recraft's prompt panel, click the settings icon for NEGATIVE PROMPT, and choose the matching Style preset (or V4 Style reference) and Aspect Ratio." },
-  leonardo:   { name: "Leonardo.Ai", hint: "Paste PROMPT into Leonardo's prompt bar and NEGATIVE PROMPT into Negative Prompt (supported on Phoenix 1.0, Lucid Origin, Kino XL, Anime XL). Set Model, Aspect Ratio, and Dimensions in the sidebar." },
-  meta:       { name: "Meta AI", hint: "Paste straight into Meta AI (Muse Image). Conversational natural language with aspect ratio phrased inline and exclusions expressed positively; Meta AI has no negative prompt box." },
-  krea:       { name: "Krea", hint: "Paste PROMPT into Krea. Use NEGATIVE PROMPT on Krea 3 or SDXL models (skip it on FLUX models). Set Model, Aspect Ratio, and Resolution in Krea's controls." },
-  openart:    { name: "OpenArt", hint: "Paste PROMPT into OpenArt's prompt box and NEGATIVE PROMPT into Negative Prompt (for SDXL/compatible models; FLUX ignores negatives). Set Model, Aspect Ratio, and Resolution in the sidebar." },
-  picsart:    { name: "Picsart", hint: "Paste PROMPT into Picsart's AI Image Generator and NEGATIVE PROMPT into the Negative Prompt field. Set Aspect Ratio and Style preset in Picsart's controls." },
-  flux:       { name: "FLUX", hint: "Natural prose for FLUX (T5/modern text encoder). FLUX has no negative prompt field, so exclusions are written as positive visual descriptions. Set Aspect Ratio and Resolution in your UI or API settings." },
-  sd:         { name: "Stable Diffusion", hint: "Comma-separated tags front-loaded for CLIP's 77-token limit with mild (term:1.2) style/palette weights. Paste NEGATIVE PROMPT into its own box and use the recommended native resolution." },
-  grok:       { name: "Grok (Grok Imagine)", hint: "Natural-language description with the avoid list as a closing sentence. Paste straight into Grok Imagine." }
-};
+/* ---------- Modular platform rules (loaded from platform-rules.js with built-in fallback) ---------- */
+const SUPPORTED_RULES_SCHEMA = 1;
+const FALLBACK_PLATFORM_RULES = {"schemaVersion":1,"updated":"2026-12-31","platforms":{"generic":{"label":"Generic (any generator)","currentModel":null,"revision":1,"lastChecked":"2026-12-31","sources":[],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Initial modular rule set (unchanged universal formatter).","sources":[]}],"defaultModel":"universal","rules":{"hint":"Universal format. Use the tabs to switch between labeled blocks and one paragraph.","note":"This neutral prompt works across most image generators; switch to a specific platform for tailored formatting.","limits":{"hardChars":null,"idealWords":0,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"generic","joiner":", ","blocks":["prompt","negative"],"opening":"none","dedupeSubject":false,"labeledSections":true,"stripForeignSyntax":false},"order":["parameters","image_type","$subjectSpecific","prompt_desc","art_style","color_palette","mood_lighting","composition","annotations"],"categories":{"parameters":{"to":"prompt"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"negative","mode":"separate","prefix":"AVOID","flatPrefix":"Avoid:"}},"weights":{"mode":"preserve"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"separate","prefix":"AVOID","flatPrefix":"Avoid:","transform":"none"},"parameters":{"aspectRatio":{"to":"prompt"},"resolution":{"to":"prompt"},"extraFlags":[]},"settings":[],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"universal":{"name":"Universal format","id":null,"status":"current","overrides":{}}}},"gpt":{"label":"ChatGPT (GPT Image)","currentModel":"GPT-Image-2.6 (Flare / Sunburst)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"openai-guide","kind":"prompting","url":"https://developers.openai.com/api/docs/guides/image-prompting","checked":"2026-12-31","status":"verified"}],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Named GPT-Image-2.6 Flare (fast) and Sunburst (detail/layout); kept ordered prose with Format and Constraints.","sources":["openai-guide"]}],"defaultModel":"gpt-image-2.6-sunburst","rules":{"hint":"Paste straight into ChatGPT (GPT Image 2.6 — Flare for speed, Sunburst for detail and layout). Ordered natural language with quoted exact text and positive framing for exclusions.","note":"GPT Image tends to follow details and quoted text fairly literally, so specific wording is likely to be respected.","limits":{"hardChars":32000,"idealWords":300,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":"\n","blocks":["prompt"],"opening":"create","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","composition","art_style","color_palette","mood_lighting","annotations"],"categories":{"parameters":{"to":"prompt","prefix":"Format: "},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"composition":{"to":"prompt"},"art_style":{"to":"prompt"},"color_palette":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"gpt","prefix":"Constraints: "}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true,"addPlacementFrom":["Typography","Typography Style","Layout"]},"negative":{"mode":"positive","positiveStyle":"gpt","prefix":"Constraints: ","fallback":"Keep the image free of {value}."},"parameters":{"aspectRatio":{"to":"prompt","group":"Format","template":"Use a {orientation}."},"resolution":{"to":"prompt","group":"Format","template":"{resSentence}"},"extraFlags":[]},"settings":[],"canvas":{"aspectRatios":["1:1","3:2","2:3","16:9","9:16","4:3","3:4","4:5","2:1","21:9"],"resolutions":[],"onUnsupported":"warn"}},"models":{"gpt-image-2.6-sunburst":{"name":"GPT-Image-2.6 Sunburst","id":"gpt-image-2.6-sunburst","status":"current","overrides":{}},"gpt-image-2.6-flare":{"name":"GPT-Image-2.6 Flare","id":"gpt-image-2.6-flare","status":"current","overrides":{}}}},"gemini":{"label":"Google Gemini (Nano Banana)","currentModel":"Nano Banana 3 (gemini-nano-banana-3)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"google-img","kind":"models","url":"https://ai.google.dev/gemini-api/docs/image-generation","checked":"2026-12-31","status":"verified"},{"id":"google-flow","kind":"release","url":"https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/","checked":"2026-12-31","status":"verified"},{"id":"flow-help","kind":"prompting","url":"https://support.google.com/flow/answer/16729550?hl=en","checked":"2026-12-31","status":"verified"}],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Named Nano Banana 3 (and Nano Banana Pro for complex tasks); added 1K/2K/4K/8K and transparent PNG note.","sources":["google-img","google-flow","flow-help"]}],"defaultModel":"nano-banana-3","rules":{"hint":"Covers Gemini and Google Flow (Nano Banana 3; use Nano Banana Pro for complex multi-step work). Natural descriptive paragraphs, no weighting, semantic positive exclusions. Set aspect ratio and resolution (1K–8K on Nano Banana 3) in Gemini/Flow, and remove conflicting Style Packs or reference images.","note":"Gemini (Nano Banana 3) tends to work best with natural descriptive sentences and may let reference images or Flow Style Packs override the style you describe.","limits":{"hardChars":null,"idealWords":300,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"google","joiner":"\n\n","blocks":["prompt"],"opening":"create","dedupeSubject":false,"labeledSections":false,"stripForeignSyntax":true},"order":["image_type","art_style","$subjectSpecific","prompt_desc","composition","annotations","color_palette","mood_lighting","parameters"],"categories":{"parameters":{"to":"prompt"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"google","fallback":"Leave out {value}."}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"google","fallback":"Leave out {value}."},"parameters":{"aspectRatio":{"to":"prompt"},"resolution":{"to":"prompt"},"transparentNote":"Render with a native transparent background (PNG).","extraFlags":[]},"settings":[],"canvas":{"aspectRatios":["1:1","3:2","2:3","4:3","3:4","4:5","5:4","16:9","9:16","21:9","1:4","4:1","1:8","8:1"],"resolutions":["1K","2K","4K","8K"],"onUnsupported":"warn"}},"models":{"nano-banana-3":{"name":"Nano Banana 3","id":"gemini-nano-banana-3","status":"current","overrides":{}},"nano-banana-pro":{"name":"Nano Banana Pro","id":"gemini-3-pro-image","status":"current","overrides":{"canvas":{"aspectRatios":["1:1","3:2","2:3","4:3","3:4","4:5","5:4","16:9","9:16","21:9"],"resolutions":["1K","2K","4K"],"onUnsupported":"warn"}}},"nano-banana-2.1":{"name":"Nano Banana 2.1","id":"gemini-nano-banana-2.1","status":"current","overrides":{"canvas":{"aspectRatios":["1:1","3:2","2:3","4:3","3:4","4:5","5:4","16:9","9:16","21:9"],"resolutions":["1K","2K","4K"],"onUnsupported":"warn"}}},"nano-banana-2-lite":{"name":"Nano Banana 2 Lite","id":"gemini-3.1-flash-lite-image","status":"current","overrides":{}}}},"midjourney":{"label":"Midjourney","currentModel":"Midjourney V9","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"mj-ver","kind":"models","url":"https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version","checked":"2026-12-31","status":"verified"},{"id":"mj-params","kind":"prompting","url":"https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List","checked":"2026-12-31","status":"verified"},{"id":"mj-res","kind":"prompting","url":"https://docs.midjourney.com/hc/en-us/articles/35577175650957-Resolution","checked":"2026-12-31","status":"verified"}],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Corrected resolution flag hint (--draft/--sd/--hd), mapped resolution to flags, raised idealWords to 180 for V9, noted --thinking and --tile.","sources":["mj-ver","mj-params","mj-res"]}],"defaultModel":"v9","rules":{"hint":"Midjourney V9 descriptive prompt with --ar, --raw, resolution (--draft/--sd/--hd), and --no flags at the end. Add --thinking for complex sheets or --tile for repeating patterns. Paste into /imagine or the web Imagine bar.","note":"Midjourney V9 tends to add its own aesthetic polish unless --raw is used, which this prompt includes, and supports --draft, --sd, and --hd resolution flags.","limits":{"hardChars":4096,"idealWords":180,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"comma","joiner":", ","blocks":["prompt"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","art_style","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"suffix"},"image_type":{"to":"prompt","cameraAfter":true},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"suffix","mode":"suffix","prefix":"--no ","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"suffix","prefix":"--no ","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"suffix","flag":"--ar {value}"},"resolution":{"to":"suffix","map":{"512":"--draft","720":"--sd","1024":"--sd","1080":"--sd","2048":"--hd","draft":"--draft","1k":"--sd","sd":"--sd","2k":"--hd","4k":"--hd","8k":"--hd","hd":"--hd","high":"--hd"}},"extraFlags":["--raw"]},"settings":[],"canvas":{"aspectRatios":[],"resolutions":["Draft","SD","HD","1K","2K","4K"],"onUnsupported":"ignore"}},"models":{"v9":{"name":"Midjourney V9","id":"v9","status":"current","overrides":{}}}},"firefly":{"label":"Adobe Firefly","currentModel":"Firefly & Partner Models","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"adobe-gen","kind":"prompting","url":"https://helpx.adobe.com/firefly/web/work-with-images/generate-images/enhance-prompts-to-generate-images.html","checked":"2026-12-31","status":"verified"},{"id":"adobe-new","kind":"release","url":"https://helpx.adobe.com/firefly/web/whats-new/new-features/whats-new.html","checked":"2026-12-31","status":"verified"}],"uncertainties":["Newest Adobe-native Firefly Image model version number was not confirmed in the fetched help pages; model name kept generic."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Replaced old left-panel Content Type / Style instructions with the current Generative settings panel (Model, Aspect ratio, Resolution).","sources":["adobe-gen","adobe-new"]}],"defaultModel":"firefly-default","rules":{"hint":"Paste PROMPT into Adobe Firefly or Photoshop (no 'create/generate' filler). Firefly has no negative prompt box, so exclusions are phrased positively. Set Model (Adobe or partner), Aspect ratio, and Resolution in the Generative settings panel.","note":"Firefly's controls vary by the model chosen in Generative settings, so keeping style and subject clear inside the prompt helps across both Adobe and partner models.","limits":{"hardChars":1000,"idealWords":80,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","art_style","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"flux"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"flux"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Generative settings","value":"Choose Adobe Firefly or a partner model (options vary by model)"}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"firefly-default":{"name":"Adobe Firefly (Generative settings)","id":null,"status":"current","overrides":{}}}},"ideogram":{"label":"Ideogram","currentModel":"Ideogram 4.6 (Auto default)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"ideo-models","kind":"models","url":"https://docs.ideogram.ai/create/models","checked":"2026-12-31","status":"verified"},{"id":"ideo-prompt","kind":"prompting","url":"https://docs.ideogram.ai/prompting/prompting","checked":"2026-12-31","status":"verified"},{"id":"ideo-json","kind":"prompting","url":"https://docs.ideogram.ai/prompting/json-prompting","checked":"2026-12-31","status":"verified"}],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Updated default to Ideogram 4.6 (positive exclusions, style described in prompt, Magic Prompt On/Off); moved separate Negative Prompt and Style Type presets to legacy ideogram-3.0 profile.","sources":["ideo-models","ideo-prompt"]}],"defaultModel":"ideogram-4.6","rules":{"hint":"Paste PROMPT into Ideogram 4.6 (style, colors, and positive exclusions live in the prompt; Magic Prompt Off keeps exact details). Only Ideogram 3.0 has separate Negative Prompt and Style Type presets; Auto has no Magic Prompt toggle.","note":"Ideogram 4.6 handles quoted text and design layouts well without special syntax; set Magic Prompt to Off to keep your wording literal.","limits":{"hardChars":10000,"idealWords":200,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":true},"order":["image_type","$subjectSpecific","prompt_desc","art_style","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"gpt"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"gpt"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Model","value":"Ideogram 4.6 (up to 4K; switch to Ideogram 3.0 only if you need Style presets or Negative Prompt)"},{"label":"Magic Prompt","value":"Off (keep exact details) or On"},{"when":"transparent","label":"Background","value":"Transparent"}],"canvas":{"aspectRatios":["1:1","4:3","3:4","3:2","2:3","16:9","9:16"],"resolutions":["1K","2K","4K"],"onUnsupported":"ignore"}},"models":{"ideogram-4.6":{"name":"Ideogram 4.6","id":"ideogram-4.6","status":"current","overrides":{}},"ideogram-auto":{"name":"Ideogram Auto","id":"auto","status":"current","overrides":{"settings":[{"label":"Model","value":"Auto (no Magic Prompt or Quality toggle)"}],"canvas":{"aspectRatios":["1:1","4:3","3:4","3:2","2:3","16:9","9:16"],"resolutions":[],"onUnsupported":"warn"}}},"ideogram-3.0":{"name":"Ideogram 3.0","id":"ideogram-3.0","status":"legacy","overrides":{"output":{"blocks":["prompt","negative","settings"]},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"categories":{"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"settings":[{"label":"Model","value":"Ideogram 3.0"},{"label":"Style Type","choose":[{"when":"photo","value":"Realistic"},{"when":"vector","value":"Design"},{"when":"anime","value":"Anime"},{"when":"3d","value":"3D"},{"when":"always","value":"General"}]},{"label":"Magic Prompt","value":"Off (keep exact details) or Auto"}]}}}},"recraft":{"label":"Recraft","currentModel":"Recraft V4.1","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"recraft-models","kind":"models","url":"https://www.recraft.ai/docs/api-reference/models/overview","checked":"2026-12-31","status":"verified"},{"id":"recraft-v41","kind":"models","url":"https://www.recraft.ai/docs/api-reference/models/recraft-v4-1","checked":"2026-12-31","status":"verified"}],"uncertainties":["V4.1 unsupported controls (negative_prompt, curated styles, text_layout, no_text) were verified from API docs; Recraft's web app may label or wrap some controls differently."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Updated default to Recraft V4.1 (positive exclusions in prompt, style in prompt or V4 Style reference, _vector model hint for SVGs); moved V3-only controls to recraft-v3 profile.","sources":["recraft-models","recraft-v41"]}],"defaultModel":"recraft-v4.1","rules":{"hint":"Paste PROMPT into Recraft V4.1. V4.1 has no separate negative prompt, curated style preset, or no-text toggle (those are V3 features), so style and exclusions are described in the prompt. Attach a V4 Style reference if matching an existing look.","note":"Recraft V4.1 responds strongly to style descriptions inside the prompt (or an attached V4 Style reference) and supports vector SVG output via its vector model.","limits":{"hardChars":10000,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","composition","art_style","color_palette","mood_lighting","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"composition":{"to":"prompt"},"art_style":{"to":"prompt"},"color_palette":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"gpt"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"gpt"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Model","choose":[{"when":"vector","value":"Recraft V4.1 Vector (recraftv4_1_vector)"},{"when":"always","value":"Recraft V4.1 (recraftv4_1)"}]},{"label":"Style","value":"Described in prompt (or attach a V4 Style reference)"}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"recraft-v4.1":{"name":"Recraft V4.1","id":"recraftv4_1","status":"current","overrides":{}},"recraft-v3":{"name":"Recraft V3","id":"recraftv3","status":"legacy","overrides":{"limits":{"hardChars":1000,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"blocks":["prompt","negative","settings"]},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"categories":{"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"settings":[{"label":"Model","value":"Recraft V3"},{"label":"Style preset","choose":[{"when":"photo","value":"Photorealism"},{"when":"vector","value":"Vector Illustration"},{"when":"always","value":"Digital Illustration"}]},{"label":"Avoid text in image","choose":[{"when":"hasTextOrAnnotations","value":"Off (text requested)"},{"when":"always","value":"On"}]}]}}}},"leonardo":{"label":"Leonardo.Ai","currentModel":"Phoenix 1.0 / Lucid Realism / Lucid Origin","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"leo-models","kind":"models","url":"https://leonardo.ai/models","checked":"2026-12-31","status":"verified"},{"id":"leo-phoenix","kind":"api","url":"https://docs.leonardo.ai/docs/phoenix","checked":"2026-12-31","status":"verified"},{"id":"leo-lucid","kind":"api","url":"https://docs.leonardo.ai/docs/lucid-origin","checked":"2026-12-31","status":"verified"}],"uncertainties":["Lucid Origin API docs omit negative_prompt and a third-party guide claims Lucid models lack negative prompts, but official web-UI support on Lucid Origin/Realism was not confirmed; kept separate NEGATIVE PROMPT on default Phoenix 1.0."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Replaced Kino XL and Anime XL with Lucid Realism / Lucid Origin / Phoenix 1.0; added 2,000-character limit from Phoenix & Lucid Origin API docs.","sources":["leo-models","leo-phoenix","leo-lucid"]}],"defaultModel":"phoenix-1.0","rules":{"hint":"Paste PROMPT into Leonardo's prompt bar and NEGATIVE PROMPT into Negative Prompt (confirmed on Phoenix 1.0; Lucid models may not use a separate negative box). Set Model, Aspect Ratio, and Dimensions in the sidebar.","note":"Leonardo tends to vary by model, so picking Phoenix 1.0 (supports Negative Prompt) vs Lucid Realism/Origin and setting Prompt Enhance to Off affects adherence.","limits":{"hardChars":2000,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","negative","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","art_style","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Dimensions / Resolution: {value}","fallbackFromAr":"Dimensions: {sdSize}"},"extraFlags":[]},"settings":[{"label":"Model","choose":[{"when":"photo","value":"Lucid Realism or Phoenix 1.0 (use Phoenix 1.0 for Negative Prompt)"},{"when":"always","value":"Phoenix 1.0 or Lucid Origin"}]},{"label":"Prompt Enhance","value":"Off (prompt is already structured)"}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"phoenix-1.0":{"name":"Phoenix 1.0","id":"phoenix-1.0","status":"current","overrides":{}},"lucid-realism":{"name":"Lucid Realism","id":"lucid-realism","status":"current","overrides":{}},"lucid-origin":{"name":"Lucid Origin","id":"lucid-origin","status":"current","overrides":{}}}},"meta":{"label":"Meta AI","currentModel":"Muse Image 2","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"meta-muse2","kind":"release","url":"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/","checked":"2026-12-31","status":"verified"}],"uncertainties":["Meta has not published a detailed prompt-syntax specification for Muse Image 2; kept conversational natural-language prose."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Updated model name from Muse Image to Muse Image 2.","sources":["meta-muse2"]}],"defaultModel":"muse-image-2","rules":{"hint":"Paste straight into Meta AI (Muse Image 2). Conversational natural language with aspect ratio phrased inline and exclusions expressed positively; Meta AI has no negative prompt box.","note":"Meta AI (Muse Image 2) tends to respond well to conversational descriptions and may add its own interpretation to loosely described details.","limits":{"hardChars":null,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt"],"opening":"create","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","composition","art_style","mood_lighting","color_palette","annotations"],"categories":{"parameters":{"to":"prompt"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"composition":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"gpt"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"gpt"},"parameters":{"aspectRatio":{"to":"prompt","template":"Compose the image in a {orientation}."},"resolution":{"to":"prompt","template":"{resSentence}"},"extraFlags":[]},"settings":[],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"muse-image-2":{"name":"Muse Image 2","id":"muse-image-2","status":"current","overrides":{}}}},"krea":{"label":"Krea","currentModel":"Krea 3","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"krea-3","kind":"models","url":"https://www.krea.ai/docs/user-guide/features/krea-3","checked":"2026-12-31","status":"verified"},{"id":"krea-3-api","kind":"api","url":"https://www.krea.ai/docs/developers/krea-3/overview","checked":"2026-12-31","status":"verified"}],"uncertainties":[],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Confirmed Krea 3 negative_prompt (1,024-char limit) and native 1K/2K canvas; added >2K resolution note.","sources":["krea-3","krea-3-api"]}],"defaultModel":"krea-3","rules":{"hint":"Paste PROMPT into Krea 3 (native 1K/2K canvas) and NEGATIVE PROMPT into Negative Prompt (up to 1,024 chars; skip it if switching to FLUX). Set Model and Aspect Ratio in Krea's controls.","note":"Krea 3 supports plain-language prompts and a separate negative prompt (up to 1,024 characters) at 1K or 2K; FLUX models inside Krea ignore negative prompts.","limits":{"hardChars":null,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":1024},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","negative","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","composition","art_style","mood_lighting","color_palette","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"composition":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Model","choose":[{"when":"hasAnnotations","value":"Krea 3 or Ideogram"},{"when":"always","value":"Krea 3 (supports Negative Prompt, up to 1,024 chars) or FLUX (skip Negative Prompt)"}]},{"when":"over2k","label":"Resolution note","value":"Krea 3 outputs natively at 1K or 2K; upscale after generation if >2K is needed"}],"canvas":{"aspectRatios":[],"resolutions":["1K","2K"],"onUnsupported":"warn"}},"models":{"krea-3":{"name":"Krea 3","id":"krea-3","status":"current","overrides":{}},"krea-2":{"name":"Krea 2","id":"krea-2","status":"current","overrides":{}},"krea-flux":{"name":"FLUX (in Krea)","id":"flux-3.1","status":"current","inherits":"flux/flux-3.1","overrides":{}}}},"openart":{"label":"OpenArt","currentModel":"Multi-model (GPT Image, Nano Banana, Seedream, Kling, Grok)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"openart-help","kind":"models","url":"https://openart.ai/help","checked":"2026-12-31","status":"verified"}],"uncertainties":["OpenArt is a multi-model aggregator; negative-prompt support varies by chosen model. Default uses positive exclusions so prompts work across modern models."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Updated model suggestions from legacy FLUX/SDXL to current OpenArt lineup (GPT Image, Nano Banana, Seedream, Kling Image, Grok Imagine) and switched default exclusions to positive framing.","sources":["openart-help"]}],"defaultModel":"openart-default","rules":{"hint":"Paste PROMPT into OpenArt's prompt box. Exclusions are written positively to work cleanly across OpenArt's modern models (GPT Image, Nano Banana, Seedream, Kling Image, Grok Imagine). Set Model, Aspect Ratio, and Resolution in the sidebar.","note":"OpenArt is a multi-model studio, so results depend on the model you pick (GPT Image, Nano Banana, Seedream, Kling Image, or Grok Imagine).","limits":{"hardChars":null,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","mood_lighting","art_style","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"art_style":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"gpt"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"gpt"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Model","value":"GPT Image, Nano Banana, Seedream, Kling Image, or Grok Imagine"}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"openart-default":{"name":"OpenArt (modern models)","id":null,"status":"current","overrides":{}},"openart-gpt":{"name":"GPT Image (in OpenArt)","id":"gpt-image-2.6-sunburst","status":"current","inherits":"gpt/gpt-image-2.6-sunburst","overrides":{}},"openart-nano-banana":{"name":"Nano Banana 3 (in OpenArt)","id":"gemini-nano-banana-3","status":"current","inherits":"gemini/nano-banana-3","overrides":{}},"openart-sdxl":{"name":"SDXL (in OpenArt)","id":"sdxl","status":"legacy","inherits":"sd/sdxl","overrides":{}}}},"picsart":{"label":"Picsart","currentModel":"AI Image Generator / AI Playground","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"picsart-gen","kind":"prompting","url":"https://support.picsart.com/hc/en-us/articles/9242210898589-How-to-use-the-AI-Image-Generator-in-Picsart","checked":"2026-12-31","status":"verified"},{"id":"picsart-play","kind":"models","url":"https://support.picsart.com/hc/en-us/articles/39757906935581-Get-started-with-AI-Playground","checked":"2026-12-31","status":"verified"},{"id":"picsart-neg","kind":"prompting","url":"https://picsart.com/tutorials/how-to-master-negative-prompts-for-ai-image-generation/","checked":"2026-12-31","status":"verified"}],"uncertainties":["Picsart AI Playground hosts 200+ models and per-model negative-prompt support was not verified; kept separate NEGATIVE PROMPT for AI Image Generator and noted model dependence."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Noted AI Playground multi-model support; kept existing AI Image Generator negative prompt and style preset pending per-model verification.","sources":["picsart-gen","picsart-play","picsart-neg"]}],"defaultModel":"ai-image-generator","rules":{"hint":"Paste PROMPT into Picsart's AI Image Generator (or AI Playground) and NEGATIVE PROMPT where the selected model supports it. Set Model, Aspect Ratio, and Style preset in Picsart's controls.","note":"Picsart's output depends on the chosen model in AI Playground or the Style preset in AI Image Generator.","limits":{"hardChars":null,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","negative","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","art_style","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"extraFlags":[]},"settings":[{"label":"Style preset","choose":[{"when":"photo","value":"Realistic / Photo"},{"when":"vector","value":"Vector / Design"},{"when":"anime","value":"Anime"},{"when":"3d","value":"3D"},{"when":"always","value":"General / Art"}]}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"ai-image-generator":{"name":"Picsart AI Image Generator","id":null,"status":"current","overrides":{}},"playground-nano":{"name":"Nano Banana 3 (in Picsart Playground)","id":"gemini-nano-banana-3","status":"current","inherits":"gemini/nano-banana-3","overrides":{}}}},"flux":{"label":"FLUX","currentModel":"FLUX 3.1 Image","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"bfl-31","kind":"release","url":"https://bfl.ai/blog/flux-3-1","checked":"2026-12-31","status":"verified"},{"id":"bfl-guide","kind":"prompting","url":"https://docs.bfl.ai/guides/prompting_summary","checked":"2026-12-31","status":"verified"},{"id":"bfl-tech","kind":"prompting","url":"https://docs.bfl.ai/guides/prompting_unified_technical","checked":"2026-12-31","status":"verified"}],"uncertainties":["No official token limit is published for FLUX 3.1 Image (the old 512-token cap was FLUX.1 T5), and BFL's prompting guide is written for FLUX 3 Image."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Updated to FLUX 3.1 Image, moved FLUX.1 512-token cap to flux-1-legacy profile, added explicit aspect ratio reminder (defaults to 1:1).","sources":["bfl-31","bfl-guide","bfl-tech"]}],"defaultModel":"flux-3.1","rules":{"hint":"Natural prose for FLUX 3.1 Image. FLUX has no negative prompt field, so exclusions are written as positive visual descriptions. Always set Aspect Ratio explicitly (text-to-image defaults to 1:1) and Resolution in your UI or API settings.","note":"FLUX 3.1 Image follows natural descriptive prose well and has no negative prompt field; set aspect_ratio explicitly when you don't want a 1:1 square.","limits":{"hardChars":null,"idealWords":200,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","$subjectSpecific","prompt_desc","composition","art_style","mood_lighting","color_palette","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"composition":{"to":"prompt"},"art_style":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"positive","positiveStyle":"flux"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"positive","positiveStyle":"flux"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}"},"settingsWhenEmpty":false,"extraFlags":[]},"settings":[],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"flux-3.1":{"name":"FLUX 3.1 Image","id":"flux-3.1","status":"current","overrides":{}},"flux-1-legacy":{"name":"FLUX.1 (legacy T5)","id":"flux-1","status":"legacy","overrides":{"limits":{"hardChars":null,"idealWords":null,"hardTokens":512,"idealTokens":256,"negativeHardChars":null}}}}},"sd":{"label":"Stable Diffusion","currentModel":"SD 3.5 (plus SDXL)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"sd-35","kind":"models","url":"https://stability.ai/news-updates/introducing-stable-diffusion-3-5","checked":"2026-12-31","status":"verified"},{"id":"sd-core","kind":"models","url":"https://stability.ai/core-models","checked":"2026-12-31","status":"verified"}],"uncertainties":["A third-party report claimed Stability AI closed its hosted image API on Dec 10, 2026; unverified and does not affect open/local SD 3.5 or SDXL workflows."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Split into natural-language SD 3.5 default (multi-encoder, no automatic CLIP weights) and legacy SDXL tag/weight profile.","sources":["sd-35","sd-core"]}],"defaultModel":"sd-3.5","rules":{"hint":"Natural descriptive prose for Stable Diffusion 3.5 (uses T5 + CLIP text encoders, no automatic tag weights). Paste NEGATIVE PROMPT into its own box. (Use the SDXL profile for legacy 77-token comma tags and (term:1.2) weights.)","note":"Stable Diffusion 3.5 follows natural sentences well and accepts a separate negative prompt; older SDXL workflows still prefer front-loaded comma tags within 77-token CLIP chunks.","limits":{"hardChars":null,"idealWords":150,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt","negative","settings"],"opening":"none","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":["image_type","art_style","$subjectSpecific","prompt_desc","mood_lighting","color_palette","composition","annotations"],"categories":{"parameters":{"to":"settings"},"image_type":{"to":"prompt"},"art_style":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"color_palette":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"negative","mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"separate","prefix":"NEGATIVE PROMPT","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"settings","template":"Aspect ratio: {value}"},"resolution":{"to":"settings","template":"Resolution: {value}","fallbackFromAr":"Resolution: {sdSize}","defaultFallback":"Resolution: 1024 x 1024 (native)"},"extraFlags":[]},"settings":[{"label":"Model","value":"Stable Diffusion 3.5 (Large / Medium)"}],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"sd-3.5":{"name":"Stable Diffusion 3.5","id":"sd-3.5","status":"current","overrides":{}},"sdxl":{"name":"SDXL (legacy CLIP tags)","id":"sdxl","status":"legacy","overrides":{"hint":"Comma-separated tags front-loaded for CLIP's 77-token limit with mild (term:1.2) style/palette weights. Paste NEGATIVE PROMPT into its own box and use the recommended native resolution.","limits":{"hardChars":null,"idealWords":null,"hardTokens":75,"idealTokens":60,"negativeHardChars":null},"output":{"renderer":"comma","joiner":", ","blocks":["prompt","negative","settings"]},"weights":{"mode":"apply","factor":1.2,"categories":["art_style","color_palette"],"labels":["Medium","Rendering style","Linework","Dominant"]},"parameters":{"aspectRatio":{"to":"none"},"resolution":{"to":"settings","template":"Resolution: {value}","fallbackFromAr":"Resolution: {sdSize}","defaultFallback":"Resolution: 1024 x 1024 (SDXL native)"},"clipNoteOverWords":65,"extraFlags":[]},"settings":[]}}}},"grok":{"label":"Grok (Grok Imagine)","currentModel":"Grok Imagine 2.0 (grok-imagine-image-2.0)","revision":1,"lastChecked":"2026-12-31","sources":[{"id":"xai-img","kind":"api","url":"https://docs.x.ai/developers/model-capabilities/images/generation","checked":"2026-12-31","status":"verified"}],"uncertainties":["API supports separate aspect_ratio, resolution, and quality parameters, but consumer Grok chat UI controls were not verified; kept inline aspect ratio and resolution in the prompt."],"changelog":[{"revision":1,"date":"2026-12-31","summary":"Named grok-imagine-image-2.0 and noted separate API parameters while keeping consumer chat prose format.","sources":["xai-img"]}],"defaultModel":"grok-imagine-2.0","rules":{"hint":"Natural-language description for Grok Imagine 2.0 (grok-imagine-image-2.0) with the avoid list as a closing sentence. Paste straight into Grok Imagine (API users can pass aspect_ratio and resolution as separate parameters).","note":"Grok Imagine 2.0 tends to follow natural-language descriptions and may interpret loosely described details freely.","limits":{"hardChars":null,"idealWords":200,"hardTokens":null,"idealTokens":null,"negativeHardChars":null},"output":{"renderer":"prose","joiner":" ","blocks":["prompt"],"opening":"create","dedupeSubject":true,"labeledSections":false,"stripForeignSyntax":false},"order":[],"categories":{"parameters":{"to":"prompt"},"image_type":{"to":"prompt"},"$subjectSpecific":{"to":"prompt","keepBuilderOrder":true},"prompt_desc":{"to":"prompt"},"art_style":{"to":"prompt"},"color_palette":{"to":"prompt"},"mood_lighting":{"to":"prompt"},"composition":{"to":"prompt"},"annotations":{"to":"prompt"},"$avoid":{"to":"prompt","mode":"direct","prefix":"Avoid: ","transform":"lowercase"}},"weights":{"mode":"strip"},"textInImage":{"labels":["Text to include","Title","Tagline"],"quote":"double","preserveLiteralText":true},"negative":{"mode":"direct","prefix":"Avoid: ","transform":"lowercase"},"parameters":{"aspectRatio":{"to":"prompt","template":"Use a {value} aspect ratio."},"resolution":{"to":"prompt","template":"{resSentence}"},"extraFlags":[]},"settings":[],"canvas":{"aspectRatios":[],"resolutions":[],"onUnsupported":"ignore"}},"models":{"grok-imagine-2.0":{"name":"Grok Imagine 2.0","id":"grok-imagine-image-2.0","status":"current","overrides":{}}}}}};
+
+function isPlainObj(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+
+function loadPlatformRules(){
+  const ext = typeof window !== "undefined" ? window.PLATFORM_RULES : null;
+  if (!isPlainObj(ext)){
+    console.warn("[Prompt Builder] platform-rules.js was not loaded; using built-in fallback rules.");
+    return FALLBACK_PLATFORM_RULES;
+  }
+  if (typeof ext.schemaVersion !== "number" || ext.schemaVersion < 1 || ext.schemaVersion > SUPPORTED_RULES_SCHEMA){
+    console.warn("[Prompt Builder] Unsupported platform-rules.js schemaVersion (" + ext.schemaVersion + "); using built-in fallback rules.");
+    return FALLBACK_PLATFORM_RULES;
+  }
+  if (!isPlainObj(ext.platforms) || !Object.keys(ext.platforms).length){
+    console.warn("[Prompt Builder] platform-rules.js has no platforms; using built-in fallback rules.");
+    return FALLBACK_PLATFORM_RULES;
+  }
+  return ext;
+}
+
+function mergeRuleObj(base, over){
+  if (!isPlainObj(over)) return isPlainObj(base) ? Object.assign({}, base) : over;
+  const out = isPlainObj(base) ? Object.assign({}, base) : {};
+  for (const k of Object.keys(over)){
+    const v = over[k];
+    if (v === undefined) continue;
+    if (Array.isArray(v)) out[k] = v.slice(); // Arrays replace rather than concatenate
+    else if (isPlainObj(v) && isPlainObj(out[k])) out[k] = mergeRuleObj(out[k], v);
+    else out[k] = isPlainObj(v) ? mergeRuleObj({}, v) : v;
+  }
+  return out;
+}
+
+const ACTIVE_PLATFORM_RULES = loadPlatformRules();
+
+function resolvePlatformRule(platformId, modelKey, visited){
+  const all = ACTIVE_PLATFORM_RULES.platforms || FALLBACK_PLATFORM_RULES.platforms;
+  const pid = Object.prototype.hasOwnProperty.call(all, platformId) ? platformId : "generic";
+  const plat = all[pid] || FALLBACK_PLATFORM_RULES.platforms.generic;
+  const mKey = modelKey || plat.defaultModel;
+  const mEntry = (plat.models && mKey && plat.models[mKey]) ? plat.models[mKey] : null;
+  let rules = mergeRuleObj({}, plat.rules || {});
+  if (mEntry && typeof mEntry.inherits === "string" && mEntry.inherits.includes("/")){
+    const seen = visited || new Set();
+    const token = pid + "/" + mKey;
+    if (!seen.has(token)){
+      seen.add(token);
+      const [ip, im] = mEntry.inherits.split("/");
+      const parent = resolvePlatformRule(ip, im, seen);
+      rules = mergeRuleObj(parent.rules, plat.rules || {});
+      // Let inherited model's core formatting win unless overridden explicitly on mEntry
+      rules = mergeRuleObj(rules, parent.rules);
+    }
+  }
+  if (mEntry && isPlainObj(mEntry.overrides)){
+    rules = mergeRuleObj(rules, mEntry.overrides);
+  }
+  return {
+    id: pid,
+    label: plat.label || plat.name || pid,
+    currentModel: plat.currentModel || (mEntry && mEntry.name) || null,
+    lastChecked: plat.lastChecked || ACTIVE_PLATFORM_RULES.updated || "",
+    revision: plat.revision || 1,
+    modelKey: mKey || null,
+    modelName: (mEntry && mEntry.name) || plat.currentModel || null,
+    rules
+  };
+}
+
+const PLATFORMS = Object.fromEntries(
+  Object.entries(ACTIVE_PLATFORM_RULES.platforms).map(([k, v]) => {
+    const resolved = resolvePlatformRule(k);
+    return [k, {
+      name: v.label || v.name || k,
+      hint: (resolved.rules && resolved.rules.hint) || "",
+      currentModel: v.currentModel || null,
+      lastChecked: v.lastChecked || ACTIVE_PLATFORM_RULES.updated || ""
+    }];
+  })
+);
+
+function renderPlatformHint(p){
+  const info = PLATFORMS[p] || PLATFORMS.generic;
+  const modelLabel = info.currentModel ? ("Model: " + info.currentModel) : "Universal format";
+  const checked = info.lastChecked ? (" · Rules checked " + info.lastChecked) : "";
+  const meta = modelLabel + checked;
+  const hintEl = $("#hint");
+  if (hintEl){
+    hintEl.innerHTML = '<span class="hint-meta">' + escapeHtml(meta) + '</span>' + escapeHtml(info.hint || "");
+  }
+  const selEl = $("#platform");
+  if (selEl){
+    selEl.setAttribute("data-tooltip", meta);
+    selEl.setAttribute("title", meta);
+  }
+}
 
 const PROSE_LEAD = {
   "Image Type": "Create a", "Character": "The character is a", "Face and Skin": "Face and skin:",
@@ -1295,6 +1379,7 @@ function build(){
     return compareLabels(a.name, b.name);
   });
   p.innerHTML = platforms.map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+  renderPlatformHint(p.value);
 }
 
 function syncSelect(s){
@@ -2968,7 +3053,7 @@ function splitCamera(blocks){
   return blocks.map(b => b.key === "image_type" ? { ...b, parts: b.parts.filter(p => !PHOTO_LABELS.has(p.label)) } : b).filter(b => b.parts.length);
 }
 
-function formatGoogle(blocks, includeNeg){
+function formatGoogle(blocks, includeNeg, resolvedRule){
   const data = {};
   blocks.forEach(b => {
     data[b.title] = data[b.title] || {};
@@ -3211,6 +3296,8 @@ function formatGoogle(blocks, includeNeg){
   if (ratio) p3.push("Use " + gArtRatio(ratio) + ".");
   const resG = get("Parameters", "Resolution");
   if (resG) p3.push(resSentence(noDot(resG)));
+  const tNote = resolvedRule && resolvedRule.rules && resolvedRule.rules.parameters && resolvedRule.rules.parameters.transparentNote;
+  if (tNote && isTransparentBlocks(blocks)) p3.push(tNote);
 
   if (includeNeg){
     const custom = [];
@@ -3272,6 +3359,13 @@ function isAnimeBlocks(blocks){
 function is3dBlocks(blocks){
   const vals = blocks.filter(b => b.key === "art_style").flatMap(b => b.parts.map(p => p.value.toLowerCase()));
   return vals.some(v => /\b3d\b|\bcgi\b|render/.test(v));
+}
+function isTransparentBlocks(blocks){
+  return blocks.some(b => b.parts.some(p => /transparent/i.test(p.value)));
+}
+function isOver2kRes(res){
+  if (!res) return false;
+  return /([48]k|3840|4096|7680|8192)/i.test(res);
 }
 
 function compactCameraTags(blocks){
@@ -3370,211 +3464,230 @@ function dedupeSubject(blocks){
   if (!word || !fm.value.toLowerCase().includes(word)) return blocks;
   return blocks.map(b => ({ ...b, parts: b.parts.filter(p => p !== st) })).filter(b => b.parts.length);
 }
+function orderBlocksByRules(blocks, orderSpec){
+  if (!Array.isArray(orderSpec) || !orderSpec.length) return blocks.slice();
+  const explicit = new Set(orderSpec.filter(k => k !== "$subjectSpecific"));
+  const byKey = new Map(blocks.map(b => [b.key, b]));
+  const subjectSpecific = blocks.filter(b => !explicit.has(b.key));
+  const out = [];
+  const used = new Set();
+  for (const key of orderSpec){
+    if (key === "$subjectSpecific"){
+      for (const b of subjectSpecific){ if (!used.has(b.key)){ out.push(b); used.add(b.key); } }
+    } else if (byKey.has(key) && !used.has(key)){
+      out.push(byKey.get(key)); used.add(key);
+    }
+  }
+  // Never silently drop unknown future builder categories: append any unmapped block to the prompt.
+  for (const b of blocks){ if (!used.has(b.key)) out.push(b); }
+  return out;
+}
+
+function evalRuleCondition(cond, ctx){
+  switch (cond){
+    case "always": return true;
+    case "photo": return ctx.photo;
+    case "vector": return ctx.vector;
+    case "anime": return ctx.anime;
+    case "3d": return ctx.is3d;
+    case "hasText": return ctx.hasText;
+    case "hasAnnotations": return ctx.hasAnnotations;
+    case "hasTextOrAnnotations": return ctx.hasText || ctx.hasAnnotations;
+    case "over2k": return ctx.over2k;
+    case "transparent": return ctx.transparent;
+    default: return false;
+  }
+}
+
+function resolveMappedResFlag(res, map){
+  if (!res || !isPlainObj(map)) return "";
+  const low = res.toLowerCase();
+  for (const [needle, flag] of Object.entries(map)){
+    if (low.includes(needle.toLowerCase())) return flag;
+  }
+  return "";
+}
+
+function renderTemplate(tpl, vars){
+  return String(tpl || "").replace(/{([a-zA-Z0-9_.]+)}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
+}
+
 function formatFor(platform, blocks, includeNeg){
   blocks = mergeAnimalDescription(blocks);
-  if (platform !== "generic" && platform !== "gemini") blocks = dedupeSubject(blocks);
+  const resolved = resolvePlatformRule(platform);
+  const r = resolved.rules || {};
+  const outCfg = r.output || {};
+  const renderer = outCfg.renderer || "prose";
+
+  if (outCfg.dedupeSubject) blocks = dedupeSubject(blocks);
   const neg = includeNeg ? negList() : "";
   const ar = aspectRatio(blocks);
   const core = withoutAspect(blocks);
   const res = resolution(blocks);
   if (!blocks.length && !neg) return "";
 
-  switch (platform){
-    case "generic":
-      return mode === "structured" ? fmtStructured(blocks, neg) : fmtFlat(blocks, neg);
+  if (renderer === "generic"){
+    return mode === "structured" ? fmtStructured(blocks, neg) : fmtFlat(blocks, neg);
+  }
+  if (renderer === "google"){
+    return formatGoogle(blocks, includeNeg, resolved);
+  }
 
-    case "gpt": {
-      const ordered = orderBlocks(core, ["image_type"], ["composition", "art_style", "color_palette", "mood_lighting", "annotations"]);
-      const lines = directProse(ordered, false);
-      const spec = [];
-      if (ar) spec.push(`Use a ${aspectOrientation(ar)}.`);
-      if (res) spec.push(resSentence(res));
-      if (spec.length) lines.push("Format: " + spec.join(" "));
-      const posAvoid = positiveAvoidText(includeNeg, "gpt");
-      if (posAvoid) lines.push("Constraints: " + posAvoid);
-      return lines.join("\n");
+  const ordered = orderBlocksByRules(core, r.order);
+  const negCfg = r.negative || {};
+  const paramCfg = r.parameters || {};
+  const weightCfg = r.weights || {};
+  const ctx = {
+    photo: isPhotoBlocks(core),
+    vector: isVectorBlocks(core),
+    anime: isAnimeBlocks(core),
+    is3d: is3dBlocks(core),
+    hasText: blocksHaveQuotedText(core),
+    hasAnnotations: core.some(b => b.key === "annotations"),
+    over2k: isOver2kRes(res),
+    transparent: isTransparentBlocks(blocks)
+  };
+  const vars = {
+    value: "",
+    ar,
+    res,
+    orientation: ar ? aspectOrientation(ar) : "",
+    resSentence: res ? resSentence(res) : "",
+    sdSize: ar && SD_SIZES[ar] ? SD_SIZES[ar] : "",
+    "model.name": resolved.modelName || resolved.currentModel || resolved.label
+  };
+
+  let promptBody = "";
+  const suffixFlags = [];
+
+  if (renderer === "comma"){
+    const camTags = compactCameraTags(core);
+    const noCam = splitCamera(ordered);
+    const applyW = weightCfg.mode === "apply";
+    const wCats = new Set(weightCfg.categories || []);
+    const wLabels = new Set(weightCfg.labels || []);
+    const wFactor = weightCfg.factor || 1.2;
+    const tags = noCam.flatMap(b => b.parts.map(p => {
+      const v = noDot(p.value);
+      return applyW && wCats.has(b.key) && wLabels.has(p.label) ? "(" + v + ":" + wFactor + ")" : v;
+    }));
+    if (camTags.length){
+      const imgCount = (noCam.find(b => b.key === "image_type")?.parts.length) || 0;
+      tags.splice(imgCount, 0, ...camTags);
     }
+    promptBody = tags.join(outCfg.joiner || ", ");
+  } else {
+    // Prose renderer
+    const stripCreate = outCfg.opening !== "create";
+    const lines = directProse(ordered, stripCreate);
 
-    case "gemini":
-      return formatGoogle(blocks, includeNeg);
-
-    case "midjourney": {
-      const ordered = orderBlocks(core, ["image_type"], ["art_style", "mood_lighting", "color_palette", "composition", "annotations"]);
-      const camTags = compactCameraTags(core);
-      const noCam = splitCamera(ordered);
-      const parts = noCam.flatMap(b => b.parts.map(p => noDot(p.value)));
-      if (camTags.length){
-        const imgCount = (noCam.find(b => b.key === "image_type")?.parts.length) || 0;
-        parts.splice(imgCount, 0, ...camTags);
+    // Inline prompt parameters (e.g. GPT Format: line, Meta, Grok)
+    const groupedParams = {};
+    const addInlineParam = (cfg, val) => {
+      if (!cfg || cfg.to !== "prompt" || !val) return;
+      const text = renderTemplate(cfg.template, Object.assign({}, vars, { value: val })).trim();
+      if (!text) return;
+      if (cfg.group){
+        if (!groupedParams[cfg.group]) groupedParams[cfg.group] = [];
+        groupedParams[cfg.group].push(text);
+      } else {
+        lines.push(text);
       }
-      const params = [];
-      if (ar) params.push(`--ar ${ar}`);
-      params.push("--raw");
-      if (neg) params.push(`--no ${neg.toLowerCase()}`);
-      return `${parts.join(", ")} ${params.join(" ")}`.trim();
+    };
+    addInlineParam(paramCfg.aspectRatio, ar);
+    addInlineParam(paramCfg.resolution, res);
+    for (const [grp, parts] of Object.entries(groupedParams)){
+      lines.push(grp + ": " + parts.join(" "));
     }
 
-    case "firefly": {
-      const ordered = orderBlocks(core, ["image_type"], ["art_style", "mood_lighting", "color_palette", "composition", "annotations"]);
-      const prose = directProse(ordered, true);
-      const posAvoid = positiveAvoidText(includeNeg, "flux");
-      if (posAvoid) prose.push(posAvoid);
-      const settings = [
-        `Content Type: ${isPhotoBlocks(core) ? "Photo" : "Art"}`
-      ];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      const artBlock = core.find(b => b.key === "art_style");
-      const med = artBlock?.parts.find(p => p.label === "Medium" || p.label === "Rendering style");
-      if (med) settings.push(`Style / Effects: match "${noDot(med.value)}" in Firefly's left panel`);
-      let out = prose.length ? `PROMPT\n${prose.join(" ")}` : "";
-      if (settings.length) out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
+    // Inline negative prompt modes (positive or direct)
+    if (negCfg.mode === "positive"){
+      const posAvoid = positiveAvoidText(includeNeg, negCfg.positiveStyle || "gpt");
+      if (posAvoid) lines.push((negCfg.prefix || "") + posAvoid);
+    } else if (negCfg.mode === "direct" && neg){
+      const negVal = negCfg.transform === "lowercase" ? neg.toLowerCase() : neg;
+      lines.push((negCfg.prefix || "Avoid: ") + endDot(negVal));
     }
 
-    case "ideogram": {
-      const ordered = orderBlocks(core, ["image_type"], ["art_style", "mood_lighting", "color_palette", "composition", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const styleType = isPhotoBlocks(core) ? "Realistic" : isVectorBlocks(core) ? "Design" : isAnimeBlocks(core) ? "Anime" : is3dBlocks(core) ? "3D" : "General";
-      const settings = [
-        `Style Type: ${styleType}`,
-        "Magic Prompt: Off (keep exact details) or Auto"
-      ];
-      if (ar) settings.unshift(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
+    promptBody = lines.join(outCfg.joiner || " ");
+  }
 
-    case "recraft": {
-      const ordered = orderBlocks(core, ["image_type"], ["composition", "art_style", "color_palette", "mood_lighting", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const hasText = core.some(b => b.key === "annotations") || blocksHaveQuotedText(core);
-      const recraftStyle = isPhotoBlocks(core) ? "Photorealism" : isVectorBlocks(core) ? "Vector Illustration" : "Digital Illustration";
-      const settings = [
-        `Style preset: ${recraftStyle} (or attach a V4 Style reference)`,
-        `Avoid text in image: ${hasText ? "Off (text requested)" : "On"}`
-      ];
-      if (ar) settings.unshift(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
+  // Suffix parameters (e.g. Midjourney --ar, --hd, --raw, --no)
+  if (paramCfg.aspectRatio && paramCfg.aspectRatio.to === "suffix" && ar){
+    suffixFlags.push(renderTemplate(paramCfg.aspectRatio.flag || "--ar {value}", Object.assign({}, vars, { value: ar })));
+  }
+  if (paramCfg.resolution && paramCfg.resolution.to === "suffix" && res){
+    const mapped = resolveMappedResFlag(res, paramCfg.resolution.map);
+    if (mapped) suffixFlags.push(mapped);
+  }
+  if (Array.isArray(paramCfg.extraFlags)){
+    for (const fl of paramCfg.extraFlags) if (fl) suffixFlags.push(fl);
+  }
+  if (negCfg.mode === "suffix" && neg){
+    const negVal = negCfg.transform === "lowercase" ? neg.toLowerCase() : neg;
+    suffixFlags.push((negCfg.prefix || "--no ") + negVal);
+  }
+  if (suffixFlags.length){
+    promptBody = (promptBody ? promptBody + " " : "") + suffixFlags.join(" ");
+  }
 
-    case "leonardo": {
-      const ordered = orderBlocks(core, ["image_type"], ["art_style", "mood_lighting", "color_palette", "composition", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const modelHint = isPhotoBlocks(core) ? "Kino XL or Phoenix 1.0" : isAnimeBlocks(core) ? "Anime XL or Phoenix 1.0" : "Phoenix 1.0 or Lucid Origin";
-      const settings = [`Model: ${modelHint}`];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Dimensions / Resolution: ${res}`);
-      else if (ar && SD_SIZES[ar]) settings.push(`Dimensions: ${SD_SIZES[ar]}`);
-      settings.push("Prompt Enhance: Off (prompt is already structured)");
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "meta": {
-      const ordered = orderBlocks(core, ["image_type"], ["composition", "art_style", "mood_lighting", "color_palette", "annotations"]);
-      const prose = directProse(ordered, false);
-      if (ar) prose.push(`Compose the image in a ${aspectOrientation(ar)}.`);
-      if (res) prose.push(resSentence(res));
-      const posAvoid = positiveAvoidText(includeNeg, "gpt");
-      if (posAvoid) prose.push(posAvoid);
-      return prose.join(" ");
-    }
-
-    case "krea": {
-      const ordered = orderBlocks(core, ["image_type"], ["composition", "art_style", "mood_lighting", "color_palette", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const modelHint = core.some(b => b.key === "annotations") ? "Krea 3 or Ideogram" : "Krea 3 (supports Negative Prompt) or FLUX (skip Negative Prompt)";
-      const settings = [`Model: ${modelHint}`];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "openart": {
-      const ordered = orderBlocks(core, ["image_type"], ["mood_lighting", "art_style", "color_palette", "composition", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const settings = ["Model: Default / FLUX (ignores Negative Prompt) or SDXL (uses Negative Prompt)"];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "picsart": {
-      const ordered = orderBlocks(core, ["image_type"], ["art_style", "mood_lighting", "color_palette", "composition", "annotations"]);
-      const prose = directProse(ordered, true).join(" ");
-      let out = prose ? `PROMPT\n${prose}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const settings = [`Style preset: ${suggestStylePreset(core)}`];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "flux": {
-      const ordered = orderBlocks(core, ["image_type"], ["composition", "art_style", "mood_lighting", "color_palette", "annotations"]);
-      const prose = directProse(ordered, true);
-      const posAvoid = positiveAvoidText(includeNeg, "flux");
-      if (posAvoid) prose.push(posAvoid);
-      const body = prose.join(" ");
-      if (!ar && !res) return body;
-      let out = body ? `PROMPT\n${body}` : "";
-      const settings = [];
-      if (ar) settings.push(`Aspect ratio: ${ar}`);
-      if (res) settings.push(`Resolution: ${res}`);
-      if (settings.length) out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "sd": {
-      const ordered = orderBlocks(core, ["image_type", "art_style"], ["mood_lighting", "color_palette", "composition", "annotations"]);
-      const camTags = compactCameraTags(core);
-      const noCam = splitCamera(ordered);
-      const weightedLabels = new Set(["Medium", "Rendering style", "Linework", "Dominant"]);
-      const tags = noCam.flatMap(b => b.parts.map(p => {
-        const v = noDot(p.value);
-        return (b.key === "art_style" || b.key === "color_palette") && weightedLabels.has(p.label)
-          ? `(${v}:1.2)` : v;
-      }));
-      if (camTags.length){
-        const imgCount = (noCam.find(b => b.key === "image_type")?.parts.length) || 0;
-        tags.splice(imgCount, 0, ...camTags);
+  // Build SETTINGS lines from declarative specs + parameter settings
+  const settings = [];
+  if (Array.isArray(r.settings)){
+    for (const spec of r.settings){
+      if (spec.when && !evalRuleCondition(spec.when, ctx)) continue;
+      let val = "";
+      if (Array.isArray(spec.choose)){
+        const match = spec.choose.find(c => evalRuleCondition(c.when, ctx));
+        val = match ? match.value : "";
+      } else {
+        val = spec.value || "";
       }
-      const promptStr = tags.join(", ");
-      const wordCount = promptStr.split(/\s+/).filter(Boolean).length;
-      let out = promptStr ? `PROMPT\n${promptStr}` : "";
-      if (neg) out += (out ? "\n\n" : "") + `NEGATIVE PROMPT\n${neg.toLowerCase()}`;
-      const settings = [`Resolution: ${res || (ar ? (SD_SIZES[ar] || ar) : "1024 x 1024 (SDXL native)")}`];
-      if (wordCount > 65) settings.push(`CLIP note: ~${wordCount} words — core subject and style tags are front-loaded for CLIP's 77-token chunk`);
-      out += (out ? "\n\n" : "") + `SETTINGS\n${settings.join("\n")}`;
-      return out;
-    }
-
-    case "grok": {
-      let out = proseSentences(core).join(" ");
-      if (ar) out += (out ? " " : "") + `Use a ${ar} aspect ratio.`;
-      if (res) out += (out ? " " : "") + resSentence(res);
-      if (neg) out += (out ? " " : "") + `Avoid: ${endDot(neg.toLowerCase())}`;
-      return out;
+      if (val) settings.push((spec.label ? spec.label + ": " : "") + renderTemplate(val, vars));
     }
   }
-  return "";
+  if (paramCfg.aspectRatio && paramCfg.aspectRatio.to === "settings" && ar){
+    settings.push(renderTemplate(paramCfg.aspectRatio.template || "Aspect ratio: {value}", Object.assign({}, vars, { value: ar })));
+  }
+  if (paramCfg.resolution && paramCfg.resolution.to === "settings"){
+    if (res){
+      settings.push(renderTemplate(paramCfg.resolution.template || "Resolution: {value}", Object.assign({}, vars, { value: res })));
+    } else if (paramCfg.resolution.fallbackFromAr && ar && SD_SIZES[ar]){
+      settings.push(renderTemplate(paramCfg.resolution.fallbackFromAr, vars));
+    } else if (paramCfg.resolution.defaultFallback){
+      settings.push(renderTemplate(paramCfg.resolution.defaultFallback, vars));
+    }
+  }
+  if (paramCfg.clipNoteOverWords && promptBody){
+    const wc = promptBody.split(/s+/).filter(Boolean).length;
+    if (wc > paramCfg.clipNoteOverWords){
+      settings.push("CLIP note: ~" + wc + " words — core subject and style tags are front-loaded for CLIP's 77-token chunk");
+    }
+  }
+
+  // Assemble output blocks (prompt, optional negative, optional settings)
+  const blocksWanted = Array.isArray(outCfg.blocks) ? outCfg.blocks : ["prompt"];
+  const wantNeg = blocksWanted.includes("negative") && negCfg.mode === "separate" && !!neg;
+  const wantSettings = blocksWanted.includes("settings") && settings.length > 0;
+
+  if (!wantNeg && !wantSettings && blocksWanted.length === 1){
+    return promptBody.trim();
+  }
+  if (!wantNeg && !wantSettings && paramCfg.settingsWhenEmpty === false){
+    return promptBody.trim();
+  }
+
+  const sections = [];
+  if (promptBody) sections.push("PROMPT\n" + promptBody);
+  if (wantNeg){
+    const negVal = negCfg.transform === "lowercase" ? neg.toLowerCase() : neg;
+    const negHeader = negCfg.prefix || "NEGATIVE PROMPT";
+    sections.push(negHeader + "\n" + negVal);
+  }
+  if (wantSettings){
+    sections.push("SETTINGS\n" + settings.join("\n"));
+  }
+  return sections.join("\n\n");
 }
 
 
@@ -3585,23 +3698,12 @@ let lastFullText = "";
 let trimActive = false;
 let shownPromptText = "";
 
-const PLATFORM_NOTES = {
-  generic: "The generic format is neutral, so the result depends on whichever generator you paste it into.",
-  gpt: "GPT Image tends to follow details and quoted text fairly literally, so specific wording is likely to be respected.",
-  gemini: "Gemini (Nano Banana) tends to work best with natural sentences and may let reference images or Style Packs override the style you describe.",
-  midjourney: "Midjourney tends to add its own aesthetic polish unless --raw is used, which this prompt already includes.",
-  firefly: "Firefly's result tends to depend on the Content Type setting, so matching Photo or Art in its panel is likely to matter.",
-  ideogram: "Ideogram tends to handle text and design layouts well, and Magic Prompt set to Off is likely to keep your details closer to what you wrote.",
-  recraft: "Recraft tends to be strong with text and design work, and the chosen Style preset is likely to shape the overall look.",
-  leonardo: "Leonardo tends to vary by model, so the suggested model and Prompt Enhance setting are likely to affect how closely it follows the prompt.",
-  meta: "Meta AI tends to respond well to conversational descriptions and may add its own interpretation to loosely described details.",
-  krea: "Krea tends to depend on the selected model, and FLUX-based models are likely to ignore negative prompts.",
-  openart: "OpenArt tends to depend on the chosen model, and FLUX models are likely to ignore negative prompts while SDXL models use them.",
-  picsart: "Picsart tends to be influenced by its Style preset, so a preset that matches the described style is likely to help.",
-  flux: "FLUX tends to follow natural prose well, though the result depends on the model and settings in your interface.",
-  sd: "Stable Diffusion tends to weigh the first tokens most and reads prompts in 77-token chunks, and the result depends on the model and weights.",
-  grok: "Grok Imagine tends to follow natural-language descriptions and may interpret loosely described details freely."
-};
+const PLATFORM_NOTES = Object.fromEntries(
+  Object.entries(ACTIVE_PLATFORM_RULES.platforms).map(([k]) => {
+    const res = resolvePlatformRule(k);
+    return [k, (res.rules && res.rules.note) || ""];
+  })
+);
 
 function summaryValue(blocks, label){
   for (const b of blocks) for (const p of b.parts) if (p.label === label) return noDot(p.value);
@@ -3795,40 +3897,19 @@ function setPreviewView(view){
 
 /* Length guidance. Sources are listed beside each entry.
    Token counts are approximate (about words x 1.33). */
-const LENGTH_GUIDE = {
-  // No platform; neutral reference. No limit.
-  generic:    { name: "Generic", idealWords: 0 },
-  // Hard max 32,000 characters: https://developers.openai.com/api/reference/resources/images/methods/generate/
-  gpt:        { name: "GPT Image", hardChars: 32000, idealWords: 300 },
-  // No published prompt cap for image generation; input context is large. Conservative ideal.
-  // https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations
-  gemini:     { name: "Gemini", idealWords: 300 },
-  // V8.x shortens prompts over 1,024 characters; V9 raised this to 4,096.
-  // https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics
-  midjourney: { name: "Midjourney", hardChars: 4096, idealWords: 120 },
-  // Adobe staff: Firefly currently limits prompts to around 1,000 characters.
-  // https://community.adobe.com/questions-404/firefly-does-not-allow-me-to-input-a-prompt-that-70-words-long-1551951
-  firefly:    { name: "Firefly", hardChars: 1000, idealWords: 80 },
-  // Up to 10,000 characters: https://docs.ideogram.ai/help/files-and-limits
-  ideogram:   { name: "Ideogram", hardChars: 10000, idealWords: 200 },
-  // 10,000 characters on V4+, 1,000 on V2/V3: https://www.recraft.ai/docs/api-reference/appendix
-  recraft:    { name: "Recraft", hardChars: 10000, idealWords: 150 },
-  // No official limit found. Conservative ideal, no hard limit.
-  leonardo:   { name: "Leonardo", idealWords: 150 },
-  meta:       { name: "Meta AI", idealWords: 150 },
-  krea:       { name: "Krea", idealWords: 150 },
-  openart:    { name: "OpenArt", idealWords: 150 },
-  picsart:    { name: "Picsart", idealWords: 150 },
-  // T5 max_sequence_length defaults to 512 (dev): https://huggingface.co/docs/diffusers/api/pipelines/flux
-  // schnell example uses max_sequence_length=256: https://huggingface.co/black-forest-labs/FLUX.1-schnell
-  flux:       { name: "FLUX", hardTokens: 512, idealTokens: 256 },
-  // CLIP reads 77 tokens per chunk (75 plus start/end tokens). Longer prompts are chunked, not rejected.
-  // https://yangzixiong.com/en/guides/clip-tokens
-  sd:         { name: "Stable Diffusion", hardTokens: 75, idealTokens: 60 },
-  // xAI publishes no limit; a third-party test found 20,000 characters accepted. Treated as no hard limit.
-  // https://blog.laozhang.ai/en/posts/grok-imagine-prompt-character-limit
-  grok:       { name: "Grok", idealWords: 200 }
-};
+const LENGTH_GUIDE = Object.fromEntries(
+  Object.entries(ACTIVE_PLATFORM_RULES.platforms).map(([k, v]) => {
+    const res = resolvePlatformRule(k);
+    const lim = (res.rules && res.rules.limits) || {};
+    const entry = { name: v.label || k };
+    if (lim.hardChars) entry.hardChars = lim.hardChars;
+    if (lim.idealWords != null) entry.idealWords = lim.idealWords;
+    if (lim.hardTokens) entry.hardTokens = lim.hardTokens;
+    if (lim.idealTokens) entry.idealTokens = lim.idealTokens;
+    if (lim.negativeHardChars) entry.negativeHardChars = lim.negativeHardChars;
+    return [k, entry];
+  })
+);
 
 function positivePromptOf(text, platform){
   let t = String(text || "");
@@ -3994,7 +4075,7 @@ function changed(){
 }
 function platformChanged(){
   const p = $("#platform").value;
-  $("#hint").textContent = PLATFORMS[p].hint;
+  renderPlatformHint(p);
   $("#tabs").style.visibility = p === "generic" ? "visible" : "hidden";
   generate();
 }
@@ -4361,7 +4442,7 @@ function applyExtraSettings(x){
   $("#live").checked = x.u !== false;
   if (typeof x.al === "boolean") avoidLocked = x.al;
   updateAvoidGroup();
-  $("#hint").textContent = PLATFORMS[$("#platform").value].hint;
+  renderPlatformHint($("#platform").value);
   $("#tabs").style.visibility = $("#platform").value === "generic" ? "visible" : "hidden";
   applyLockView();
   updateGroupLocks();
