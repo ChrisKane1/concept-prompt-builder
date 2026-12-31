@@ -473,8 +473,8 @@
   @media (max-width:760px){.clear-pop{z-index:90}}
 
   /* ---------- Batch 51: prompt bin and saved prompts ---------- */
-  .bin-actions{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:stretch}
-  .bin-add-wrap{display:flex;gap:6px;min-width:0}
+  .bin-actions{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+  .bin-add-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;min-width:0}
   .bin-actions button{border-radius:2px;padding:7px 8px;font-size:13px;white-space:nowrap}
   .bin-add-wrap #addBinBtn{flex:1 1 auto;min-width:0;background:#4f7d5c;border-color:#4f7d5c;color:#fff}
   .bin-add-wrap #addBinBtn:hover:not(:disabled){background:#426b4e;border-color:#426b4e}
@@ -482,7 +482,6 @@
   #binBadge{flex:0 0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line)}
   body.dark #binBadge{background:#2c323a}
   #binBadge:hover{border-color:#8996a2}
-  #savePromptBtn{width:100%}
   .lib-view{position:fixed;top:var(--header-h);left:0;right:0;bottom:0;z-index:66;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
   .lib-view[hidden]{display:none}
   .lib-view:fullscreen{top:0;background:var(--bg)}
@@ -568,6 +567,17 @@
     #printDoc pre{white-space:pre-wrap;font-family:inherit;font-size:11pt;margin:0}
     #printDoc .pn{font-style:italic;margin-top:4pt}
     #printDoc .pi{page-break-inside:avoid}
+  }
+
+  /* ---------- Batch 52: combined prompt library ---------- */
+  .lib-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px}
+  .lib-tabs button{background:transparent;color:var(--muted);border:none;border-bottom:3px solid transparent;border-radius:2px 2px 0 0;padding:9px 24px;font-size:14px;font-weight:600}
+  .lib-tabs button:hover{background:var(--accent-soft);color:var(--ink)}
+  .lib-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:#4f7d5c;background:var(--accent-soft)}
+  .lib-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .saved-storage-hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+  @media (max-width:760px){
+    .lib-tabs button{flex:1 1 0;padding:9px 12px;min-height:42px}
   }
 </style>
 </head>
@@ -5408,7 +5418,7 @@ document.addEventListener("keydown", e => {
   const foot = document.querySelector(".preview-foot");
   const row = document.createElement("div");
   row.className = "bin-actions";
-  row.innerHTML = '<div class="bin-add-wrap"><button type="button" id="addBinBtn" data-tooltip="Add the current prompt to the prompt bin">Add to bin</button><button type="button" id="binBadge" data-tooltip="Open the prompt bin" aria-label="Open the prompt bin">Bin · 0</button></div><button type="button" class="btn-ghost" id="savePromptBtn" data-tooltip="Save the current prompt to a folder">Save</button>';
+  row.innerHTML = '<div class="bin-add-wrap"><button type="button" id="addBinBtn" data-tooltip="Add the current prompt to the prompt bin">Add to bin</button><button type="button" id="binBadge" data-tooltip="Open the prompt bin" aria-label="Open the prompt bin">Bin · 0</button></div>';
   foot.insertBefore(row, $id("count"));
 
   function currentPromptText(){
@@ -5421,7 +5431,6 @@ document.addEventListener("keydown", e => {
     $id("binBadge").textContent = "Bin · " + n;
     const blank = !currentPromptText();
     $id("addBinBtn").disabled = blank;
-    $id("savePromptBtn").disabled = blank;
   }
   const origRefresh = refreshGeneratedViews;
   refreshGeneratedViews = function(){ origRefresh.apply(this, arguments); updateBadge(); };
@@ -5477,8 +5486,7 @@ document.addEventListener("keydown", e => {
     return b;
   };
   const binMenu = mk("menuBin", "Prompt bin", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>');
-  const savedMenu = mk("menuSaved", "Saved prompts", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>');
-  hist.after(binMenu, savedMenu);
+  hist.after(binMenu);
 
   // Full screen view.
   const view = document.createElement("section");
@@ -5486,7 +5494,7 @@ document.addEventListener("keydown", e => {
   view.id = "libView";
   view.hidden = true;
   view.setAttribute("aria-label", "Prompt library");
-  view.innerHTML = '<div class="lib-inner"><div class="lib-head"><button type="button" class="lib-back" id="libBack">Back to builder</button><h2 id="libTitle">Prompt bin</h2></div><div class="lib-toolbar" id="libToolbar"></div><p class="lib-note" id="libNote" hidden></p><div id="libBody"></div></div>';
+  view.innerHTML = '<div class="lib-inner"><div class="lib-head"><button type="button" class="lib-back" id="libBack">Back to builder</button><h2 id="libTitle">Prompt bin</h2></div><div class="lib-tabs" id="libTabs" role="tablist" aria-label="Prompt library"><button type="button" role="tab" id="libTabBin" data-lib-tab="bin" aria-controls="libBody" aria-selected="true">Bin</button><button type="button" role="tab" id="libTabSaved" data-lib-tab="saved" aria-controls="libBody" aria-selected="false" tabindex="-1">Saved</button></div><div class="lib-toolbar" id="libToolbar"></div><p class="lib-note" id="libNote" hidden></p><div id="libBody"></div></div>';
   document.body.appendChild(view);
   let libOpen = null, libReturn = null, docView = false, currentFolder = null;
 
@@ -5520,8 +5528,26 @@ document.addEventListener("keydown", e => {
     if (libReturn && libReturn.focus && libReturn.isConnected) libReturn.focus({ preventScroll: true });
   }
   $id("libBack").addEventListener("click", closeLib);
+  function switchLibTab(which, focus){
+    if (!libOpen) return;
+    closeConfirm(false);
+    libOpen = which;
+    renderLib();
+    view.scrollTop = 0;
+    if (focus) $id(which === "bin" ? "libTabBin" : "libTabSaved").focus({ preventScroll: true });
+  }
+  $id("libTabs").addEventListener("click", e => {
+    const t = e.target.closest("[data-lib-tab]");
+    if (t) switchLibTab(t.dataset.libTab, false);
+  });
+  $id("libTabs").addEventListener("keydown", e => {
+    if (["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){
+      e.preventDefault();
+      const next = e.key === "Home" ? "bin" : e.key === "End" ? "saved" : (libOpen === "bin" ? "saved" : "bin");
+      switchLibTab(next, true);
+    }
+  });
   binMenu.addEventListener("click", () => openLib("bin"));
-  savedMenu.addEventListener("click", () => openLib("saved"));
   $id("binBadge").addEventListener("click", () => openLib("bin"));
   $id("menuHome").addEventListener("click", () => { if (libOpen) closeLib(); }, true);
 
@@ -5672,6 +5698,7 @@ document.addEventListener("keydown", e => {
         '<button type="button" class="btn-ghost icon-btn" data-act="down" aria-label="Move down" data-tooltip="Move down"' + (i === total - 1 ? " disabled" : "") + ">↓</button>") +
       '<button type="button" class="btn-ghost" data-act="copy">Copy</button>' +
       '<button type="button" class="btn-ghost" data-act="load" data-tooltip="Load these picks back into the builder (can be undone)">Load</button>' +
+      (savedMode ? "" : '<button type="button" class="btn-ghost" data-act="save" data-tooltip="Save this prompt to a folder">Save to folder</button>') +
       '<button type="button" class="del" data-act="delete">Delete</button>' +
       "</div></article>";
   }
@@ -5682,6 +5709,13 @@ document.addEventListener("keydown", e => {
     const fsOk = !!document.fullscreenEnabled;
     const fsBtn = fsOk ? '<button type="button" class="btn-ghost" id="libFs">' + (document.fullscreenElement ? "Exit full screen" : "Full screen") + "</button>" : "";
     note.hidden = true;
+    view.querySelectorAll("[data-lib-tab]").forEach(t => {
+      const active = t.dataset.libTab === libOpen;
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    body.setAttribute("role", "tabpanel");
+    body.setAttribute("aria-labelledby", libOpen === "bin" ? "libTabBin" : "libTabSaved");
     if (libOpen === "bin"){
       $id("libTitle").textContent = "Prompt bin";
       tb.innerHTML = '<button type="button" class="btn-ghost" id="binCopyAll">Copy all</button>' +
@@ -5704,7 +5738,7 @@ document.addEventListener("keydown", e => {
         body.innerHTML = bin.items.map((x, i) => cardHtml(x, i, bin.items.length, false)).join("");
       }
     } else {
-      $id("libTitle").textContent = "Saved prompts";
+      $id("libTitle").textContent = "Prompt bin";
       tb.innerHTML = '<button type="button" class="btn-ghost" id="savedExport">Export saved list</button>' +
         '<button type="button" class="btn-ghost" id="savedImport">Import saved list</button>' +
         '<input type="file" id="savedFile" accept=".json,application/json" hidden>' + fsBtn;
@@ -5716,9 +5750,9 @@ document.addEventListener("keydown", e => {
         '<button type="button" class="icon-btn" data-act="frename" aria-label="Rename folder" data-tooltip="Rename folder">✎</button>' +
         '<button type="button" class="icon-btn" data-act="fdelete" aria-label="Delete folder" data-tooltip="Delete folder">×</button></div>').join("") : '<p class="bin-meta" style="margin:4px 6px">No folders yet.</p>') +
         '<div class="folder-new"><input id="newFolderName" placeholder="New folder" aria-label="New folder name"><button type="button" class="btn-ghost" id="newFolderBtn">Add</button></div></div>';
-      const right = '<div class="saved-list">' + (!folder ? '<p class="lib-empty">No saved prompts yet. Use Save in the prompt panel.</p>' :
+      const right = '<div class="saved-list">' + (!folder ? '<p class="lib-empty">No saved prompts yet. Add a prompt to the bin, then use Save to folder on its card.</p>' :
         (!folder.items.length ? '<p class="lib-empty">This folder is empty.</p>' : folder.items.map((x, i) => cardHtml(x, i, folder.items.length, true)).join(""))) + "</div>";
-      body.innerHTML = '<div class="saved-layout">' + left + right + "</div>";
+      body.innerHTML = '<p class="saved-storage-hint">Saved in this browser only. Use Export to keep a file or move them to another browser.</p><div class="saved-layout">' + left + right + "</div>";
     }
   }
 
@@ -5873,6 +5907,7 @@ document.addEventListener("keydown", e => {
     if (act === "up") moveItem(arr, i, -1);
     if (act === "down") moveItem(arr, i, 1);
     if (act === "copy") copy(x.text);
+    if (act === "save" && inBin) openDialog("save", x);
     if (act === "load") loadItem(x);
     if (act === "delete"){
       askConfirm(b, 'Delete "' + x.title + '"?', () => {
@@ -5937,15 +5972,15 @@ document.addEventListener("keydown", e => {
     '<label for="libDialogNew">Or create a new folder</label><input id="libDialogNew" type="text" placeholder="New folder name"></div>' +
     '<div class="lib-dialog-actions"><button type="button" class="btn-ghost" id="libDialogCancel">Cancel</button><button type="button" class="primary" id="libDialogOk">Save</button></div></div>';
   document.body.appendChild(dlg);
-  let dlgMode = "save", dlgText = "", dlgReturn = null;
-  function openDialog(mode){
+  let dlgMode = "save", dlgItem = null, dlgReturn = null;
+  function openDialog(mode, source){
     dlgMode = mode;
     dlgReturn = document.activeElement;
-    dlgText = mode === "save" ? currentPromptText() : "";
-    if (mode === "save" && !dlgText) return;
-    $id("libDialogTitle").textContent = mode === "save" ? "Save prompt" : "Save bin as folder";
+    dlgItem = mode === "save" && source ? Object.assign({}, source) : null;
+    if (mode === "save" && !dlgItem) return;
+    $id("libDialogTitle").textContent = mode === "save" ? "Save to folder" : "Save bin as folder";
     $id("libDialogNameLabel").textContent = mode === "save" ? "Name" : "Folder name";
-    $id("libDialogName").value = mode === "save" ? autoTitle() : "Bin " + new Date().toLocaleDateString();
+    $id("libDialogName").value = mode === "save" ? dlgItem.title : "Bin " + new Date().toLocaleDateString();
     $id("libDialogFolderWrap").hidden = mode !== "save";
     $id("libDialogFolder").innerHTML = saved.folders.map(f => '<option value="' + escapeAttr(f.id) + '">' + escapeHtml(f.name) + "</option>").join("") || '<option value="">Saved</option>';
     $id("libDialogNew").value = "";
@@ -5965,13 +6000,13 @@ document.addEventListener("keydown", e => {
   function dialogOk(){
     const name = $id("libDialogName").value.trim();
     if (dlgMode === "save"){
-      if (!dlgText){ closeDialog(); return; }
+      if (!dlgItem){ closeDialog(); return; }
       libCheckpoint();
       const newName = $id("libDialogNew").value.trim();
       let f;
       if (newName) f = folderByName(newName);
       else f = saved.folders.find(x => x.id === $id("libDialogFolder").value) || folderByName("Saved");
-      const item = captureItem(dlgText);
+      const item = Object.assign({}, dlgItem, { id: uid() });
       item.title = name || item.title;
       f.items.push(item);
       currentFolder = f.id;
@@ -5995,7 +6030,6 @@ document.addEventListener("keydown", e => {
       libToast("Saved " + added + " prompt" + (added === 1 ? "" : "s") + ' to "' + f.name + '"');
     }
   }
-  $id("savePromptBtn").addEventListener("click", () => openDialog("save"));
   $id("libDialogCancel").addEventListener("click", closeDialog);
   $id("libDialogOk").addEventListener("click", dialogOk);
   dlg.addEventListener("keydown", e => {
