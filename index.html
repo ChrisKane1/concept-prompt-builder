@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image Concept Prompt Builder</title>
+<title>Image Concept Prompt Builder | Free AI Art Prompt Generator for Midjourney, ChatGPT &amp; Gemini</title>
+<meta name="description" content="Build detailed AI image prompts by category for Midjourney, ChatGPT, Gemini, FLUX, Firefly and more. Free, works offline, by VocalForge.">
 <style>
   :root{
     --accent:#56636f; --accent-dark:#3b444d; --accent-soft:#e7eaed;
@@ -160,7 +161,7 @@
   body.intro #topSections .section[data-sec="image_type"] .fields{padding:14px 16px;gap:11px}
   body.intro #topSections .section[data-sec="image_type"] label{font-size:13.5px;margin-bottom:5px}
   body.intro #topSections .section[data-sec="image_type"] select, body.intro #topSections .section[data-sec="image_type"] input[type=text]{font-size:14.5px;padding:8px 10px}
-  body.intro .intro-hint{display:block;grid-column:2;text-align:center;margin:16px 0 0;font-size:14px;color:var(--muted)}
+  body.intro .intro-hint{display:none;grid-column:2;text-align:center;margin:16px 0 0;font-size:14px;color:var(--muted)}
   /* reserve the gray group's space in the intro so nothing above it moves when it appears */
   .mid-spacer{grid-column:1/-1;height:0}
   body.intro .mid-spacer{height:var(--mid-reserve,0px)}
@@ -332,6 +333,35 @@
     .preview-include-random{gap:5px}
   }
 
+
+  /* ---------- Subject tiles on the opening screen ---------- */
+  #subjectPicker{display:none}
+  body.intro #subjectPicker{display:block;grid-column:2;min-width:0;padding:4px 0 0}
+  body.intro:not(.intro-custom) #topSections{display:none}
+  body.intro.intro-custom #subjectPicker{display:none}
+  .subject-picker-head{text-align:center;margin:0 0 18px}
+  .subject-picker-head h2{margin:0;font-size:20px;font-weight:650;letter-spacing:.2px;color:var(--ink)}
+  .subject-picker-head p{margin:5px 0 0;font-size:14px;color:var(--muted)}
+  .subject-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .subject-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:120px;margin:0;padding:14px 8px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:inherit;cursor:pointer;transition:background .12s,border-color .12s}
+  .subject-tile img{display:block;flex:none;width:40px;height:40px;object-fit:contain;pointer-events:none}
+  .subject-tile img.broken{display:none}
+  .subject-tile .label{text-align:center;font-size:14px;line-height:1.3;font-weight:500;max-width:100%;overflow-wrap:normal;word-break:normal}
+  .subject-tile:hover{background:var(--accent-soft);border-color:#8996a2}
+  body.dark .subject-tile:hover{background:#323a43;border-color:#687480}
+  .subject-tile:focus-visible{outline:2px solid #8fb89a;outline-offset:2px}
+  .subject-tile[aria-pressed="true"]{border-color:#8fb89a;box-shadow:inset 0 0 0 1px #8fb89a;background:#dceade;color:#294e34}
+  body.dark .subject-tile[aria-pressed="true"]{background:#304137;color:#d3e8d8}
+  @media (max-width:1180px){ .subject-tiles{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:760px){
+    body.intro #subjectPicker{grid-column:auto;width:100%}
+    .subject-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .subject-tile{min-height:104px;gap:8px;padding:12px 4px}
+    .subject-tile img{width:36px;height:36px}
+    .subject-tile .label{font-size:12.5px}
+  }
+  @media (max-width:420px){ .subject-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
   /* ---------- Phone layout ---------- */
   .mobile-bar,.sheet-close,.sheet-backdrop{display:none}
   .lbl-short{display:none}
@@ -392,6 +422,10 @@
       <button type="button" class="grp-clear" id="topGroupClear" data-group="top" data-tooltip="Clear style and image settings" aria-label="Clear style and image settings" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
     <div class="sections" id="topSections"></div>
+    <div id="subjectPicker">
+      <div class="subject-picker-head"><h2>Choose a subject</h2><p>Pick a subject type to begin.</p></div>
+      <div class="subject-tiles" id="subjectTiles" role="group" aria-label="Choose a subject"></div>
+    </div>
     <p class="intro-hint" id="introHint">Pick a subject type to begin.</p>
     <hr class="divider grp-hr">
     <div class="grp-col" id="midGroupCol">
@@ -4655,6 +4689,81 @@ document.addEventListener("keydown", e => {
   fit();
 })();
 
+
+
+/* ---------- Subject tiles (opening screen) ---------- */
+(function subjectTiles(){
+  const grid = $("#subjectTiles");
+  const subject = sel("image_type", 0);
+  if (!grid || !subject) return;
+  const slug = label => label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const options = Array.from(subject.options).filter(o => o.value);
+  options.sort((a, b) => (a.value === CUSTOM) - (b.value === CUSTOM));
+  options.forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "subject-tile";
+    b.dataset.value = o.value;
+    b.setAttribute("aria-pressed", "false");
+    const img = document.createElement("img");
+    img.alt = "";
+    img.width = 40; img.height = 40;
+    img.decoding = "async";
+    img.dataset.slug = slug(o.textContent);
+    img.addEventListener("error", () => img.classList.add("broken"));
+    const label = document.createElement("span");
+    label.className = "label";
+    o.textContent.split("/").forEach((part, i) => { if (i) label.appendChild(document.createElement("wbr")); label.appendChild(document.createTextNode(i ? "/" + part : part)); });
+    b.append(img, label);
+    grid.appendChild(b);
+  });
+  function syncIcons(){
+    const theme = document.body.classList.contains("dark") ? "dark" : "light";
+    grid.querySelectorAll("img").forEach(img => {
+      const src = "png-" + theme + "/subject-" + img.dataset.slug + "-" + theme + ".png";
+      if (img.getAttribute("src") !== src){ img.classList.remove("broken"); img.setAttribute("src", src); }
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) img.classList.add("broken");
+    });
+  }
+  function syncSelected(){
+    grid.querySelectorAll(".subject-tile").forEach(b => b.setAttribute("aria-pressed", b.dataset.value === subject.value ? "true" : "false"));
+    document.body.classList.toggle("intro-custom", subject.value === CUSTOM);
+  }
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".subject-tile");
+    if (!b) return;
+    subject.value = b.dataset.value;
+    subject.dispatchEvent(new Event("change", { bubbles: true }));
+    syncSelected();
+    if (b.dataset.value === CUSTOM){
+      const c = cus("image_type", 0);
+      if (c) c.focus({ preventScroll: true });
+    }
+  });
+  grid.addEventListener("keydown", e => {
+    const keys = ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const tiles = Array.from(grid.querySelectorAll(".subject-tile"));
+    const i = tiles.indexOf(document.activeElement);
+    if (i < 0) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    let n = i;
+    if (e.key === "ArrowRight") n = i + 1;
+    if (e.key === "ArrowLeft") n = i - 1;
+    if (e.key === "ArrowDown") n = i + cols;
+    if (e.key === "ArrowUp") n = i - cols;
+    if (e.key === "Home") n = 0;
+    if (e.key === "End") n = tiles.length - 1;
+    n = Math.max(0, Math.min(tiles.length - 1, n));
+    e.preventDefault();
+    tiles[n].focus();
+  });
+  subject.addEventListener("change", syncSelected);
+  new MutationObserver(() => { syncIcons(); syncSelected(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(syncSelected).observe(subject, { attributes: true, childList: true });
+  syncIcons();
+  syncSelected();
+})();
 
 </script>
 </body>
