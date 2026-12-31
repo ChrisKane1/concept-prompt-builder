@@ -471,6 +471,104 @@
   body .clear-pop #clearYes:hover{background:#6a2228;border-color:#6a2228;color:#fff}
   .clear-pop #clearNo:focus,.clear-pop #clearNo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   @media (max-width:760px){.clear-pop{z-index:90}}
+
+  /* ---------- Batch 51: prompt bin and saved prompts ---------- */
+  .bin-actions{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+  .bin-add-wrap{display:flex;gap:6px;min-width:0}
+  .bin-actions button{border-radius:2px;padding:7px 8px;font-size:13px;white-space:nowrap}
+  .bin-add-wrap #addBinBtn{flex:1 1 auto;min-width:0;background:#4f7d5c;border-color:#4f7d5c;color:#fff}
+  .bin-add-wrap #addBinBtn:hover:not(:disabled){background:#426b4e;border-color:#426b4e}
+  .bin-actions button:disabled{opacity:.45;cursor:default}
+  #binBadge{flex:0 0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  body.dark #binBadge{background:#2c323a}
+  #binBadge:hover{border-color:#8996a2}
+  #savePromptBtn{width:100%}
+  .lib-view{position:fixed;top:var(--header-h);left:0;right:0;bottom:0;z-index:66;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+  .lib-view[hidden]{display:none}
+  .lib-view:fullscreen{top:0;background:var(--bg)}
+  body.lib-open{overflow:hidden}
+  body.lib-open .mobile-bar{display:none}
+  .lib-inner{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
+  .lib-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .lib-head h2{margin:0;font-size:20px;flex:1 1 auto}
+  .lib-view button{border-radius:2px}
+  .lib-back{background:#4f7d5c;border-color:#4f7d5c;color:#fff}
+  .lib-back:hover{background:#426b4e;border-color:#426b4e}
+  .lib-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:2px;margin:0 0 14px}
+  .lib-toolbar button{padding:6px 11px;font-size:13px}
+  .lib-toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+  .lib-toolbar .lib-danger{background:#7e2a30;border-color:#7e2a30;color:#fff}
+  .lib-toolbar .lib-danger:hover{background:#6a2228;border-color:#6a2228}
+  .lib-toolbar .spacer{flex:1}
+  .lib-note{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+  .lib-empty{padding:30px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:2px}
+  .bin-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;margin:0 0 12px}
+  .bin-card.dragging{opacity:.5}
+  .bin-card.drop-target{box-shadow:inset 0 3px 0 #4f7d5c}
+  .bin-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bin-drag{cursor:grab;color:var(--muted);padding:2px 4px;user-select:none;font-size:16px;line-height:1}
+  .bin-num{color:var(--muted);font-size:12px;min-width:18px}
+  .bin-title{flex:1 1 220px;min-width:0;font-size:15px;font-weight:650;padding:5px 8px;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--ink)}
+  .bin-title:hover,.bin-title:focus{border-color:var(--line);background:var(--bg)}
+  .bin-meta{font-size:12px;color:var(--muted)}
+  .bin-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;margin:8px 0;padding:8px 10px;background:var(--bg);border-radius:2px;max-height:260px;overflow:auto}
+  .bin-note-row{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+  .bin-note-row label{font-size:12px;color:var(--muted);padding-top:6px}
+  .bin-note{flex:1;min-height:34px;resize:vertical;font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+  .bin-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .bin-card-actions button{padding:5px 10px;font-size:12.5px}
+  .bin-card-actions .icon-btn{min-width:30px}
+  .bin-card-actions button:disabled{opacity:.4;cursor:default}
+  .bin-card-actions .del{color:#fff;background:#7e2a30;border-color:#7e2a30}
+  .bin-card-actions .del:hover{background:#6a2228}
+  .doc-title{display:block;width:100%;box-sizing:border-box;font-size:26px;font-weight:700;padding:6px 8px;margin:0 0 16px;border:1px solid transparent;border-bottom:2px solid var(--line);border-radius:2px;background:transparent;color:var(--ink)}
+  .doc-title:hover,.doc-title:focus{border-color:var(--line)}
+  .doc-page{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:26px 32px;max-width:860px;margin:0 auto}
+  .doc-item{margin:0 0 22px}
+  .doc-item h3{margin:0 0 6px}
+  .doc-item .bin-title{font-size:18px;width:100%;box-sizing:border-box;flex:none}
+  .saved-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+  .folder-col{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:8px}
+  .folder-col h3{margin:4px 6px 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .folder-item{display:flex;align-items:center;gap:4px;border-radius:2px}
+  .folder-item .folder-pick{flex:1;min-width:0;text-align:left;background:transparent;border:none;color:var(--ink);padding:7px 8px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .folder-item.active{background:var(--accent-soft)}
+  body.dark .folder-item.active{background:#323a43}
+  .folder-item .icon-btn{padding:4px 6px;background:transparent;border:none;color:var(--muted)}
+  .folder-item input{flex:1;min-width:0;font:inherit;padding:5px 6px}
+  .folder-new{display:flex;gap:6px;margin-top:8px}
+  .folder-new input{flex:1;min-width:0;font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+  .saved-move{font:inherit;font-size:12.5px;padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);max-width:180px}
+  .lib-dialog{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,19,23,.58)}
+  .lib-dialog[hidden]{display:none}
+  .lib-dialog-box{width:420px;max-width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .lib-dialog-box h2{margin:0 0 12px;font-size:17px}
+  .lib-dialog-box label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .lib-dialog-box input,.lib-dialog-box select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+  .lib-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .lib-dialog-actions .primary{background:#4f7d5c;border-color:#4f7d5c;color:#fff}
+  .lib-dialog-actions .primary:hover{background:#426b4e}
+  .lib-dialog-actions button{border-radius:2px}
+  #libConfirm{z-index:230}
+  #libConfirm::before{display:none}
+  #libUndo{z-index:120}
+  #printDoc{display:none}
+  @media (max-width:760px){
+    .lib-inner{padding:12px 12px 40px}
+    .saved-layout{grid-template-columns:1fr}
+    .doc-page{padding:16px 14px}
+    .bin-card{padding:10px}
+    .lib-toolbar .spacer{display:none}
+  }
+  @media print{
+    body.lib-printing > *:not(#printDoc){display:none !important}
+    body.lib-printing #printDoc{display:block !important;color:#000;background:#fff;font-family:Georgia,"Times New Roman",serif}
+    #printDoc h1{font-size:24pt;margin:0 0 18pt}
+    #printDoc h2{font-size:15pt;margin:16pt 0 6pt;page-break-after:avoid}
+    #printDoc pre{white-space:pre-wrap;font-family:inherit;font-size:11pt;margin:0}
+    #printDoc .pn{font-style:italic;margin-top:4pt}
+    #printDoc .pi{page-break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -5154,6 +5252,760 @@ document.addEventListener("keydown", e => {
   introObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 
+
+/* ---------- Batch 51: prompt bin and saved prompts ---------- */
+(function(){
+  const BIN_KEY = "cpbBinV1", SAVED_KEY = "cpbSavedV1", BIN_MAX = 100;
+  const $id = id => document.getElementById(id);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const str = v => typeof v === "string" ? v : "";
+  let toastTimer = 0;
+  function libToast(msg, ms){
+    const t = $id("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), ms || 1800);
+  }
+  function cleanItem(x){
+    if (!x || typeof x !== "object" || typeof x.text !== "string") return null;
+    return {
+      id: typeof x.id === "string" && x.id ? x.id : uid(),
+      title: str(x.title) || "Untitled prompt",
+      text: x.text,
+      platform: str(x.platform),
+      platformName: str(x.platformName),
+      settings: str(x.settings),
+      note: str(x.note),
+      ts: typeof x.ts === "number" ? x.ts : Date.now()
+    };
+  }
+  let bin = { title: "Prompt bin", items: [] };
+  let saved = { folders: [] };
+  try {
+    const raw = JSON.parse(localStorage.getItem(BIN_KEY) || "null");
+    if (raw && typeof raw === "object"){
+      bin.title = str(raw.title) || "Prompt bin";
+      bin.items = (Array.isArray(raw.items) ? raw.items : []).map(cleanItem).filter(Boolean);
+    }
+  } catch(_) {}
+  function cleanFolders(arr){
+    const out = [];
+    (Array.isArray(arr) ? arr : []).forEach(f => {
+      if (!f || typeof f !== "object" || typeof f.name !== "string" || !f.name.trim()) return;
+      out.push({ id: typeof f.id === "string" && f.id ? f.id : uid(), name: f.name.trim(), items: (Array.isArray(f.items) ? f.items : []).map(cleanItem).filter(Boolean) });
+    });
+    return out;
+  }
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "null");
+    if (raw && typeof raw === "object") saved.folders = cleanFolders(raw.folders);
+  } catch(_) {}
+  function persistBin(){ try { localStorage.setItem(BIN_KEY, JSON.stringify(bin)); } catch(_) { libToast("Could not save the bin in this browser"); } }
+  function persistSaved(){ try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); } catch(_) { libToast("Could not save saved prompts in this browser"); } }
+
+  // Library undo stack (separate from the builder's undo).
+  let libUndo = [], libRedo = [];
+  function libSnap(){ return JSON.stringify({ bin, saved }); }
+  function libCheckpoint(){
+    libUndo.push(libSnap());
+    if (libUndo.length > 60) libUndo.shift();
+    libRedo = [];
+  }
+  function libRestore(s){
+    const d = JSON.parse(s);
+    bin = d.bin; saved = d.saved;
+    persistBin(); persistSaved();
+    updateBadge(); renderLib();
+  }
+  function libUndoDo(){
+    if (!libUndo.length){ libToast("Nothing to undo here"); return; }
+    libRedo.push(libSnap());
+    libRestore(libUndo.pop());
+  }
+  function libRedoDo(){
+    if (!libRedo.length) return;
+    libUndo.push(libSnap());
+    libRestore(libRedo.pop());
+  }
+
+  // Snackbar with Undo for bin/saved deletions.
+  const snack = document.createElement("div");
+  snack.className = "undo-bar";
+  snack.id = "libUndo";
+  snack.hidden = true;
+  snack.setAttribute("role", "status");
+  snack.innerHTML = '<span id="libUndoText"></span><button type="button" class="undo-bar-undo" id="libUndoBtn">Undo</button><button type="button" class="undo-bar-x" id="libUndoClose" aria-label="Dismiss">×</button>';
+  document.body.appendChild(snack);
+  let snackTimer = 0, snackHide = 0;
+  function hideSnack(){
+    clearTimeout(snackTimer);
+    snack.classList.remove("show");
+    clearTimeout(snackHide);
+    snackHide = setTimeout(() => { snack.hidden = true; }, document.body.classList.contains("no-anim") ? 0 : 240);
+  }
+  function showSnack(msg){
+    clearTimeout(snackHide);
+    $id("libUndoText").textContent = msg + " · ";
+    snack.hidden = false;
+    requestAnimationFrame(() => snack.classList.add("show"));
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(hideSnack, 6000);
+  }
+  $id("libUndoBtn").addEventListener("click", () => { hideSnack(); libUndoDo(); });
+  $id("libUndoClose").addEventListener("click", hideSnack);
+
+  // Warning confirmation, same style as Clear all.
+  const confirmPop = document.createElement("div");
+  confirmPop.className = "clear-pop";
+  confirmPop.id = "libConfirm";
+  confirmPop.hidden = true;
+  confirmPop.setAttribute("role", "dialog");
+  confirmPop.innerHTML = '<div class="cp-message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></svg><p id="libConfirmText"></p></div><div class="cp-btns"><button type="button" class="btn-primary" id="libConfirmYes">Yes</button><button type="button" class="btn-ghost" id="libConfirmNo">No</button></div>';
+  document.body.appendChild(confirmPop);
+  let confirmAction = null, confirmReturn = null;
+  function askConfirm(anchor, text, action){
+    confirmAction = action;
+    confirmReturn = anchor;
+    $id("libConfirmText").textContent = text;
+    confirmPop.hidden = false;
+    confirmPop.style.visibility = "hidden";
+    const r = anchor.getBoundingClientRect();
+    const pw = confirmPop.offsetWidth, ph = confirmPop.offsetHeight;
+    let left = Math.max(8, Math.min(r.left, innerWidth - pw - 8));
+    let top = r.bottom + 8;
+    if (top + ph > innerHeight - 8) top = Math.max(8, r.top - ph - 8);
+    confirmPop.style.left = left + "px";
+    confirmPop.style.top = top + "px";
+    confirmPop.style.visibility = "";
+    $id("libConfirmNo").focus({ preventScroll: true });
+  }
+  function closeConfirm(refocus){
+    if (confirmPop.hidden) return;
+    confirmPop.hidden = true;
+    confirmAction = null;
+    if (refocus && confirmReturn && confirmReturn.isConnected) confirmReturn.focus({ preventScroll: true });
+  }
+  $id("libConfirmNo").addEventListener("click", () => closeConfirm(true));
+  $id("libConfirmYes").addEventListener("click", () => {
+    const fn = confirmAction;
+    closeConfirm(false);
+    if (fn) fn();
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!confirmPop.hidden && !confirmPop.contains(e.target)) closeConfirm(false);
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (confirmPop.hidden) return;
+    if (e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); closeConfirm(true); }
+    else if (e.key === "Tab"){
+      e.preventDefault(); e.stopImmediatePropagation();
+      (document.activeElement === $id("libConfirmNo") ? $id("libConfirmYes") : $id("libConfirmNo")).focus();
+    }
+  }, true);
+
+  // Prompt panel buttons.
+  const foot = document.querySelector(".preview-foot");
+  const row = document.createElement("div");
+  row.className = "bin-actions";
+  row.innerHTML = '<div class="bin-add-wrap"><button type="button" id="addBinBtn" data-tooltip="Add the current prompt to the prompt bin">Add to bin</button><button type="button" id="binBadge" data-tooltip="Open the prompt bin" aria-label="Open the prompt bin">Bin · 0</button></div><button type="button" class="btn-ghost" id="savePromptBtn" data-tooltip="Save the current prompt to a folder">Save</button>';
+  foot.insertBefore(row, $id("count"));
+
+  function currentPromptText(){
+    const shown = (shownPromptText || "").trim();
+    if (shown) return shown;
+    try { return (currentText() || "").trim(); } catch(_) { return ""; }
+  }
+  function updateBadge(){
+    const n = bin.items.length;
+    $id("binBadge").textContent = "Bin · " + n;
+    const blank = !currentPromptText();
+    $id("addBinBtn").disabled = blank;
+    $id("savePromptBtn").disabled = blank;
+  }
+  const origRefresh = refreshGeneratedViews;
+  refreshGeneratedViews = function(){ origRefresh.apply(this, arguments); updateBadge(); };
+
+  function autoTitle(){
+    const raw = valueOf("image_type", 0) || "";
+    const info = TYPE_MAP[sel("image_type", 0) ? sel("image_type", 0).value : ""];
+    const subject = info ? info.label : raw;
+    let style = "";
+    const art = SEC_BY_KEY.art_style;
+    if (art){
+      const mi = art.fields.findIndex(f => f.label === "Medium");
+      if (mi >= 0) style = valueOf("art_style", mi) || "";
+      if (!style){
+        const ri = art.fields.findIndex(f => f.label === "Rendering style");
+        if (ri >= 0) style = valueOf("art_style", ri) || "";
+      }
+    }
+    if (!style) style = valueOf("image_type", 1) || "";
+    const parts = [subject, style].map(s => String(s || "").trim()).filter(Boolean);
+    return parts.length ? parts.join(" · ") : "Untitled prompt";
+  }
+  function captureItem(text){
+    const p = $id("platform");
+    return {
+      id: uid(), title: autoTitle(), text,
+      platform: p.value,
+      platformName: p.options[p.selectedIndex] ? p.options[p.selectedIndex].textContent : p.value,
+      settings: exportSettings(), note: "", ts: Date.now()
+    };
+  }
+  $id("addBinBtn").addEventListener("click", () => {
+    const text = currentPromptText();
+    if (!text) return;
+    if (bin.items.length >= BIN_MAX){ libToast("The bin is full (100). Export or clear some prompts first.", 3200); return; }
+    libCheckpoint();
+    bin.items.push(captureItem(text));
+    persistBin();
+    updateBadge();
+    const n = bin.items.length;
+    if (n > 90) libToast("Added to bin. The bin has " + n + " of 100 prompts.", 3000);
+    else libToast("Added to bin");
+    if (libOpen === "bin") renderLib();
+  });
+
+  // Menu items.
+  const hist = $id("menuHistory");
+  const mk = (id, label, svg) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = id;
+    b.setAttribute("role", "menuitem"); b.tabIndex = -1;
+    b.innerHTML = svg + "<span>" + label + "</span>";
+    return b;
+  };
+  const binMenu = mk("menuBin", "Prompt bin", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>');
+  const savedMenu = mk("menuSaved", "Saved prompts", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>');
+  hist.after(binMenu, savedMenu);
+
+  // Full screen view.
+  const view = document.createElement("section");
+  view.className = "lib-view";
+  view.id = "libView";
+  view.hidden = true;
+  view.setAttribute("aria-label", "Prompt library");
+  view.innerHTML = '<div class="lib-inner"><div class="lib-head"><button type="button" class="lib-back" id="libBack">Back to builder</button><h2 id="libTitle">Prompt bin</h2></div><div class="lib-toolbar" id="libToolbar"></div><p class="lib-note" id="libNote" hidden></p><div id="libBody"></div></div>';
+  document.body.appendChild(view);
+  let libOpen = null, libReturn = null, docView = false, currentFolder = null;
+
+  function closeMenuNow(){
+    $id("appMenu").hidden = true;
+    $id("menuBtn").setAttribute("aria-expanded", "false");
+  }
+  function openLib(which){
+    closeMenuNow();
+    closeConfirm(false);
+    if (document.body.classList.contains("sheet-open")) closePromptSheet();
+    if (!libOpen) libReturn = document.activeElement;
+    libOpen = which;
+    const ub = document.querySelector("#undoBar"); if (ub){ ub.classList.remove("show"); ub.hidden = true; }
+    view.hidden = false;
+    document.body.classList.add("lib-open");
+    renderLib();
+    view.scrollTop = 0;
+    if (!document.body.classList.contains("no-anim") && view.animate) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease" });
+    $id("libBack").focus({ preventScroll: true });
+  }
+  function closeLib(){
+    if (!libOpen) return;
+    hideSnack();
+    closeConfirm(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    libOpen = null;
+    view.hidden = true;
+    document.body.classList.remove("lib-open");
+    updateBadge();
+    if (libReturn && libReturn.focus && libReturn.isConnected) libReturn.focus({ preventScroll: true });
+  }
+  $id("libBack").addEventListener("click", closeLib);
+  binMenu.addEventListener("click", () => openLib("bin"));
+  savedMenu.addEventListener("click", () => openLib("saved"));
+  $id("binBadge").addEventListener("click", () => openLib("bin"));
+  $id("menuHome").addEventListener("click", () => { if (libOpen) closeLib(); }, true);
+
+  document.addEventListener("keydown", e => {
+    if (!libOpen) return;
+    if (!$id("libConfirm").hidden || !$id("libDialog").hidden) return;
+    if (e.key === "Escape"){
+      if (document.fullscreenElement) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      closeLib();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); libUndoDo(); }
+      else if (k === "y" || (k === "z" && e.shiftKey)){ e.preventDefault(); e.stopImmediatePropagation(); libRedoDo(); }
+    }
+  }, true);
+
+  // Downloads and exports.
+  function safeName(s){ return (String(s || "").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ") || "prompt-bin").slice(0, 80); }
+  function download(data, name, type){
+    const url = URL.createObjectURL(new Blob([data], { type }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function binTxt(withTitles){
+    return bin.items.map(x => (withTitles ? x.title + "\n\n" : "") + x.text + (x.note ? "\n\nNote: " + x.note : "")).join("\n\n\n") + "\n";
+  }
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++){
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(bytes){
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function zipStore(files){
+    const enc = new TextEncoder();
+    const parts = [], central = [];
+    let offset = 0;
+    files.forEach(f => {
+      const name = enc.encode(f.name), data = enc.encode(f.data);
+      const crc = crc32(data);
+      const lh = new Uint8Array(30 + name.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, 0, true); lv.setUint16(12, 0x21, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      const ch = new Uint8Array(46 + name.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0x21, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true);
+      ch.set(name, 46);
+      parts.push(lh, data); central.push(ch);
+      offset += lh.length + data.length;
+    });
+    const cdSize = central.reduce((n, c) => n + c.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + cdSize + 22);
+    let p = 0;
+    parts.concat(central, [end]).forEach(x => { out.set(x, p); p += x.length; });
+    return out;
+  }
+  function xmlEsc(s){
+    return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function wPara(text, opts){
+    opts = opts || {};
+    const lines = String(text).split(/\r?\n/);
+    const rpr = (opts.bold ? "<w:b/>" : "") + (opts.italic ? "<w:i/>" : "") + (opts.size ? '<w:sz w:val="' + opts.size + '"/><w:szCs w:val="' + opts.size + '"/>' : "");
+    const runs = lines.map((l, i) => "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + (i ? "<w:br/>" : "") + '<w:t xml:space="preserve">' + xmlEsc(l) + "</w:t></w:r>").join("");
+    return "<w:p>" + (opts.heading ? '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="80"/></w:pPr>' : "") + runs + "</w:p>";
+  }
+  function buildDocx(){
+    const body = [wPara(bin.title || "Prompt bin", { bold: true, size: 40 })];
+    bin.items.forEach((x, i) => {
+      body.push(wPara((i + 1) + ". " + x.title, { bold: true, size: 28, heading: true }));
+      if (x.platformName) body.push(wPara(x.platformName + " · " + historyTime(x.ts), { italic: true, size: 18 }));
+      body.push(wPara(x.text));
+      if (x.note) body.push(wPara("Note: " + x.note, { italic: true }));
+    });
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body.join("") + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    return zipStore([
+      { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>' },
+      { name: "_rels/.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+      { name: "word/document.xml", data: doc }
+    ]);
+  }
+  function printBin(){
+    let pd = $id("printDoc");
+    if (!pd){ pd = document.createElement("div"); pd.id = "printDoc"; document.body.appendChild(pd); }
+    pd.innerHTML = "<h1>" + escapeHtml(bin.title || "Prompt bin") + "</h1>" + bin.items.map((x, i) =>
+      '<div class="pi"><h2>' + (i + 1) + ". " + escapeHtml(x.title) + "</h2><pre>" + escapeHtml(x.text) + "</pre>" + (x.note ? '<p class="pn">Note: ' + escapeHtml(x.note) + "</p>" : "") + "</div>").join("");
+    document.body.classList.add("lib-printing");
+    const done = () => { document.body.classList.remove("lib-printing"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+    setTimeout(done, 60000);
+  }
+
+  function loadItem(x){
+    if (!x.settings){ libToast("This prompt has no saved settings to load"); return; }
+    try {
+      importSettings(x.settings);
+      closeLib();
+      libToast("Loaded into the builder");
+    } catch(_) { libToast("Could not load these settings"); }
+  }
+  function moveItem(arr, i, dir){
+    const j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    libCheckpoint();
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    persistBin(); renderLib();
+  }
+
+  function cardHtml(x, i, total, savedMode){
+    const move = !savedMode ? "" : '<select class="saved-move" data-act="move" aria-label="Move to folder" data-tooltip="Move to another folder">' +
+      saved.folders.map(f => '<option value="' + escapeAttr(f.id) + '"' + (f.id === currentFolder ? " selected" : "") + ">" + escapeHtml(f.name) + "</option>").join("") + "</select>";
+    return '<article class="bin-card" data-id="' + escapeAttr(x.id) + '"' + (savedMode ? "" : ' draggable="true"') + '>' +
+      '<div class="bin-card-head">' + (savedMode ? "" : '<span class="bin-drag" data-tooltip="Drag to reorder" aria-hidden="true">⠿</span>') +
+      '<span class="bin-num">' + (i + 1) + "</span>" +
+      '<input class="bin-title" data-field="title" value="' + escapeAttr(x.title) + '" aria-label="Prompt title" data-tooltip="Rename">' +
+      '<span class="bin-meta">' + escapeHtml([x.platformName, historyTime(x.ts)].filter(Boolean).join(" · ")) + "</span></div>" +
+      '<div class="bin-text">' + escapeHtml(x.text) + "</div>" +
+      '<div class="bin-note-row"><label>Note</label><textarea class="bin-note" data-field="note" rows="1" placeholder="Add a note" aria-label="Note">' + escapeHtml(x.note) + "</textarea></div>" +
+      '<div class="bin-card-actions">' +
+      (savedMode ? move : '<button type="button" class="btn-ghost icon-btn" data-act="up" aria-label="Move up" data-tooltip="Move up"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+        '<button type="button" class="btn-ghost icon-btn" data-act="down" aria-label="Move down" data-tooltip="Move down"' + (i === total - 1 ? " disabled" : "") + ">↓</button>") +
+      '<button type="button" class="btn-ghost" data-act="copy">Copy</button>' +
+      '<button type="button" class="btn-ghost" data-act="load" data-tooltip="Load these picks back into the builder (can be undone)">Load</button>' +
+      '<button type="button" class="del" data-act="delete">Delete</button>' +
+      "</div></article>";
+  }
+
+  function renderLib(){
+    if (!libOpen) return;
+    const tb = $id("libToolbar"), body = $id("libBody"), note = $id("libNote");
+    const fsOk = !!document.fullscreenEnabled;
+    const fsBtn = fsOk ? '<button type="button" class="btn-ghost" id="libFs">' + (document.fullscreenElement ? "Exit full screen" : "Full screen") + "</button>" : "";
+    note.hidden = true;
+    if (libOpen === "bin"){
+      $id("libTitle").textContent = "Prompt bin";
+      tb.innerHTML = '<button type="button" class="btn-ghost" id="binCopyAll">Copy all</button>' +
+        '<label><input type="checkbox" id="binCopyTitles" checked> Include titles</label>' +
+        '<button type="button" class="btn-ghost" id="binTxt">Export .txt</button>' +
+        '<button type="button" class="btn-ghost" id="binPdf" data-tooltip="Print or save as PDF">Export PDF</button>' +
+        '<button type="button" class="btn-ghost" id="binDocx">Export .docx</button>' +
+        '<button type="button" class="btn-ghost" id="binDocView" aria-pressed="' + docView + '">' + (docView ? "Card view" : "Document view") + "</button>" +
+        '<button type="button" class="btn-ghost" id="binToFolder">Save bin as folder</button>' +
+        fsBtn + '<span class="spacer"></span>' +
+        '<button type="button" class="lib-danger" id="binClear">Clear bin</button>';
+      if (bin.items.length > 90){ note.hidden = false; note.textContent = "The bin has " + bin.items.length + " of 100 prompts. Export or clear some before it fills up."; }
+      if (!bin.items.length){ body.innerHTML = '<p class="lib-empty">The bin is empty. Use Add to bin in the prompt panel to collect prompts here.</p>'; return; }
+      if (docView){
+        body.innerHTML = '<div class="doc-page"><input class="doc-title" id="docTitle" value="' + escapeAttr(bin.title) + '" aria-label="Document title" data-tooltip="Document title, used for exports">' +
+          bin.items.map((x, i) => '<div class="doc-item" data-id="' + escapeAttr(x.id) + '"><h3><input class="bin-title" data-field="title" value="' + escapeAttr(x.title) + '" aria-label="Prompt title"></h3>' +
+            '<div class="bin-text">' + escapeHtml(x.text) + "</div>" +
+            '<div class="bin-note-row"><label>Note</label><textarea class="bin-note" data-field="note" rows="1" placeholder="Add a note" aria-label="Note">' + escapeHtml(x.note) + "</textarea></div></div>").join("") + "</div>";
+      } else {
+        body.innerHTML = bin.items.map((x, i) => cardHtml(x, i, bin.items.length, false)).join("");
+      }
+    } else {
+      $id("libTitle").textContent = "Saved prompts";
+      tb.innerHTML = '<button type="button" class="btn-ghost" id="savedExport">Export saved list</button>' +
+        '<button type="button" class="btn-ghost" id="savedImport">Import saved list</button>' +
+        '<input type="file" id="savedFile" accept=".json,application/json" hidden>' + fsBtn;
+      if (!saved.folders.some(f => f.id === currentFolder)) currentFolder = saved.folders.length ? saved.folders[0].id : null;
+      const folder = saved.folders.find(f => f.id === currentFolder);
+      const left = '<div class="folder-col"><h3>Folders</h3>' + (saved.folders.length ? saved.folders.map(f =>
+        '<div class="folder-item' + (f.id === currentFolder ? " active" : "") + '" data-fid="' + escapeAttr(f.id) + '">' +
+        '<button type="button" class="folder-pick" data-act="pick">' + escapeHtml(f.name) + ' <span class="bin-meta">(' + f.items.length + ")</span></button>" +
+        '<button type="button" class="icon-btn" data-act="frename" aria-label="Rename folder" data-tooltip="Rename folder">✎</button>' +
+        '<button type="button" class="icon-btn" data-act="fdelete" aria-label="Delete folder" data-tooltip="Delete folder">×</button></div>').join("") : '<p class="bin-meta" style="margin:4px 6px">No folders yet.</p>') +
+        '<div class="folder-new"><input id="newFolderName" placeholder="New folder" aria-label="New folder name"><button type="button" class="btn-ghost" id="newFolderBtn">Add</button></div></div>';
+      const right = '<div class="saved-list">' + (!folder ? '<p class="lib-empty">No saved prompts yet. Use Save in the prompt panel.</p>' :
+        (!folder.items.length ? '<p class="lib-empty">This folder is empty.</p>' : folder.items.map((x, i) => cardHtml(x, i, folder.items.length, true)).join(""))) + "</div>";
+      body.innerHTML = '<div class="saved-layout">' + left + right + "</div>";
+    }
+  }
+
+  function findBinItem(el){
+    const c = el.closest("[data-id]");
+    return c ? bin.items.find(x => x.id === c.dataset.id) : null;
+  }
+  function findSavedItem(el){
+    const c = el.closest("[data-id]");
+    const f = saved.folders.find(f => f.id === currentFolder);
+    return c && f ? f.items.find(x => x.id === c.dataset.id) : null;
+  }
+
+  view.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id === "docTitle"){ bin.title = t.value; persistBin(); return; }
+    const field = t.dataset && t.dataset.field;
+    if (!field) return;
+    const x = libOpen === "bin" ? findBinItem(t) : findSavedItem(t);
+    if (!x) return;
+    x[field] = t.value;
+    if (libOpen === "bin") persistBin(); else persistSaved();
+  });
+  view.addEventListener("focusin", e => {
+    if (e.target.matches && e.target.matches(".bin-title,.bin-note,.doc-title")) e.target.dataset.before = libSnap();
+  });
+  view.addEventListener("focusout", e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.before !== undefined){
+      if (t.dataset.before !== libSnap()){ libUndo.push(t.dataset.before); libRedo = []; }
+      delete t.dataset.before;
+    }
+  });
+
+  let dragId = null;
+  view.addEventListener("dragstart", e => {
+    const card = e.target.closest && e.target.closest(".bin-card[draggable=true]");
+    if (!card || libOpen !== "bin"){ return; }
+    if (e.target.closest("input,textarea,button,select")){ e.preventDefault(); return; }
+    dragId = card.dataset.id;
+    card.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    try { e.dataTransfer.setData("text/plain", dragId); } catch(_) {}
+  });
+  view.addEventListener("dragover", e => {
+    if (!dragId) return;
+    const card = e.target.closest(".bin-card");
+    if (!card) return;
+    e.preventDefault();
+    view.querySelectorAll(".drop-target").forEach(c => c.classList.remove("drop-target"));
+    if (card.dataset.id !== dragId) card.classList.add("drop-target");
+  });
+  view.addEventListener("drop", e => {
+    if (!dragId) return;
+    const card = e.target.closest(".bin-card");
+    if (!card) return;
+    e.preventDefault();
+    const from = bin.items.findIndex(x => x.id === dragId);
+    const to = bin.items.findIndex(x => x.id === card.dataset.id);
+    dragId = null;
+    if (from < 0 || to < 0 || from === to){ renderLib(); return; }
+    libCheckpoint();
+    const [m] = bin.items.splice(from, 1);
+    bin.items.splice(to, 0, m);
+    persistBin(); renderLib();
+  });
+  view.addEventListener("dragend", () => { dragId = null; view.querySelectorAll(".dragging,.drop-target").forEach(c => c.classList.remove("dragging", "drop-target")); });
+
+  view.addEventListener("change", e => {
+    if (e.target.matches(".saved-move")){
+      const x = findSavedItem(e.target);
+      const from = saved.folders.find(f => f.id === currentFolder);
+      const to = saved.folders.find(f => f.id === e.target.value);
+      if (!x || !from || !to || from === to) return;
+      libCheckpoint();
+      from.items = from.items.filter(y => y !== x);
+      to.items.push(x);
+      persistSaved(); renderLib();
+      libToast("Moved to " + to.name);
+    }
+  });
+
+  view.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const id = b.id;
+    const titles = () => { const c = $id("binCopyTitles"); return !c || c.checked; };
+    if (id === "binCopyAll"){ if (!bin.items.length) return; copy(binTxt(titles()).trim()); return; }
+    if (id === "binTxt"){ download(binTxt(titles()), safeName(bin.title) + ".txt", "text/plain;charset=utf-8"); return; }
+    if (id === "binDocx"){ download(buildDocx(), safeName(bin.title) + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); return; }
+    if (id === "binPdf"){ printBin(); return; }
+    if (id === "binDocView"){ docView = !docView; renderLib(); return; }
+    if (id === "libFs"){
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else view.requestFullscreen().catch(() => libToast("Full screen is not available"));
+      return;
+    }
+    if (id === "binClear"){
+      if (!bin.items.length) return;
+      askConfirm(b, "Clear the bin? This removes all " + bin.items.length + " prompts.", () => {
+        libCheckpoint(); bin.items = []; persistBin(); renderLib(); updateBadge(); showSnack("Bin cleared");
+      });
+      return;
+    }
+    if (id === "binToFolder"){ if (!bin.items.length){ libToast("The bin is empty"); return; } openDialog("folder"); return; }
+    if (id === "savedExport"){
+      download(JSON.stringify({ v: 1, folders: saved.folders }, null, 2), "saved-prompts.json", "application/json");
+      return;
+    }
+    if (id === "savedImport"){ $id("savedFile").click(); return; }
+    if (id === "newFolderBtn"){ addFolderFromInput(); return; }
+
+    const fEl = b.closest(".folder-item");
+    if (fEl){
+      const f = saved.folders.find(x => x.id === fEl.dataset.fid);
+      if (!f) return;
+      const act = b.dataset.act;
+      if (act === "pick"){ currentFolder = f.id; renderLib(); }
+      if (act === "frename"){
+        const input = document.createElement("input");
+        input.value = f.name;
+        input.setAttribute("aria-label", "Folder name");
+        fEl.querySelector(".folder-pick").replaceWith(input);
+        input.focus(); input.select();
+        const commit = () => {
+          const v = input.value.trim();
+          if (v && v !== f.name){ libCheckpoint(); f.name = v; persistSaved(); }
+          renderLib();
+        };
+        input.addEventListener("keydown", ev => { if (ev.key === "Enter"){ ev.preventDefault(); commit(); } if (ev.key === "Escape"){ ev.stopPropagation(); renderLib(); } });
+        input.addEventListener("blur", commit);
+      }
+      if (act === "fdelete"){
+        askConfirm(b, 'Delete the folder "' + f.name + '" and its ' + f.items.length + " prompts?", () => {
+          libCheckpoint();
+          saved.folders = saved.folders.filter(x => x !== f);
+          persistSaved(); renderLib(); showSnack("Folder deleted");
+        });
+      }
+      return;
+    }
+
+    const card = b.closest(".bin-card");
+    if (!card || !b.dataset.act) return;
+    const inBin = libOpen === "bin";
+    const folder = saved.folders.find(f => f.id === currentFolder);
+    const arr = inBin ? bin.items : (folder ? folder.items : []);
+    const i = arr.findIndex(x => x.id === card.dataset.id);
+    if (i < 0) return;
+    const x = arr[i];
+    const act = b.dataset.act;
+    if (act === "up") moveItem(arr, i, -1);
+    if (act === "down") moveItem(arr, i, 1);
+    if (act === "copy") copy(x.text);
+    if (act === "load") loadItem(x);
+    if (act === "delete"){
+      askConfirm(b, 'Delete "' + x.title + '"?', () => {
+        libCheckpoint();
+        arr.splice(i, 1);
+        if (inBin){ persistBin(); updateBadge(); } else persistSaved();
+        renderLib(); showSnack("Prompt deleted");
+      });
+    }
+  });
+  view.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.id === "newFolderName"){ e.preventDefault(); addFolderFromInput(); }
+  });
+  function addFolderFromInput(){
+    const inp = $id("newFolderName");
+    const name = inp ? inp.value.trim() : "";
+    if (!name) return;
+    libCheckpoint();
+    const f = { id: uid(), name, items: [] };
+    saved.folders.push(f);
+    currentFolder = f.id;
+    persistSaved(); renderLib();
+  }
+  view.addEventListener("change", e => {
+    if (e.target.id !== "savedFile") return;
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      let data;
+      try { data = JSON.parse(String(reader.result)); } catch(_) { libToast("That file is not a saved prompts list"); return; }
+      const folders = cleanFolders(data && data.folders);
+      if (!folders.length){ libToast("No valid folders found in that file"); return; }
+      libCheckpoint();
+      let added = 0;
+      folders.forEach(f => {
+        let dest = saved.folders.find(x => x.name.toLowerCase() === f.name.toLowerCase());
+        if (!dest){ dest = { id: uid(), name: f.name, items: [] }; saved.folders.push(dest); }
+        f.items.forEach(it => {
+          if (dest.items.some(y => y.text === it.text && y.title === it.title)) return;
+          it.id = uid();
+          dest.items.push(it);
+          added++;
+        });
+      });
+      persistSaved(); renderLib();
+      libToast("Imported " + added + " prompt" + (added === 1 ? "" : "s"));
+    };
+    reader.readAsText(file);
+  });
+  document.addEventListener("fullscreenchange", () => { if (libOpen) renderLib(); });
+
+  // Save dialog.
+  const dlg = document.createElement("div");
+  dlg.className = "lib-dialog";
+  dlg.id = "libDialog";
+  dlg.hidden = true;
+  dlg.innerHTML = '<div class="lib-dialog-box" role="dialog" aria-modal="true" aria-labelledby="libDialogTitle"><h2 id="libDialogTitle">Save prompt</h2>' +
+    '<label for="libDialogName" id="libDialogNameLabel">Name</label><input id="libDialogName" type="text">' +
+    '<div id="libDialogFolderWrap"><label for="libDialogFolder">Folder</label><select id="libDialogFolder"></select>' +
+    '<label for="libDialogNew">Or create a new folder</label><input id="libDialogNew" type="text" placeholder="New folder name"></div>' +
+    '<div class="lib-dialog-actions"><button type="button" class="btn-ghost" id="libDialogCancel">Cancel</button><button type="button" class="primary" id="libDialogOk">Save</button></div></div>';
+  document.body.appendChild(dlg);
+  let dlgMode = "save", dlgText = "", dlgReturn = null;
+  function openDialog(mode){
+    dlgMode = mode;
+    dlgReturn = document.activeElement;
+    dlgText = mode === "save" ? currentPromptText() : "";
+    if (mode === "save" && !dlgText) return;
+    $id("libDialogTitle").textContent = mode === "save" ? "Save prompt" : "Save bin as folder";
+    $id("libDialogNameLabel").textContent = mode === "save" ? "Name" : "Folder name";
+    $id("libDialogName").value = mode === "save" ? autoTitle() : "Bin " + new Date().toLocaleDateString();
+    $id("libDialogFolderWrap").hidden = mode !== "save";
+    $id("libDialogFolder").innerHTML = saved.folders.map(f => '<option value="' + escapeAttr(f.id) + '">' + escapeHtml(f.name) + "</option>").join("") || '<option value="">Saved</option>';
+    $id("libDialogNew").value = "";
+    dlg.hidden = false;
+    $id("libDialogName").focus();
+    $id("libDialogName").select();
+  }
+  function closeDialog(){
+    dlg.hidden = true;
+    if (dlgReturn && dlgReturn.focus && dlgReturn.isConnected) dlgReturn.focus({ preventScroll: true });
+  }
+  function folderByName(name){
+    let f = saved.folders.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!f){ f = { id: uid(), name, items: [] }; saved.folders.push(f); }
+    return f;
+  }
+  function dialogOk(){
+    const name = $id("libDialogName").value.trim();
+    if (dlgMode === "save"){
+      if (!dlgText){ closeDialog(); return; }
+      libCheckpoint();
+      const newName = $id("libDialogNew").value.trim();
+      let f;
+      if (newName) f = folderByName(newName);
+      else f = saved.folders.find(x => x.id === $id("libDialogFolder").value) || folderByName("Saved");
+      const item = captureItem(dlgText);
+      item.title = name || item.title;
+      f.items.push(item);
+      currentFolder = f.id;
+      persistSaved();
+      closeDialog();
+      libToast('Saved to "' + f.name + '"');
+    } else {
+      if (!name) return;
+      libCheckpoint();
+      const f = folderByName(name);
+      let added = 0;
+      bin.items.forEach(x => {
+        if (f.items.some(y => y.text === x.text && y.title === x.title)) return;
+        f.items.push(Object.assign({}, x, { id: uid() }));
+        added++;
+      });
+      currentFolder = f.id;
+      persistSaved();
+      closeDialog();
+      if (libOpen) renderLib();
+      libToast("Saved " + added + " prompt" + (added === 1 ? "" : "s") + ' to "' + f.name + '"');
+    }
+  }
+  $id("savePromptBtn").addEventListener("click", () => openDialog("save"));
+  $id("libDialogCancel").addEventListener("click", closeDialog);
+  $id("libDialogOk").addEventListener("click", dialogOk);
+  dlg.addEventListener("keydown", e => {
+    if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeDialog(); }
+    if (e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); dialogOk(); }
+  });
+  dlg.addEventListener("pointerdown", e => { if (e.target === dlg) closeDialog(); });
+
+  updateBadge();
+})();
 </script>
 </body>
 </html>
