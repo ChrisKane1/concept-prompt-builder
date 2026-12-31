@@ -95,9 +95,9 @@
   .avoid-add input{flex:1}
   .sections-wrap{min-width:0}
   .right-col{position:sticky;top:calc(var(--header-h) + 12px);display:grid;gap:12px;min-width:0;max-height:calc(100vh - 32px);overflow-y:auto}
-  #topSections .section h2{background:#8fb89a;color:#fff}
-  #topSections .section h2.tog:hover{background:#79a585}
-  #topSections .section.locked h2{background:#5f8a6b}
+  #topSections .section h2{background:#4f7d5c;color:#fff}
+  #topSections .section h2.tog:hover{background:#446e50}
+  #topSections .section.locked h2{background:#3b6046}
   #topSections .section.locked{box-shadow:0 0 0 2px #5f8a6b}
   .avoid-sec h2{background:#cf8d8d;color:#fff}
   .avoid-sec h2.tog:hover{background:#bd7777}
@@ -400,6 +400,8 @@
     .mobile-bar #mobileDice svg{width:20px;height:20px}
     .toast{bottom:84px}
   }
+.ttl-note{text-transform:none;letter-spacing:0;font-weight:400;font-size:10px;opacity:1;margin-left:6px;white-space:nowrap}
+@media (max-width:560px){.ttl-note{display:none}}
 </style>
 </head>
 <body>
@@ -1060,7 +1062,7 @@ function build(){
   const av = document.createElement("section");
   av.className = "section collapsed avoid-sec";
   av.style.gridColumn = "1 / -1";
-  av.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span>Avoid (negative prompt)<span class="cnt" id="avoidCnt"></span></span><span class="hbtns"><button class="shuffle" id="avoidAll" data-tooltip="Tick every item">All</button><button class="shuffle" id="avoidNone" data-tooltip="Untick every item">None</button></span></h2>
+  av.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span>Avoid (negative prompt)<span class="ttl-note">(things you don't want in the image)</span><span class="cnt" id="avoidCnt"></span></span><span class="hbtns"><button class="shuffle" id="avoidAll" data-tooltip="Tick every item">All</button><button class="shuffle" id="avoidNone" data-tooltip="Untick every item">None</button></span></h2>
     <div class="fields"><div class="avoid-grid" id="avoidList"></div>
     <div class="avoid-add"><input type="text" id="avoidNew" placeholder="Add something to avoid, then press Enter"><button class="btn-ghost" id="avoidAdd">Add</button></div></div>`;
   $("#avoidBox").appendChild(av);
