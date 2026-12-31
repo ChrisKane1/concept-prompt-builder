@@ -19,9 +19,9 @@
   :root{--header-h:54px}
   header{position:sticky;top:0;z-index:40;background-color:var(--accent-dark)}
   html{scroll-padding-top:calc(var(--header-h) + 8px)}
-  #clearBtn.clear-all-right{display:inline-block;box-sizing:border-box;width:auto;min-width:0;margin:0;padding:8px 14px;border:1px solid #cf8d8d;border-radius:2px;background:#cf8d8d;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3px;text-align:center;cursor:pointer}
+  #clearBtn.clear-all-right{display:inline-block;box-sizing:border-box;width:auto;min-width:0;margin:0;padding:8px 14px;border:1px solid #7e2a30;border-radius:2px;background:#7e2a30;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3px;text-align:center;cursor:pointer}
   @media (max-width:760px){body.sheet-open .clear-pop{z-index:90}}
-  #clearBtn.clear-all-right:hover{background:#bd7777;border-color:#bd7777;color:#fff}
+  #clearBtn.clear-all-right:hover{background:#6a2228;border-color:#6a2228;color:#fff}
   #clearBtn.clear-all-right:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   @media (max-width:420px){header{padding:8px 14px}header h1{font-size:17px}}
   button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid transparent;padding:8px 14px;font-size:13px;font-weight:600}
@@ -99,8 +99,8 @@
   #topSections .section h2.tog:hover{background:#446e50}
   #topSections .section.locked h2{background:#3b6046}
   #topSections .section.locked{box-shadow:0 0 0 2px #5f8a6b}
-  .avoid-sec h2{background:#cf8d8d;color:#fff}
-  .avoid-sec h2.tog:hover{background:#bd7777}
+  .avoid-sec h2{background:#7e2a30;color:#fff}
+  .avoid-sec h2.tog:hover{background:#6a2228}
   #topSections{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   #topSections .section h2{padding:7px 7px;font-size:11px;letter-spacing:0;gap:3px}
   #topSections .section h2{flex-wrap:nowrap;align-items:flex-start}
@@ -402,6 +402,52 @@
   }
 .ttl-note{text-transform:none;letter-spacing:0;font-weight:400;font-size:10px;opacity:1;margin-left:6px;white-space:nowrap}
 @media (max-width:560px){.ttl-note{display:none}}
+
+  /* ---------- Batch 47 ---------- */
+  .sections-wrap{grid-template-columns:30px minmax(0,1fr)}
+  .grp-col .grp-ic{width:27px;height:27px;padding:0;border:none;border-radius:6px;background:transparent;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+  .grp-col .grp-ic svg{width:22.4px;height:22.4px}
+  .grp-col .grp-ic:hover{background:var(--accent-soft);color:var(--ink)}
+  .grp-col .grp-ic:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .grp-lock,.grp-rand,.grp-clear{width:27px;height:27px}
+  .grp-lock svg,.grp-rand svg,.grp-clear svg{width:19px;height:19px}
+  @media (max-width:760px){
+    .sections-wrap > .grp-col .grp-lock,.sections-wrap > .grp-col .grp-rand,.sections-wrap > .grp-col .grp-clear,.sections-wrap > .grp-col .grp-ic{width:47px;height:47px}
+    .sections-wrap > .grp-col .grp-ic svg{width:24.6px;height:24.6px}
+    .sections-wrap > .grp-col .grp-lock svg,.sections-wrap > .grp-col .grp-rand svg,.sections-wrap > .grp-col .grp-clear svg{width:22.4px;height:22.4px}
+  }
+
+  /* Single-line headers: title truncates, count stays beside the title. */
+  .section h2{flex-wrap:nowrap;align-items:center}
+  .section h2 .ttl{display:flex;align-items:center;flex:1 1 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .section h2 .ttl .chev{flex:0 0 auto}
+  .section h2 .ttl .tx,.section h2 .ttl .ttl-text{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .section h2 .ttl .ttl-note{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .section h2 .ttl .cnt{flex:0 0 auto}
+  .section h2 .hbtns{flex:0 0 auto}
+  #sections .section h2 .ttl .tx{font-size:10.5px}
+
+  /* Slide and fade sections open and closed. */
+  .section > .fields{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .2s ease,opacity .2s ease,padding-top .2s ease,padding-bottom .2s ease}
+  .section > .fields > .fields-inner{min-height:0;overflow:hidden;display:grid;gap:inherit}
+  .section.collapsed > .fields{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0}
+  @media (prefers-reduced-motion: reduce){
+    .section > .fields{transition:none}
+  }
+
+  .prompt-glow{border-radius:2px;animation:promptGlow 1.2s ease forwards}
+  .prompt-glow-all{animation:promptGlowAll 1.2s ease forwards}
+  @keyframes promptGlow{from{background:rgba(143,184,154,.55)}to{background:rgba(143,184,154,0)}}
+  @keyframes promptGlowAll{from{background:rgba(143,184,154,.22)}to{background:rgba(143,184,154,0)}}
+  @media (prefers-reduced-motion: reduce){
+    .prompt-glow,.prompt-glow-all{animation:none;background:rgba(143,184,154,.4)}
+  }
+
+  .preview-foot #randomBtn{background:#d23c3c;border-color:#d23c3c;color:#fff}
+  .preview-foot #randomBtn:hover{background:#b93232;border-color:#b93232;color:#fff}
+  .preview-foot #randomBtn svg rect{fill:#d23c3c;stroke:#fff}
+  .preview-foot #randomBtn:hover svg rect{fill:#b93232}
+  .preview-foot #randomBtn svg g{fill:#fff}
 </style>
 </head>
 <body>
@@ -418,7 +464,7 @@
 <main>
   <div class="sections-wrap" id="sectionsWrap">
     <div class="grp-col" id="topGroupCol">
-      <div class="grp-ic" data-tooltip="Style and image settings" role="img" aria-label="Style and image settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.5A4.5 4.5 0 0 0 21 10.7C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></div>
+      <button type="button" class="grp-ic" data-tooltip="Expand or collapse this row" aria-label="Expand or collapse this row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.5A4.5 4.5 0 0 0 21 10.7C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button>
       <button type="button" class="grp-lock" id="topGroupLock" data-group="top" data-tooltip="Lock all style and image settings" aria-label="Lock all style and image settings" aria-pressed="false"></button>
       <button type="button" class="grp-rand" id="topGroupRandom" data-group="top" data-tooltip="Randomize style and image settings" aria-label="Randomize style and image settings"></button>
       <button type="button" class="grp-clear" id="topGroupClear" data-group="top" data-tooltip="Clear style and image settings" aria-label="Clear style and image settings" aria-haspopup="dialog" aria-expanded="false"></button>
@@ -431,7 +477,7 @@
     <p class="intro-hint" id="introHint">Pick a subject type to begin.</p>
     <hr class="divider grp-hr">
     <div class="grp-col" id="midGroupCol">
-      <div class="grp-ic" id="midGroupIcon" data-tooltip="Character"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-3.9 3.4-6.5 7-6.5s6.4 2.6 7 6.5"/></svg></div>
+      <button type="button" class="grp-ic" id="midGroupIcon" data-tooltip="Expand or collapse this row" aria-label="Expand or collapse this row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-3.9 3.4-6.5 7-6.5s6.4 2.6 7 6.5"/></svg></button>
       <button type="button" class="grp-lock" id="midGroupLock" data-group="mid" data-tooltip="Lock all categories" aria-label="Lock all categories" aria-pressed="false"></button>
       <button type="button" class="grp-rand" id="midGroupRandom" data-group="mid" data-tooltip="Randomize all categories" aria-label="Randomize all categories"></button>
       <button type="button" class="grp-clear" id="midGroupClear" data-group="mid" data-tooltip="Clear all categories" aria-label="Clear all categories" aria-haspopup="dialog" aria-expanded="false"></button>
@@ -441,7 +487,7 @@
     <p class="mid-hint" id="midHint" hidden>Choose a subject type in Image Type to see its categories.</p>
     <hr class="divider grp-hr avoid-hr">
     <div class="grp-col" id="avoidGroupCol">
-      <div class="grp-ic" data-tooltip="Avoid list" role="img" aria-label="Avoid list"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></div>
+      <button type="button" class="grp-ic" data-tooltip="Expand or collapse this row" aria-label="Expand or collapse this row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></button>
       <button type="button" class="grp-lock" id="avoidGroupLock" data-group="avoid" data-tooltip="Lock the avoid list" aria-label="Lock the avoid list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg></button>
       <button type="button" class="grp-rand" id="avoidGroupRandom" data-group="avoid" data-tooltip="Randomize the avoid list" aria-label="Randomize the avoid list"></button>
       <button type="button" class="grp-clear" id="avoidGroupClear" data-group="avoid" data-tooltip="Clear the avoid list" aria-label="Clear the avoid list" aria-haspopup="dialog" aria-expanded="false"></button>
@@ -938,6 +984,13 @@ function renderOptionsHtml(field, type, allowed){
   return `<option value="">Choose ${field.label.toLowerCase()}...</option>${items}<option value="${CUSTOM}">Custom</option>`;
 }
 
+function wrapFields(fields){
+  if (!fields || fields.querySelector(":scope > .fields-inner")) return;
+  const inner=document.createElement("div");
+  inner.className="fields-inner";
+  while(fields.firstChild) inner.appendChild(fields.firstChild);
+  fields.appendChild(inner);
+}
 function createSectionCard(sec, type, isTop){
   const card = document.createElement("section");
   const isLocked = locked.has(sec.key);
@@ -955,6 +1008,7 @@ function createSectionCard(sec, type, isTop){
       <input type="text" class="custom" id="${id}_c" placeholder="Type your own ${escapeAttr(f.label.toLowerCase())}">`;
     fields.appendChild(div);
   });
+  wrapFields(fields);
   return card;
 }
 
@@ -984,10 +1038,8 @@ function updateMiddleIcon(type){
   const info = TYPE_MAP[type];
   const iconKey = info ? info.icon : "shapes";
   el.innerHTML = MIDDLE_ICONS[iconKey] || MIDDLE_ICONS.person;
-  const subject = info ? info.label : "Subject";
-  setTooltip(el, subject);
-  el.setAttribute("role", "img");
-  el.setAttribute("aria-label", subject);
+  setTooltip(el, "Expand or collapse this row");
+  el.setAttribute("aria-label", "Expand or collapse this row");
 }
 
 function applyType(nextType, opts = {}){
@@ -1062,10 +1114,11 @@ function build(){
   const av = document.createElement("section");
   av.className = "section collapsed avoid-sec";
   av.style.gridColumn = "1 / -1";
-  av.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span>Avoid (negative prompt)<span class="ttl-note">(things you don't want in the image)</span><span class="cnt" id="avoidCnt"></span></span><span class="hbtns"><button class="shuffle" id="avoidAll" data-tooltip="Tick every item">All</button><button class="shuffle" id="avoidNone" data-tooltip="Untick every item">None</button></span></h2>
+  av.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span><span class="ttl-text" data-tooltip="Avoid (negative prompt)">Avoid (negative prompt)</span><span class="ttl-note">(things you don't want in the image)</span><span class="cnt" id="avoidCnt"></span></span><span class="hbtns"><button class="shuffle" id="avoidAll" data-tooltip="Tick every item">All</button><button class="shuffle" id="avoidNone" data-tooltip="Untick every item">None</button></span></h2>
     <div class="fields"><div class="avoid-grid" id="avoidList"></div>
     <div class="avoid-add"><input type="text" id="avoidNew" placeholder="Add something to avoid, then press Enter"><button class="btn-ghost" id="avoidAdd">Add</button></div></div>`;
   $("#avoidBox").appendChild(av);
+  document.querySelectorAll(".section > .fields").forEach(wrapFields);
 
   wrap.addEventListener("change", onChange);
   wrap.addEventListener("input", onInput);
@@ -1985,6 +2038,7 @@ function expandFilledSections(){
   });
 }
 function randomizeAll(){
+  window.__bulkRandom = true;
   if (!locked.has("image_type")) randomizeSection("image_type", true);
   typeChosen = subjectChosen();
   if (typeChosen) revealStage = STAGE_ORDER.length - 1;
@@ -4765,6 +4819,145 @@ document.addEventListener("keydown", e => {
   new MutationObserver(syncSelected).observe(subject, { attributes: true, childList: true });
   syncIcons();
   syncSelected();
+})();
+
+
+/* ---------- Batch 47 behavior ---------- */
+(function batch47(){
+  function groupSections(group){
+    if (group === "avoid"){
+      const a=document.querySelector(".avoid-sec");
+      return a && revealStage > 0 && subjectChosen() ? [a] : [];
+    }
+    if (group === "top") return STAGE_ORDER.filter(k => topRevealed(k)).map(k => document.querySelector('.section[data-sec="'+k+'"]')).filter(Boolean);
+    if (!subjectChosen()) return [];
+    return visibleMidSections(currentType).map(s => document.querySelector('.section[data-sec="'+s.key+'"]')).filter(Boolean);
+  }
+  function toggleGroupSections(group){
+    const secs=groupSections(group);
+    if (!secs.length) return;
+    const collapse=secs.some(x => !x.classList.contains("collapsed"));
+    secs.forEach(x => x.classList.toggle("collapsed", collapse));
+  }
+  document.querySelectorAll(".grp-col > .grp-ic").forEach(btn => {
+    const group = btn.closest("#topGroupCol") ? "top" : btn.closest("#avoidGroupCol") ? "avoid" : "mid";
+    btn.dataset.group = group;
+    btn.addEventListener("click", () => toggleGroupSections(group));
+  });
+
+  // Keep collapsed fields out of tab order after the close animation.
+  function syncInert(sec){
+    const f=sec.querySelector(":scope > .fields");
+    if (!f) return;
+    if (sec.classList.contains("collapsed")) f.setAttribute("inert",""); else f.removeAttribute("inert");
+  }
+  const mo=new MutationObserver(records => {
+    records.forEach(r => { if (r.target.classList && r.target.classList.contains("section")) syncInert(r.target); });
+    scheduleFit();
+  });
+  mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+  document.querySelectorAll(".section").forEach(syncInert);
+  function scheduleFit(){
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  }
+  document.addEventListener("transitionend", e => {
+    if (e.target.classList && e.target.classList.contains("fields")) window.dispatchEvent(new Event("resize"));
+  });
+
+  // Prompt glow
+  let pending=null, bulk=false;
+
+  function noteChange(el){
+    if (!el) return;
+    if (window.__bulkRandom){ pending={bulk:true}; return; }
+    let label="", value="";
+    if (el.dataset && el.dataset.av !== undefined){ pending={avoid:true}; return; }
+    if (el.tagName === "SELECT" || (el.classList && el.classList.contains("custom"))){
+      const id=(el.id||"").replace(/_c$/,"");
+      const lab=document.querySelector('label[for="'+id+'"]');
+      label=lab ? lab.textContent.trim() : "";
+      const s=document.getElementById(id);
+      if (s){
+        if (s.value === CUSTOM){ const c=document.getElementById(id+"_c"); value=c ? c.value.trim() : ""; }
+        else value=s.value;
+      }
+      pending={label, value};
+    }
+  }
+  document.addEventListener("change", e => noteChange(e.target), true);
+  document.addEventListener("input", e => { if (e.target && e.target.classList && e.target.classList.contains("custom")) noteChange(e.target); }, true);
+
+  const origRender=renderPromptOutput;
+  renderPromptOutput=function(){
+    origRender();
+    applyGlow();
+  };
+  function clearGlow(out){
+    out.querySelectorAll(".prompt-glow,.prompt-glow-all").forEach(n => {
+      const p=n.parentNode;
+      while(n.firstChild) p.insertBefore(n.firstChild,n);
+      p.removeChild(n);
+    });
+    out.classList.remove("prompt-glow-all");
+  }
+  function scrollToNode(out, node){
+    const or=out.getBoundingClientRect(), nr=node.getBoundingClientRect();
+    if (nr.top < or.top || nr.bottom > or.bottom) out.scrollTop += nr.top - or.top - 12;
+  }
+  function applyGlow(){
+    let job=pending; pending=null;
+    if (window.__bulkRandom){ window.__bulkRandom=false; job={bulk:true}; }
+    const out=$("#out");
+    if (!job || !out || out.hidden || !lastFullText) return;
+    if ($("#platform").value !== "generic") return;
+    clearGlow(out);
+    if (job.bulk){
+      out.classList.add("prompt-glow-all");
+      setTimeout(() => out.classList.remove("prompt-glow-all"), 1300);
+      return;
+    }
+    const text=out.textContent;
+    let start=-1, end=-1;
+    if (mode === "structured" || job.avoid){
+      const lines=text.split("\n");
+      let offset=0;
+      const want = job.avoid ? null : job.label;
+      for (const line of lines){
+        const hit = job.avoid ? (line.startsWith("AVOID") || line.startsWith("Avoid:")) : (want && line.toLowerCase().startsWith(want.toLowerCase()+":"));
+        if (hit){ start=offset; end=offset+line.length; break; }
+        offset += line.length+1;
+      }
+      if (job.avoid && start < 0){
+        const i=text.search(/(^|\n)(AVOID\n|Avoid:)/);
+        if (i>=0){ start=i+(text[i]==="\n"?1:0); end=text.indexOf("\n", start); if (end<0) end=text.length; }
+      }
+    } else if (mode === "flat" && job.value){
+      const v=job.value.replace(/[.\s]+$/,"");
+      const i=text.toLowerCase().indexOf(v.toLowerCase());
+      if (i>=0){ start=i; end=i+v.length; }
+    }
+    if (start < 0) return;
+    const walker=document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+    let pos=0, startNode=null, startOff=0, endNode=null, endOff=0, node;
+    while((node=walker.nextNode())){
+      const len=node.nodeValue.length;
+      if (!startNode && pos+len >= start){ startNode=node; startOff=start-pos; }
+      if (startNode && pos+len >= end){ endNode=node; endOff=end-pos; break; }
+      pos+=len;
+    }
+    if (!startNode || !endNode) return;
+    const range=document.createRange();
+    range.setStart(startNode, startOff);
+    range.setEnd(endNode, endOff);
+    const span=document.createElement("span");
+    span.className="prompt-glow";
+    try { range.surroundContents(span); } catch(_) {
+      span.appendChild(range.extractContents());
+      range.insertNode(span);
+    }
+    scrollToNode(out, span);
+    setTimeout(() => { if (span.isConnected){ const p=span.parentNode; while(span.firstChild) p.insertBefore(span.firstChild, span); p.removeChild(span); } }, 1300);
+  }
 })();
 
 </script>
