@@ -216,9 +216,6 @@
   .app-menu button:hover,.app-menu button:focus-visible{background:var(--accent-soft);outline:none}
   .app-menu button:focus-visible{box-shadow:inset 0 0 0 1px #7d8a96}
   .app-menu svg{width:17px;height:17px;flex:0 0 auto;color:var(--muted)}
-  header #randomBtn{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;width:36px;padding:0;flex:0 0 auto;line-height:0}
-  header #randomBtn:disabled:hover{background:rgba(255,255,255,.15)}
-  #randomBtn svg{display:block;width:17px;height:17px;flex:0 0 auto}
   .settings-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,19,23,.58)}
   .settings-dialog{width:560px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
   .settings-dialog h2{margin:0 0 8px;font-size:17px}
@@ -237,7 +234,6 @@
   .app-menu{width:238px;max-height:calc(100vh - 70px);overflow-y:auto}
   .app-menu .menu-divider{height:1px;background:var(--line);margin:5px 4px}
   .app-menu .menu-key{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted)}
-  .preview-foot #randomBtn{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;flex:0 0 auto;width:36px;min-height:36px;padding:0;margin-left:auto;line-height:0;box-sizing:border-box}
   .preview-foot .count{flex:1 0 100%;margin-left:0}
   .preview-foot .count:empty{display:none}
   .app-menu button:disabled{opacity:.4;cursor:default;background:transparent}
@@ -323,13 +319,12 @@
     .preview #out,.preview .summary-out{padding:8px 10px}
     .preview-foot{padding:8px 10px;gap:5px}
     .preview-foot button{padding:5px 8px}
-    .preview-foot #randomBtn{padding:0;width:30px;flex-basis:30px}
     .preview-foot .count{font-size:11px}
     .preview-foot .len-meter{padding-top:3px}
   }
-  .preview-include-random{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:max-content}
+  .preview-include{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:max-content}
   @media (min-width:981px) and (min-height:560px) and (max-height:680px){
-    .preview-include-random{gap:5px}
+    .preview-include{gap:5px}
   }
 
 
@@ -380,7 +375,7 @@
     body.intro #topSections .section[data-sec="image_type"]{left:0;width:min(380px,100%)}
     body.intro .intro-hint{text-align:center}
     .right-col{display:none}
-    .preview-include-random{display:contents}
+    .preview-include{display:contents}
     body.sheet-open{overflow:hidden}
     body.sheet-open .right-col{display:flex;flex-direction:column;position:fixed;z-index:80;left:0;right:0;bottom:0;top:7vh;height:auto;max-height:none;overflow:hidden;background:var(--bg);border-radius:16px 16px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);gap:10px}
     body.sheet-open .right-col .preview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -394,9 +389,7 @@
     .preview-foot button{min-height:42px}
     .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.18)}
     body.sheet-open .mobile-bar{display:none}
-    .mobile-bar button{min-height:44px;flex:1 1 auto}
-    .mobile-bar #mobileDice{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center}
-    .mobile-bar #mobileDice svg{width:20px;height:20px}
+    .mobile-bar button{min-height:44px;flex:1 1 0;min-width:0}
     .toast{bottom:84px}
   }
 .ttl-note{text-transform:none;letter-spacing:0;font-weight:400;font-size:10px;opacity:1;margin-left:6px;white-space:nowrap}
@@ -438,11 +431,6 @@
   @keyframes promptGlowAll{0%,83.33%{background:rgba(143,184,154,.22)}100%{background:rgba(143,184,154,0)}}
   body.no-anim .prompt-glow,body.no-anim .prompt-glow-all{animation:none;background:rgba(143,184,154,.4)}
 
-  .preview-foot #randomBtn{background:#d23c3c;border-color:#d23c3c;color:#fff}
-  .preview-foot #randomBtn:hover{background:#b93232;border-color:#b93232;color:#fff}
-  .preview-foot #randomBtn svg rect{fill:#d23c3c;stroke:#fff}
-  .preview-foot #randomBtn:hover svg rect{fill:#b93232}
-  .preview-foot #randomBtn svg g{fill:#fff}
 
   /* ---------- Batch 48 ---------- */
   .undo-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);z-index:95;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
@@ -457,6 +445,32 @@
   @media (max-width:760px){ .undo-bar{bottom:84px} }
   .app-menu .anim-switch .anim-state{min-width:22px;color:var(--muted);font-weight:500}
   body.no-anim .section > .fields{transition:none !important}
+
+  /* ---------- Batch 49 ---------- */
+  .preview-foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center}
+  .preview-foot #genBtn,.preview-foot #copyBtn,.preview-foot #clearBtn{width:100%;box-sizing:border-box;margin:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+  .preview-include{justify-content:flex-end;min-width:0}
+  .preview-foot .count,.preview-foot .length-box{grid-column:1 / -1}
+  @media (max-width:760px){
+    .preview-include{display:flex}
+    .preview-foot{padding:10px 12px}
+  }
+  @media (min-width:981px) and (min-height:560px) and (max-height:680px){
+    .preview-foot{gap:5px}
+  }
+
+  .clear-pop{--warning-border:#7e2a30;border:2px solid var(--warning-border);max-width:min(320px,calc(100vw - 16px));box-sizing:border-box;padding:12px 14px}
+  body.dark .clear-pop{--warning-border:#b4474f}
+  .clear-pop::before{border-left:2px solid var(--warning-border);border-top:2px solid var(--warning-border);top:-7px}
+  .clear-pop.above::before{top:auto;bottom:-7px}
+  .clear-pop.side::before{top:var(--arrow);left:-7px;bottom:auto}
+  .clear-pop .cp-message{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;line-height:1.4}
+  .clear-pop .cp-message svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px;color:var(--ink)}
+  .clear-pop .cp-message p{margin:0;text-align:left}
+  body .clear-pop #clearYes{background:#7e2a30;border-color:#7e2a30;color:#fff}
+  body .clear-pop #clearYes:hover{background:#6a2228;border-color:#6a2228;color:#fff}
+  .clear-pop #clearNo:focus,.clear-pop #clearNo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media (max-width:760px){.clear-pop{z-index:90}}
 </style>
 </head>
 <body>
@@ -493,7 +507,7 @@
     </div>
     <div class="sections" id="sections"></div>
     <div class="mid-spacer" id="midSpacer" aria-hidden="true"></div>
-    <p class="mid-hint" id="midHint" hidden>Choose a subject type in Image Type to see its categories.</p>
+    <p class="mid-hint" id="midHint" hidden>Choose a subject type in Subject to see its categories.</p>
     <hr class="divider grp-hr avoid-hr">
     <div class="grp-col" id="avoidGroupCol">
       <button type="button" class="grp-ic" data-tooltip="Expand or collapse this row" aria-label="Expand or collapse this row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></button>
@@ -531,11 +545,10 @@
       <button class="btn-primary gen" id="genBtn">Generate prompt</button>
       <button class="btn-ghost" id="copyBtn">Copy prompt</button>
       <button type="button" id="clearBtn" class="clear-all-right" data-tooltip="Empty every field" aria-label="Clear all">Clear all</button>
-      <div class="preview-include-random">
+      <div class="preview-include">
       <label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-weight:500">
         <input type="checkbox" id="includeNeg" checked> Include avoid list
       </label>
-      <button type="button" class="btn-ghost preview-random" id="randomBtn" data-tooltip="Randomize all" aria-label="Randomize all"></button>
       </div>
       <span class="count" id="count"></span>
     <div class="length-box" id="lengthBox">
@@ -557,14 +570,13 @@
 <div class="mobile-bar" id="mobileBar">
   <button type="button" class="btn-primary" id="mobileView" aria-label="View prompt">View prompt</button>
   <button type="button" class="btn-ghost" id="mobileCopy" aria-label="Copy prompt">Copy</button>
-  <button type="button" class="btn-ghost" id="mobileDice" data-tooltip="Randomize all" aria-label="Randomize all"></button>
 </div>
 
 <div class="toast" id="toast">Copied to clipboard</div>
 <div class="undo-bar" id="undoBar" role="status" hidden><span>Cleared · </span><button type="button" class="undo-bar-undo" id="undoBarUndo">Undo</button><button type="button" class="undo-bar-x" id="undoBarClose" aria-label="Dismiss">×</button></div>
 
 <div class="clear-pop" id="clearPop" role="dialog" aria-labelledby="clearPopText" hidden>
-  <p id="clearPopText">Clear everything?</p>
+<div class="cp-message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></svg><p id="clearPopText">Clear everything?</p></div>
   <div class="cp-btns"><button class="btn-primary" id="clearYes">Yes</button><button class="btn-ghost" id="clearNo">No</button></div>
 </div>
 
@@ -580,6 +592,8 @@
   <button type="button" role="menuitem" tabindex="-1" id="menuExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 14v6h14v-6"/></svg><span>Export settings</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="menuImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 14v6h14v-6"/></svg><span>Import settings</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="menuHistory" data-tooltip="Show recently generated or copied prompts" aria-label="Recent prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recent prompts</span></button>
+  <div class="menu-divider" role="separator"></div>
+  <button type="button" role="menuitem" tabindex="-1" id="menuRandom" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8.5" cy="15.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/></g></svg><span>Randomize all</span></button>
   <div class="menu-divider" role="separator"></div>
   <label class="theme-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Light</span><input type="checkbox" id="themeToggle" role="switch" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span>Dark</span></label>
   <label class="theme-switch anim-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.5-6 3 12 2.5-6h4"/></svg><span>Animations</span><span class="anim-state" id="animState">Off</span><input type="checkbox" id="animToggle" role="switch" aria-label="Animations" checked><span class="track"><span class="knob"></span></span><span class="anim-state" id="animStateOn">On</span></label>
@@ -664,10 +678,17 @@ const PLATFORMS = {
 const PROSE_LEAD = {
   "Image Type": "Create a", "Character": "The character is a", "Face and Skin": "Face and skin:",
   "Hair": "Hair:", "Headwear": "Headwear:", "Clothing": "Clothing:", "Accessories": "Accessories:",
-  "Weapons": "Weapons:", "Composition": "Composition:", "Annotations": "Page annotations:",
+  "Weapons": "Weapons:", "Composition": "Composition:", "Annotations": "Sheet extras:",
   "Art Style": "Art style:", "Color Palette": "Color palette:", "Mood and Lighting": "Mood and lighting:",
-  "Prompt Descriptions": "Additional details:"
+  "Prompt Descriptions": "Scene details:"
 };
+const DISPLAY_SECTION_NAMES = {
+  "Parameters": "Canvas",
+  "Image Type": "Subject",
+  "Prompt Descriptions": "Scene Details",
+  "Annotations": "Sheet Extras"
+};
+function displaySectionName(title){ return Object.prototype.hasOwnProperty.call(DISPLAY_SECTION_NAMES, title) ? DISPLAY_SECTION_NAMES[title] : title; }
 const LABELED = new Set(["Clothing", "Accessories", "Weapons", "Color Palette", "Headwear", "Prompt Descriptions"]);
 const SD_SIZES = { "1:1":"1024 x 1024", "4:5":"896 x 1120", "3:4":"896 x 1152", "2:3":"832 x 1216", "9:16":"768 x 1344",
   "4:3":"1152 x 896", "3:2":"1216 x 832", "16:9":"1344 x 768", "2:1":"1536 x 768", "21:9":"1536 x 640" };
@@ -1009,7 +1030,7 @@ function createSectionCard(sec, type, isTop){
   const isLocked = locked.has(sec.key);
   card.className = "section collapsed" + (isLocked ? " locked" : "");
   card.dataset.sec = sec.key;
-  card.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span><span class="tx" data-tooltip="${escapeAttr(sec.title)}">${escapeHtml(sec.title)}</span><span class="cnt"></span></span><span class="hbtns"><button type="button" class="icon-btn shuffle" data-sec="${sec.key}" data-tooltip="Randomize this section" aria-label="Randomize this section">${ICON_DICE}</button><button class="icon-btn clear-sec" data-sec="${sec.key}" data-tooltip="Clear this section" aria-label="Clear this section">${ICON_X}</button><button class="icon-btn lock-sec${isLocked ? " on" : ""}" data-sec="${sec.key}" data-tooltip="${isLocked ? "Unlock this section" : "Lock this section"}" aria-label="${isLocked ? "Unlock this section" : "Lock this section"}">${isLocked ? ICON_LOCKED : ICON_OPEN}</button></span></h2><div class="fields"></div>`;
+  card.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span><span class="tx" data-tooltip="${escapeAttr(displaySectionName(sec.title))}">${escapeHtml(displaySectionName(sec.title))}</span><span class="cnt"></span></span><span class="hbtns"><button type="button" class="icon-btn shuffle" data-sec="${sec.key}" data-tooltip="Randomize this section" aria-label="Randomize this section">${ICON_DICE}</button><button class="icon-btn clear-sec" data-sec="${sec.key}" data-tooltip="Clear this section" aria-label="Clear this section">${ICON_X}</button><button class="icon-btn lock-sec${isLocked ? " on" : ""}" data-sec="${sec.key}" data-tooltip="${isLocked ? "Unlock this section" : "Lock this section"}" aria-label="${isLocked ? "Unlock this section" : "Lock this section"}">${isLocked ? ICON_LOCKED : ICON_OPEN}</button></span></h2><div class="fields"></div>`;
   const fields = card.querySelector(".fields");
   sec.fields.forEach((f, fi) => {
     const id = idFor(sec.key, fi);
@@ -2177,6 +2198,7 @@ function clearAvoidGroup(){
 }
 
 /* ---------- Clear all confirmation ---------- */
+let randomConfirmPending = false;
 let clearPopReturn = null;
 let clearPopAnchor = null;
 function clearAnchor(){ return clearPopAnchor || $("#clearBtn"); }
@@ -2206,6 +2228,7 @@ function positionClearPop(){
   pop.style.visibility = "";
 }
 function openClearPop(source){
+  randomConfirmPending = false;
   const pop = $("#clearPop");
   const btn = source && source instanceof Element && source.classList.contains("grp-clear") ? source : $("#clearBtn");
   if (!pop.hidden){
@@ -2225,6 +2248,7 @@ function closeClearPop(refocus = true){
   const pop = $("#clearPop");
   if (pop.hidden) return;
   pop.hidden = true;
+  randomConfirmPending = false;
   const btn = clearAnchor();
   btn.setAttribute("aria-expanded", "false");
   if (refocus) btn.focus({ preventScroll: true });
@@ -2264,8 +2288,27 @@ function clearGroup(group){
   }
   pushHist(); changed();
 }
+function openRandomConfirm(anchor){
+  $("#appMenu").hidden = true;
+  $("#menuBtn").setAttribute("aria-expanded", "false");
+  if (!$("#clearPop").hidden) closeClearPop(false);
+  openClearPop(anchor);
+  randomConfirmPending = true;
+  $("#clearPopText").textContent = "Randomize everything? This replaces your current picks.";
+  clearPopAnchor = anchor;
+  positionClearPop();
+  $("#clearNo").focus({ preventScroll: true });
+}
+$("#menuRandom").addEventListener("click", () => openRandomConfirm($("#menuBtn")));
+
 function confirmClear(){
   const btn = clearAnchor();
+  if (randomConfirmPending){
+    closeClearPop(false);
+    randomizeAll();
+    btn.focus({ preventScroll: true });
+    return;
+  }
   closeClearPop(false);
   if (btn.id === "avoidGroupClear") clearAvoidGroup();
   else if (btn.classList.contains("grp-clear")) clearGroup(btn.dataset.group);
@@ -2313,7 +2356,7 @@ function withoutAspect(blocks){
 function negList(){ return noDot(avoidText()); }
 
 function fmtStructured(blocks, neg){
-  let out = blocks.map(b => `${b.title.toUpperCase()}\n` + b.parts.map(p => `${p.label}: ${endDot(cap(p.value))}`).join("\n")).join("\n\n");
+  let out = blocks.map(b => `${displaySectionName(b.title).toUpperCase()}\n` + b.parts.map(p => `${p.label}: ${endDot(cap(p.value))}`).join("\n")).join("\n\n");
   if (neg) out += `\n\nAVOID\n${endDot(neg)}`;
   return out;
 }
@@ -2326,7 +2369,7 @@ function proseSentences(blocks){
   const camLine = cameraSentence(blocks);
   blocks = splitCamera(blocks);
   const out = blocks.map(b => {
-    let lead = PROSE_LEAD[b.title] || (b.title + ":");
+    let lead = PROSE_LEAD[b.title] || (displaySectionName(b.title) + ":");
     const body = LABELED.has(b.title)
       ? b.parts.map(p => `${p.label.toLowerCase()} ${p.value}`).join("; ")
       : b.parts.map(p => p.value).join(", ");
@@ -3178,7 +3221,7 @@ function directProse(blocks, stripCreateLead){
   const camLine = cameraSentence(blocks);
   const cleanBlocks = splitCamera(blocks);
   const out = cleanBlocks.map(b => {
-    let lead = PROSE_LEAD[b.title] || (b.title + ":");
+    let lead = PROSE_LEAD[b.title] || (displaySectionName(b.title) + ":");
     const body = LABELED.has(b.title)
       ? b.parts.map(p => `${p.label.toLowerCase()} ${p.value}`).join("; ")
       : b.parts.map(p => p.value).join(", ");
@@ -3717,7 +3760,7 @@ function sectionContributions(blocks){
     if (b.key === "art_style"){
       b.parts.forEach(p => rows.push({ name: p.label === "Influences" ? "Influences" : "Art Style: " + p.label, words: countWords(p.value) }));
     } else {
-      rows.push({ name: b.title, words: b.parts.reduce((n, p) => n + countWords(p.value), 0) });
+      rows.push({ name: displaySectionName(b.title), words: b.parts.reduce((n, p) => n + countWords(p.value), 0) });
     }
   });
   return rows.sort((a, b) => b.words - a.words);
@@ -4310,7 +4353,6 @@ $("#mobileView").addEventListener("click", openPromptSheet);
 $("#sheetClose").addEventListener("click", closePromptSheet);
 $("#sheetBackdrop").addEventListener("click", closePromptSheet);
 $("#mobileCopy").addEventListener("click", () => $("#copyBtn").click());
-$("#mobileDice").addEventListener("click", () => $("#randomBtn").click());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sheet-open")) closePromptSheet(); });
 
 (function initSettingsMenu(){
@@ -4414,9 +4456,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && document.b
 
   $("#menuExport").addEventListener("click", () => openPanel("export"));
   $("#menuImport").addEventListener("click", () => openPanel("import"));
-  ["#randomBtn", "#topGroupRandom", "#midGroupRandom", "#avoidGroupRandom", "#mobileDice"].forEach(q => { $(q).innerHTML = ICON_DICE; });
+  ["#topGroupRandom", "#midGroupRandom", "#avoidGroupRandom"].forEach(q => { $(q).innerHTML = ICON_DICE; });
   ["#topGroupClear", "#midGroupClear", "#avoidGroupClear"].forEach(q => { $(q).innerHTML = ICON_X; });
-  $("#randomBtn").addEventListener("click", randomizeAll);
   ["#undoBtn", "#redoBtn", "#expandBtn", "#collapseBtn"].forEach(q => {
     $(q).addEventListener("click", () => closeMenu(true));
   });
