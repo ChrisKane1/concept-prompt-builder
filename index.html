@@ -692,6 +692,25 @@
       .strip-tile .label-short{display:inline}
     }
   }
+
+  /* Clear all and Randomize all share an equal-width row. */
+  .preview-foot,.bin-add-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clear-random-row{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;align-items:stretch;min-width:0}
+  #randomAllBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:8px 6px;border:1px solid #365f82;border-radius:2px;background:#365f82;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3px;text-align:center;white-space:nowrap;cursor:pointer}
+  #randomAllBtn svg{width:16px;height:16px;flex:none}
+  #randomAllBtn:hover{background:#294e6d;border-color:#294e6d;color:#fff}
+  #randomAllBtn:active{background:#22425d;border-color:#22425d}
+  #randomAllBtn:focus-visible{outline:2px solid #365f82;outline-offset:2px}
+  body.dark #randomAllBtn{background:#3d688c;border-color:#6e96b5;color:#fff}
+  body.dark #randomAllBtn:hover{background:#345b7d;border-color:#a3c2d9;color:#fff}
+  body.dark #randomAllBtn:active{background:#2c4e6c;border-color:#a3c2d9}
+  body.dark #randomAllBtn:focus-visible{outline:2px solid #b9d7ee;outline-offset:2px}
+  @media (min-width:981px) and (min-height:560px) and (max-height:680px){
+    .preview-foot #randomAllBtn{padding:5px 6px}
+  }
+  @media (max-width:760px){
+    .preview-foot #randomAllBtn{min-height:42px}
+  }
 </style>
 </head>
 <body>
@@ -772,7 +791,9 @@
     <div class="preview-foot">
       <button class="btn-primary gen" id="genBtn">Generate prompt</button>
       <button class="btn-ghost" id="copyBtn">Copy prompt</button>
-      <button type="button" id="clearBtn" class="clear-all-right" data-tooltip="Empty every field" aria-label="Clear all">Clear all</button>
+      <div class="clear-random-row"><button type="button" id="clearBtn" class="clear-all-right" data-tooltip="Empty every field" aria-label="Clear all">Clear all</button>
+        <button type="button" id="randomAllBtn" data-tooltip="Randomize all unlocked sections" aria-label="Randomize all" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8.5" cy="15.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/></g></svg><span>Randomize all</span></button>
+      </div>
       <span class="count" id="count"></span>
     <div class="length-box" id="lengthBox">
       <div class="len-meter green" id="lenMeter" hidden data-tooltip="Approximate length of the positive prompt only, excluding the avoid list and settings lines">
@@ -815,8 +836,6 @@
   <button type="button" role="menuitem" tabindex="-1" id="menuExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 14v6h14v-6"/></svg><span>Export settings</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="menuImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 14v6h14v-6"/></svg><span>Import settings</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="menuHistory" data-tooltip="Show recently generated or copied prompts" aria-label="Recent prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recent prompts</span></button>
-  <div class="menu-divider" role="separator"></div>
-  <button type="button" role="menuitem" tabindex="-1" id="menuRandom" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8.5" cy="15.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/></g></svg><span>Randomize all</span></button>
   <div class="menu-divider" role="separator"></div>
   <label class="theme-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Light</span><input type="checkbox" id="themeToggle" role="switch" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span>Dark</span></label>
   <label class="theme-switch anim-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.5-6 3 12 2.5-6h4"/></svg><span>Animations</span><span class="anim-state" id="animState">Off</span><input type="checkbox" id="animToggle" role="switch" aria-label="Animations" checked><span class="track"><span class="knob"></span></span><span class="anim-state" id="animStateOn">On</span></label>
@@ -2807,7 +2826,12 @@ function openRandomConfirm(anchor){
   positionClearPop();
   $("#clearNo").focus({ preventScroll: true });
 }
-$("#menuRandom").addEventListener("click", () => openRandomConfirm($("#menuBtn")));
+$("#randomAllBtn").addEventListener("click", () => {
+  const btn = $("#randomAllBtn");
+  openRandomConfirm(btn);
+  clearPopReturn = btn;
+  btn.setAttribute("aria-expanded", "true");
+});
 
 function confirmClear(){
   const btn = clearAnchor();
