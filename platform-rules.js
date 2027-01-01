@@ -57,17 +57,19 @@ window.PLATFORM_RULES = {
     generic: {
       label: "Generic (any generator)", // Dropdown display name
       currentModel: null,               // Neutral universal output; no external model
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [],
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Initial modular rule set (unchanged universal formatter).", sources: [] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "universal",
       rules: {
         hint: "Universal format. Use the tabs to switch between labeled blocks and one paragraph.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "This neutral prompt works across most image generators; switch to a specific platform for tailored formatting.",
         limits: { hardChars: null, idealWords: 0, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -79,8 +81,9 @@ window.PLATFORM_RULES = {
           labeledSections: true,
           stripForeignSyntax: false
         },
-        order: ["parameters", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "color_palette", "mood_lighting", "composition", "annotations"],
+        order: ["reference", "parameters", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "color_palette", "mood_lighting", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "prompt" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -115,7 +118,7 @@ window.PLATFORM_RULES = {
     gpt: {
       label: "ChatGPT (GPT Image)",
       currentModel: "GPT-Image-2.6 (Flare / Sunburst)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "openai-guide", kind: "prompting", url: "https://developers.openai.com/api/docs/guides/image-prompting", checked: "2026-12-31", status: "verified" }
@@ -123,11 +126,13 @@ window.PLATFORM_RULES = {
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named GPT-Image-2.6 Flare (fast) and Sunburst (detail/layout); kept ordered prose with Format and Constraints.", sources: ["openai-guide"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "gpt-image-2.6-sunburst",
       rules: {
         hint: "Paste straight into ChatGPT (GPT Image 2.6 — Flare for speed, Sunburst for detail and layout). Ordered natural language with quoted exact text and positive framing for exclusions.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "GPT Image tends to follow details and quoted text fairly literally, so specific wording is likely to be respected.",
         limits: { hardChars: 32000, idealWords: 300, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -139,8 +144,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "color_palette", "mood_lighting", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "color_palette", "mood_lighting", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "prompt", prefix: "Format: " },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -176,7 +182,7 @@ window.PLATFORM_RULES = {
     gemini: {
       label: "Google Gemini (Nano Banana)",
       currentModel: "Nano Banana 3 (gemini-nano-banana-3)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "google-img", kind: "models", url: "https://ai.google.dev/gemini-api/docs/image-generation", checked: "2026-12-31", status: "verified" },
@@ -186,11 +192,13 @@ window.PLATFORM_RULES = {
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named Nano Banana 3 (and Nano Banana Pro for complex tasks); added 1K/2K/4K/8K and transparent PNG note.", sources: ["google-img", "google-flow", "flow-help"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "nano-banana-3",
       rules: {
         hint: "Covers Gemini and Google Flow (Nano Banana 3; use Nano Banana Pro for complex multi-step work). Natural descriptive paragraphs, no weighting, semantic positive exclusions. Set aspect ratio and resolution (1K–8K on Nano Banana 3) in Gemini/Flow, and remove conflicting Style Packs or reference images.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Gemini (Nano Banana 3) tends to work best with natural descriptive sentences and may let reference images or Flow Style Packs override the style you describe.",
         limits: { hardChars: null, idealWords: 300, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -202,8 +210,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: true
         },
-        order: ["image_type", "camera", "art_style", "$subjectSpecific", "prompt_desc", "composition", "annotations", "color_palette", "mood_lighting", "parameters"],
+        order: ["reference", "image_type", "camera", "art_style", "$subjectSpecific", "prompt_desc", "composition", "annotations", "color_palette", "mood_lighting", "parameters"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "prompt" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -242,7 +251,7 @@ window.PLATFORM_RULES = {
     midjourney: {
       label: "Midjourney",
       currentModel: "Midjourney V9",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "mj-ver", kind: "models", url: "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version", checked: "2026-12-31", status: "verified" },
@@ -252,11 +261,13 @@ window.PLATFORM_RULES = {
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Corrected resolution flag hint (--draft/--sd/--hd), mapped resolution to flags, raised idealWords to 180 for V9, noted --thinking and --tile.", sources: ["mj-ver", "mj-params", "mj-res"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "v9",
       rules: {
         hint: "Midjourney V9 descriptive prompt with --ar, --raw, resolution (--draft/--sd/--hd), and --no flags at the end. Add --thinking for complex sheets or --tile for repeating patterns. Paste into /imagine or the web Imagine bar.",
+        referenceHint: "Paste your reference image URL at the start of the prompt (or use --sref / --cref / --oref in V7+ as supported).",
         note: "Midjourney V9 tends to add its own aesthetic polish unless --raw is used, which this prompt includes, and supports --draft, --sd, and --hd resolution flags.",
         limits: { hardChars: 4096, idealWords: 180, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -268,8 +279,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "suffix" },
           image_type:       { to: "prompt", cameraAfter: true },
           camera:           { to: "prompt" },
@@ -321,7 +333,7 @@ window.PLATFORM_RULES = {
     firefly: {
       label: "Adobe Firefly",
       currentModel: "Firefly & Partner Models",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "adobe-gen", kind: "prompting", url: "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/enhance-prompts-to-generate-images.html", checked: "2026-12-31", status: "verified" },
@@ -332,11 +344,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Replaced old left-panel Content Type / Style instructions with the current Generative settings panel (Model, Aspect ratio, Resolution).", sources: ["adobe-gen", "adobe-new"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "firefly-default",
       rules: {
         hint: "Paste PROMPT into Adobe Firefly or Photoshop (no 'create/generate' filler). Firefly has no negative prompt box, so exclusions are phrased positively. Set Model (Adobe or partner), Aspect ratio, and Resolution in the Generative settings panel.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Firefly's controls vary by the model chosen in Generative settings, so keeping style and subject clear inside the prompt helps across both Adobe and partner models.",
         limits: { hardChars: 1000, idealWords: 80, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -348,8 +362,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -386,7 +401,7 @@ window.PLATFORM_RULES = {
     ideogram: {
       label: "Ideogram",
       currentModel: "Ideogram 4.6 (Auto default)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "ideo-models", kind: "models", url: "https://docs.ideogram.ai/create/models", checked: "2026-12-31", status: "verified" },
@@ -396,11 +411,13 @@ window.PLATFORM_RULES = {
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated default to Ideogram 4.6 (positive exclusions, style described in prompt, Magic Prompt On/Off); moved separate Negative Prompt and Style Type presets to legacy ideogram-3.0 profile.", sources: ["ideo-models", "ideo-prompt"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "ideogram-4.6",
       rules: {
         hint: "Paste PROMPT into Ideogram 4.6 (style, colors, and positive exclusions live in the prompt; Magic Prompt Off keeps exact details). Only Ideogram 3.0 has separate Negative Prompt and Style Type presets; Auto has no Magic Prompt toggle.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Ideogram 4.6 handles quoted text and design layouts well without special syntax; set Magic Prompt to Off to keep your wording literal.",
         limits: { hardChars: 10000, idealWords: 200, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -412,8 +429,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: true
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -487,7 +505,7 @@ window.PLATFORM_RULES = {
     recraft: {
       label: "Recraft",
       currentModel: "Recraft V4.1",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "recraft-models", kind: "models", url: "https://www.recraft.ai/docs/api-reference/models/overview", checked: "2026-12-31", status: "verified" },
@@ -498,11 +516,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated default to Recraft V4.1 (positive exclusions in prompt, style in prompt or V4 Style reference, _vector model hint for SVGs); moved V3-only controls to recraft-v3 profile.", sources: ["recraft-models", "recraft-v41"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "recraft-v4.1",
       rules: {
         hint: "Paste PROMPT into Recraft V4.1. V4.1 has no separate negative prompt, curated style preset, or no-text toggle (those are V3 features), so style and exclusions are described in the prompt. Attach a V4 Style reference if matching an existing look.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Recraft V4.1 responds strongly to style descriptions inside the prompt (or an attached V4 Style reference) and supports vector SVG output via its vector model.",
         limits: { hardChars: 10000, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -514,8 +534,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "color_palette", "mood_lighting", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "color_palette", "mood_lighting", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -588,7 +609,7 @@ window.PLATFORM_RULES = {
     leonardo: {
       label: "Leonardo.Ai",
       currentModel: "Phoenix 1.0 / Lucid Realism / Lucid Origin",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "leo-models", kind: "models", url: "https://leonardo.ai/models", checked: "2026-12-31", status: "verified" },
@@ -600,11 +621,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Replaced Kino XL and Anime XL with Lucid Realism / Lucid Origin / Phoenix 1.0; added 2,000-character limit from Phoenix & Lucid Origin API docs.", sources: ["leo-models", "leo-phoenix", "leo-lucid"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "phoenix-1.0",
       rules: {
         hint: "Paste PROMPT into Leonardo's prompt bar and NEGATIVE PROMPT into Negative Prompt (confirmed on Phoenix 1.0; Lucid models may not use a separate negative box). Set Model, Aspect Ratio, and Dimensions in the sidebar.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Leonardo tends to vary by model, so picking Phoenix 1.0 (supports Negative Prompt) vs Lucid Realism/Origin and setting Prompt Enhance to Off affects adherence.",
         limits: { hardChars: 2000, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -616,8 +639,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -663,7 +687,7 @@ window.PLATFORM_RULES = {
     meta: {
       label: "Meta AI",
       currentModel: "Muse Image 2",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "meta-muse2", kind: "release", url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/", checked: "2026-12-31", status: "verified" }
@@ -673,11 +697,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated model name from Muse Image to Muse Image 2.", sources: ["meta-muse2"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "muse-image-2",
       rules: {
         hint: "Paste straight into Meta AI (Muse Image 2). Conversational natural language with aspect ratio phrased inline and exclusions expressed positively; Meta AI has no negative prompt box.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Meta AI (Muse Image 2) tends to respond well to conversational descriptions and may add its own interpretation to loosely described details.",
         limits: { hardChars: null, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -689,8 +715,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "prompt" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -725,7 +752,7 @@ window.PLATFORM_RULES = {
     krea: {
       label: "Krea",
       currentModel: "Krea 3",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "krea-3", kind: "models", url: "https://www.krea.ai/docs/user-guide/features/krea-3", checked: "2026-12-31", status: "verified" },
@@ -734,11 +761,13 @@ window.PLATFORM_RULES = {
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Confirmed Krea 3 negative_prompt (1,024-char limit) and native 1K/2K canvas; added >2K resolution note.", sources: ["krea-3", "krea-3-api"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "krea-3",
       rules: {
         hint: "Paste PROMPT into Krea 3 (native 1K/2K canvas) and NEGATIVE PROMPT into Negative Prompt (up to 1,024 chars; skip it if switching to FLUX). Set Model and Aspect Ratio in Krea's controls.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Krea 3 supports plain-language prompts and a separate negative prompt (up to 1,024 characters) at 1K or 2K; FLUX models inside Krea ignore negative prompts.",
         limits: { hardChars: null, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: 1024 },
         output: {
@@ -750,8 +779,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -797,7 +827,7 @@ window.PLATFORM_RULES = {
     openart: {
       label: "OpenArt",
       currentModel: "Multi-model (GPT Image, Nano Banana, Seedream, Kling, Grok)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "openart-help", kind: "models", url: "https://openart.ai/help", checked: "2026-12-31", status: "verified" }
@@ -807,11 +837,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated model suggestions from legacy FLUX/SDXL to current OpenArt lineup (GPT Image, Nano Banana, Seedream, Kling Image, Grok Imagine) and switched default exclusions to positive framing.", sources: ["openart-help"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "openart-default",
       rules: {
         hint: "Paste PROMPT into OpenArt's prompt box. Exclusions are written positively to work cleanly across OpenArt's modern models (GPT Image, Nano Banana, Seedream, Kling Image, Grok Imagine). Set Model, Aspect Ratio, and Resolution in the sidebar.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "OpenArt is a multi-model studio, so results depend on the model you pick (GPT Image, Nano Banana, Seedream, Kling Image, or Grok Imagine).",
         limits: { hardChars: null, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -823,8 +855,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "mood_lighting", "art_style", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "mood_lighting", "art_style", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -864,7 +897,7 @@ window.PLATFORM_RULES = {
     picsart: {
       label: "Picsart",
       currentModel: "AI Image Generator / AI Playground",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "picsart-gen", kind: "prompting", url: "https://support.picsart.com/hc/en-us/articles/9242210898589-How-to-use-the-AI-Image-Generator-in-Picsart", checked: "2026-12-31", status: "verified" },
@@ -876,11 +909,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Noted AI Playground multi-model support; kept existing AI Image Generator negative prompt and style preset pending per-model verification.", sources: ["picsart-gen", "picsart-play", "picsart-neg"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "ai-image-generator",
       rules: {
         hint: "Paste PROMPT into Picsart's AI Image Generator (or AI Playground) and NEGATIVE PROMPT where the selected model supports it. Set Model, Aspect Ratio, and Style preset in Picsart's controls.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Picsart's output depends on the chosen model in AI Playground or the Style preset in AI Image Generator.",
         limits: { hardChars: null, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -892,8 +927,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "art_style", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -940,7 +976,7 @@ window.PLATFORM_RULES = {
     flux: {
       label: "FLUX",
       currentModel: "FLUX 3.1 Image",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "bfl-31", kind: "release", url: "https://bfl.ai/blog/flux-3-1", checked: "2026-12-31", status: "verified" },
@@ -952,11 +988,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated to FLUX 3.1 Image, moved FLUX.1 512-token cap to flux-1-legacy profile, added explicit aspect ratio reminder (defaults to 1:1).", sources: ["bfl-31", "bfl-guide", "bfl-tech"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "flux-3.1",
       rules: {
         hint: "Natural prose for FLUX 3.1 Image. FLUX has no negative prompt field, so exclusions are written as positive visual descriptions. Always set Aspect Ratio explicitly (text-to-image defaults to 1:1) and Resolution in your UI or API settings.",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "FLUX 3.1 Image follows natural descriptive prose well and has no negative prompt field; set aspect_ratio explicitly when you don't want a 1:1 square.",
         limits: { hardChars: null, idealWords: 200, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -968,8 +1006,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
+        order: ["reference", "image_type", "camera", "$subjectSpecific", "prompt_desc", "composition", "art_style", "mood_lighting", "color_palette", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -1013,7 +1052,7 @@ window.PLATFORM_RULES = {
     sd: {
       label: "Stable Diffusion",
       currentModel: "SD 3.5 (plus SDXL)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "sd-35", kind: "models", url: "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", checked: "2026-12-31", status: "verified" },
@@ -1024,11 +1063,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Split into natural-language SD 3.5 default (multi-encoder, no automatic CLIP weights) and legacy SDXL tag/weight profile.", sources: ["sd-35", "sd-core"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "sd-3.5",
       rules: {
         hint: "Natural descriptive prose for Stable Diffusion 3.5 (uses T5 + CLIP text encoders, no automatic tag weights). Paste NEGATIVE PROMPT into its own box. (Use the SDXL profile for legacy 77-token comma tags and (term:1.2) weights.)",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Stable Diffusion 3.5 follows natural sentences well and accepts a separate negative prompt; older SDXL workflows still prefer front-loaded comma tags within 77-token CLIP chunks.",
         limits: { hardChars: null, idealWords: 150, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -1040,8 +1081,9 @@ window.PLATFORM_RULES = {
           labeledSections: false,
           stripForeignSyntax: false
         },
-        order: ["image_type", "camera", "art_style", "$subjectSpecific", "prompt_desc", "mood_lighting", "color_palette", "composition", "annotations"],
+        order: ["reference", "image_type", "camera", "art_style", "$subjectSpecific", "prompt_desc", "mood_lighting", "color_palette", "composition", "annotations"],
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "settings" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
@@ -1096,7 +1138,7 @@ window.PLATFORM_RULES = {
     grok: {
       label: "Grok (Grok Imagine)",
       currentModel: "Grok Imagine 2.0 (grok-imagine-image-2.0)",
-      revision: 2,
+      revision: 3,
       lastChecked: "2026-12-31",
       sources: [
         { id: "xai-img", kind: "api", url: "https://docs.x.ai/developers/model-capabilities/images/generation", checked: "2026-12-31", status: "verified" }
@@ -1106,11 +1148,13 @@ window.PLATFORM_RULES = {
       ],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named grok-imagine-image-2.0 and noted separate API parameters while keeping consumer chat prose format.", sources: ["xai-img"] },
-        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] }
+        { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
       ],
       defaultModel: "grok-imagine-2.0",
       rules: {
         hint: "Natural-language description for Grok Imagine 2.0 (grok-imagine-image-2.0) with the avoid list as a closing sentence. Paste straight into Grok Imagine (API users can pass aspect_ratio and resolution as separate parameters).",
+        referenceHint: "Attach your reference image in the platform's upload/image input.",
         note: "Grok Imagine 2.0 tends to follow natural-language descriptions and may interpret loosely described details freely.",
         limits: { hardChars: null, idealWords: 200, hardTokens: null, idealTokens: null, negativeHardChars: null },
         output: {
@@ -1124,6 +1168,7 @@ window.PLATFORM_RULES = {
         },
         order: [], // Preserves the builder's native section order
         categories: {
+          reference:        { to: "prompt" },
           parameters:       { to: "prompt" },
           image_type:       { to: "prompt" },
           camera:           { to: "prompt" },
