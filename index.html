@@ -149,7 +149,7 @@
   .intro-hint{display:none}
   /* intro keeps the normal two-column layout: right column stays put, left gutter keeps its space */
   body.intro .sections-wrap > .grp-col{visibility:hidden}
-  body.intro .sections-wrap > hr.grp-hr, body.intro #sections, body.intro #midHint{display:none !important}
+  body.intro .sections-wrap > .grp-hr, body.intro #sections, body.intro #midHint{display:none !important}
   body.intro #topSections{display:flex;justify-content:center;padding-top:0}
   body.intro #topSections .section[data-sec="image_type"]{position:relative;left:-18px} /* center across the gutter too */
   body.intro #topSections .section:not([data-sec="image_type"]){display:none}
@@ -367,9 +367,9 @@
     .sections-wrap > .grp-col .grp-ic{padding:0 6px 0 2px}
     .sections-wrap > .grp-col .grp-ic svg{width:22px;height:22px}
     .sections-wrap > .grp-col button svg{width:20px;height:20px}
-    hr.divider.grp-hr{margin:6px 0}
+    .divider.grp-hr{margin:6px 0}
     #topSections{grid-template-columns:1fr}
-    .sections-wrap > .sections,.sections-wrap > .avoid-row,.sections-wrap > hr.grp-hr{width:100%}
+    .sections-wrap > .sections,.sections-wrap > .avoid-row,.sections-wrap > .grp-hr{width:100%}
     body.intro #topSections{width:100%}
     body.intro #topSections .section[data-sec="image_type"]{left:0;width:min(380px,100%)}
     body.intro .intro-hint{text-align:center}
@@ -586,6 +586,12 @@
   #avoidBox .avoid-grid{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))}
   #avoidBox .av,#avoidBox .av span{min-width:0;overflow-wrap:anywhere}
   #avoidBox .avoid-add input{min-width:0}
+  /* Subject name centered on the divider above the subject-specific sections. */
+  #subjectDivider{border:none;border-top:1px solid #8a949d;margin:14px 0;padding:0;height:1px;position:relative;overflow:visible}
+  body.dark #subjectDivider{border-top-color:#59636d}
+  #subjectDividerLabel{position:absolute;left:50%;top:-.5px;transform:translate(-50%,-50%);max-width:calc(100% - 24px);padding:0 10px;background:var(--bg);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px;line-height:14px;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  #subjectDividerLabel[hidden]{display:none}
+  @media (max-width:760px){#subjectDivider{margin:6px 0}}
 </style>
 </head>
 <body>
@@ -613,7 +619,7 @@
       <div class="subject-tiles" id="subjectTiles" role="group" aria-label="Choose a subject"></div>
     </div>
     <p class="intro-hint" id="introHint">Pick a subject type to begin.</p>
-    <hr class="divider grp-hr">
+    <div class="divider grp-hr" id="subjectDivider" role="separator" aria-orientation="horizontal"><span id="subjectDividerLabel" hidden></span></div>
     <div class="grp-col" id="midGroupCol">
       <button type="button" class="grp-ic" id="midGroupIcon" data-tooltip="Expand or collapse this row" aria-label="Expand or collapse this row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-3.9 3.4-6.5 7-6.5s6.4 2.6 7 6.5"/></svg></button>
       <button type="button" class="grp-lock" id="midGroupLock" data-group="mid" data-tooltip="Lock all categories" aria-label="Lock all categories" aria-pressed="false"></button>
@@ -955,14 +961,33 @@ function updatePhotoFields(){
     box.style.display = show ? "" : "none";
   });
 }
+function updateSubjectDivider(){
+  const divider=$("#subjectDivider"), label=$("#subjectDividerLabel");
+  if(!divider || !label) return;
+  const st=sel("image_type",0);
+  const rows=visibleMidSections(currentType);
+  // Custom subjects use the shared middle rows; other subjects need their own specific rows.
+  const hasRows=currentType==="__custom_type__" ? rows.length>0 : rows.some(s=>s.types && s.types.includes(currentType));
+  let name="";
+  if(subjectChosen() && revealStage!==0 && hasRows){
+    const info=st && Object.prototype.hasOwnProperty.call(TYPE_MAP,st.value) ? TYPE_MAP[st.value] : null;
+    name=info ? info.label : "Custom";
+  }
+  if(label.textContent!==name) label.textContent=name;
+  label.hidden=!name;
+  if(name) divider.setAttribute("aria-label",name);
+  else divider.removeAttribute("aria-label");
+}
+
 function updateMidVisibility(){
   typeChosen = subjectChosen();
   const show = typeChosen;
   ["#sections", "#midGroupCol"].forEach(q => { const el = $(q); if (el) el.style.display = show ? "" : "none"; });
-  const hr = document.querySelector(".sections-wrap > hr.grp-hr");
+  const hr = document.querySelector("#subjectDivider");
   if (hr) hr.style.display = show ? "" : "none";
   const hint = $("#midHint");
   if (hint) hint.hidden = show;
+  updateSubjectDivider();
 }
 function applyLockView(){
   document.querySelectorAll(".section[data-sec]").forEach(card => {
@@ -1039,6 +1064,7 @@ function renderStage(animate){
   const firstRect = itCard ? itCard.getBoundingClientRect() : null;
 
   document.body.classList.toggle("intro", intro);
+  updateSubjectDivider();
   STAGE_ORDER.forEach((key, i) => {
     const card = topCard(key);
     if (!card) return;
@@ -1065,7 +1091,7 @@ function renderStage(animate){
     }
     const art = topCard(STAGE_ORDER[1]);
     if (art && next >= 1) anim(art, [{ opacity: 0, transform: "translateX(70px)" }, { opacity: 1, transform: "translateX(0)" }], { duration: 420, delay: 220, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" });
-    ["#sections", "#midGroupCol", ".sections-wrap > hr.grp-hr", "#avoidBox", "#avoidGroupCol", ".avoid-hr"].forEach(q => anim(document.querySelector(q), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 420, delay: 180, easing: "ease-out", fill: "backwards" }));
+    ["#sections", "#midGroupCol", "#subjectDivider", "#avoidBox", "#avoidGroupCol", ".avoid-hr"].forEach(q => anim(document.querySelector(q), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 420, delay: 180, easing: "ease-out", fill: "backwards" }));
     return;
   }
   if (next === 0 && firstRect && itCard){
@@ -1148,7 +1174,7 @@ let midReserve = 0;
 function updateMidReserve(){
   const wrap = $("#sectionsWrap");
   if (!wrap || revealStage === 0) return;
-  const hr = wrap.querySelector("hr.grp-hr"), mid = $("#sections");
+  const hr = wrap.querySelector("#subjectDivider"), mid = $("#sections");
   if (!hr || !mid || getComputedStyle(mid).display === "none" || getComputedStyle(hr).display === "none") return;
   const h = mid.getBoundingClientRect().bottom - hr.getBoundingClientRect().top + 14;
   if (h > 20 && Math.abs(h - midReserve) > 1){ midReserve = h; wrap.style.setProperty("--mid-reserve", Math.round(h) + "px"); }
