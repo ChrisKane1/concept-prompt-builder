@@ -5606,6 +5606,7 @@ document.addEventListener("keydown", e => {
     secs.forEach(x => x.classList.toggle("collapsed", collapse));
   }
   document.querySelectorAll(".grp-col > .grp-ic").forEach(btn => {
+    if (btn.closest("#refGroupCol")) return; // Handled by the Reference Image group.
     const group = btn.closest("#topGroupCol") ? "top" : btn.closest("#avoidGroupCol") ? "avoid" : "mid";
     btn.dataset.group = group;
     btn.addEventListener("click", () => toggleGroupSections(group));
@@ -6946,11 +6947,7 @@ document.addEventListener("keydown", e => {
       randomizeRefGroup(false);
     });
   }
-  if (refGroupClearBtn){
-    refGroupClearBtn.addEventListener("click", () => {
-      openClearPop(refGroupClearBtn);
-    });
-  }
+  // The shared #sectionsWrap click handler opens the group clear confirmation.
 
   // 3. Build the 7 Reference Image section cards
   function buildCards(){
@@ -7039,11 +7036,9 @@ document.addEventListener("keydown", e => {
 
   // 4. Event delegation inside #refSections
   refSections.addEventListener("click", e => {
+    // The shared #sectionsWrap click handler already toggles every card header.
     const h = e.target.closest("h2.tog");
-    if (h && !e.target.closest("button")){
-      h.parentElement.classList.toggle("collapsed");
-      return;
-    }
+    if (h && !e.target.closest("button")) return;
     const sh = e.target.closest(".ref-shuffle");
     if (sh){ randomizeRefCard(sh.dataset.ref, false); return; }
     const cl = e.target.closest(".ref-clear");
