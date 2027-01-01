@@ -57,14 +57,15 @@ window.PLATFORM_RULES = {
     generic: {
       label: "Generic (any generator)", // Dropdown display name
       currentModel: null,               // Neutral universal output; no external model
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [],
       uncertainties: [],
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Initial modular rule set (unchanged universal formatter).", sources: [] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "universal",
       rules: {
@@ -118,7 +119,7 @@ window.PLATFORM_RULES = {
     gpt: {
       label: "ChatGPT (GPT Image)",
       currentModel: "GPT-Image-2.6 (Flare / Sunburst)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "openai-guide", kind: "prompting", url: "https://developers.openai.com/api/docs/guides/image-prompting", checked: "2026-12-31", status: "verified" }
@@ -127,7 +128,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named GPT-Image-2.6 Flare (fast) and Sunburst (detail/layout); kept ordered prose with Format and Constraints.", sources: ["openai-guide"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "gpt-image-2.6-sunburst",
       rules: {
@@ -165,6 +167,7 @@ window.PLATFORM_RULES = {
         parameters: {
           aspectRatio: { to: "prompt", group: "Format", template: "Use a {orientation}." },
           resolution:  { to: "prompt", group: "Format", template: "{resSentence}" },
+          transparentNote: "Render with a fully transparent background (PNG alpha channel, no solid backdrop or checkerboard).",
           extraFlags: []
         },
         settings: [],
@@ -182,7 +185,7 @@ window.PLATFORM_RULES = {
     gemini: {
       label: "Google Gemini (Nano Banana)",
       currentModel: "Nano Banana 3 (gemini-nano-banana-3)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "google-img", kind: "models", url: "https://ai.google.dev/gemini-api/docs/image-generation", checked: "2026-12-31", status: "verified" },
@@ -193,7 +196,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named Nano Banana 3 (and Nano Banana Pro for complex tasks); added 1K/2K/4K/8K and transparent PNG note.", sources: ["google-img", "google-flow", "flow-help"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "nano-banana-3",
       rules: {
@@ -251,7 +255,7 @@ window.PLATFORM_RULES = {
     midjourney: {
       label: "Midjourney",
       currentModel: "Midjourney V9",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "mj-ver", kind: "models", url: "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version", checked: "2026-12-31", status: "verified" },
@@ -262,7 +266,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Corrected resolution flag hint (--draft/--sd/--hd), mapped resolution to flags, raised idealWords to 180 for V9, noted --thinking and --tile.", sources: ["mj-ver", "mj-params", "mj-res"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "v9",
       rules: {
@@ -317,7 +322,8 @@ window.PLATFORM_RULES = {
               "high": "--hd"
             }
           },
-          extraFlags: ["--raw"]
+          extraFlags: ["--raw"],
+          seed: { to: "suffix", flag: "--seed {value}", min: 0, max: 4294967295 }
         },
         settings: [],
         canvas: { aspectRatios: [], resolutions: ["Draft", "SD", "HD", "1K", "2K", "4K"], onUnsupported: "ignore" }
@@ -333,7 +339,7 @@ window.PLATFORM_RULES = {
     firefly: {
       label: "Adobe Firefly",
       currentModel: "Firefly & Partner Models",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "adobe-gen", kind: "prompting", url: "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/enhance-prompts-to-generate-images.html", checked: "2026-12-31", status: "verified" },
@@ -345,7 +351,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Replaced old left-panel Content Type / Style instructions with the current Generative settings panel (Model, Aspect ratio, Resolution).", sources: ["adobe-gen", "adobe-new"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "firefly-default",
       rules: {
@@ -401,7 +408,7 @@ window.PLATFORM_RULES = {
     ideogram: {
       label: "Ideogram",
       currentModel: "Ideogram 4.6 (Auto default)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "ideo-models", kind: "models", url: "https://docs.ideogram.ai/create/models", checked: "2026-12-31", status: "verified" },
@@ -412,7 +419,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated default to Ideogram 4.6 (positive exclusions, style described in prompt, Magic Prompt On/Off); moved separate Negative Prompt and Style Type presets to legacy ideogram-3.0 profile.", sources: ["ideo-models", "ideo-prompt"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "ideogram-4.6",
       rules: {
@@ -450,6 +458,7 @@ window.PLATFORM_RULES = {
         parameters: {
           aspectRatio: { to: "settings", template: "Aspect ratio: {value}" },
           resolution:  { to: "settings", template: "Resolution: {value}" },
+          seed:        { to: "settings", label: "Seed", min: 0, max: 2147483647 },
           extraFlags: []
         },
         settings: [
@@ -505,7 +514,7 @@ window.PLATFORM_RULES = {
     recraft: {
       label: "Recraft",
       currentModel: "Recraft V4.1",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "recraft-models", kind: "models", url: "https://www.recraft.ai/docs/api-reference/models/overview", checked: "2026-12-31", status: "verified" },
@@ -517,7 +526,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated default to Recraft V4.1 (positive exclusions in prompt, style in prompt or V4 Style reference, _vector model hint for SVGs); moved V3-only controls to recraft-v3 profile.", sources: ["recraft-models", "recraft-v41"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "recraft-v4.1",
       rules: {
@@ -555,6 +565,7 @@ window.PLATFORM_RULES = {
         parameters: {
           aspectRatio: { to: "settings", template: "Aspect ratio: {value}" },
           resolution:  { to: "settings", template: "Resolution: {value}" },
+          seed:        { to: "settings", label: "Seed", min: 0, max: 2147483647 },
           extraFlags: []
         },
         settings: [
@@ -609,7 +620,7 @@ window.PLATFORM_RULES = {
     leonardo: {
       label: "Leonardo.Ai",
       currentModel: "Phoenix 1.0 / Lucid Realism / Lucid Origin",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "leo-models", kind: "models", url: "https://leonardo.ai/models", checked: "2026-12-31", status: "verified" },
@@ -622,7 +633,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Replaced Kino XL and Anime XL with Lucid Realism / Lucid Origin / Phoenix 1.0; added 2,000-character limit from Phoenix & Lucid Origin API docs.", sources: ["leo-models", "leo-phoenix", "leo-lucid"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "phoenix-1.0",
       rules: {
@@ -660,6 +672,7 @@ window.PLATFORM_RULES = {
         parameters: {
           aspectRatio: { to: "settings", template: "Aspect ratio: {value}" },
           resolution:  { to: "settings", template: "Dimensions / Resolution: {value}", fallbackFromAr: "Dimensions: {sdSize}" },
+          seed:        { to: "settings", label: "Seed", min: 0, max: 2147483647 },
           extraFlags: []
         },
         settings: [
@@ -687,7 +700,7 @@ window.PLATFORM_RULES = {
     meta: {
       label: "Meta AI",
       currentModel: "Muse Image 2",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "meta-muse2", kind: "release", url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/", checked: "2026-12-31", status: "verified" }
@@ -698,7 +711,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated model name from Muse Image to Muse Image 2.", sources: ["meta-muse2"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "muse-image-2",
       rules: {
@@ -752,7 +766,7 @@ window.PLATFORM_RULES = {
     krea: {
       label: "Krea",
       currentModel: "Krea 3",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "krea-3", kind: "models", url: "https://www.krea.ai/docs/user-guide/features/krea-3", checked: "2026-12-31", status: "verified" },
@@ -762,7 +776,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Confirmed Krea 3 negative_prompt (1,024-char limit) and native 1K/2K canvas; added >2K resolution note.", sources: ["krea-3", "krea-3-api"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "krea-3",
       rules: {
@@ -827,7 +842,7 @@ window.PLATFORM_RULES = {
     openart: {
       label: "OpenArt",
       currentModel: "Multi-model (GPT Image, Nano Banana, Seedream, Kling, Grok)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "openart-help", kind: "models", url: "https://openart.ai/help", checked: "2026-12-31", status: "verified" }
@@ -838,7 +853,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated model suggestions from legacy FLUX/SDXL to current OpenArt lineup (GPT Image, Nano Banana, Seedream, Kling Image, Grok Imagine) and switched default exclusions to positive framing.", sources: ["openart-help"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "openart-default",
       rules: {
@@ -897,7 +913,7 @@ window.PLATFORM_RULES = {
     picsart: {
       label: "Picsart",
       currentModel: "AI Image Generator / AI Playground",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "picsart-gen", kind: "prompting", url: "https://support.picsart.com/hc/en-us/articles/9242210898589-How-to-use-the-AI-Image-Generator-in-Picsart", checked: "2026-12-31", status: "verified" },
@@ -910,7 +926,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Noted AI Playground multi-model support; kept existing AI Image Generator negative prompt and style preset pending per-model verification.", sources: ["picsart-gen", "picsart-play", "picsart-neg"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "ai-image-generator",
       rules: {
@@ -976,7 +993,7 @@ window.PLATFORM_RULES = {
     flux: {
       label: "FLUX",
       currentModel: "FLUX 3.1 Image",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "bfl-31", kind: "release", url: "https://bfl.ai/blog/flux-3-1", checked: "2026-12-31", status: "verified" },
@@ -989,7 +1006,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Updated to FLUX 3.1 Image, moved FLUX.1 512-token cap to flux-1-legacy profile, added explicit aspect ratio reminder (defaults to 1:1).", sources: ["bfl-31", "bfl-guide", "bfl-tech"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "flux-3.1",
       rules: {
@@ -1052,7 +1070,7 @@ window.PLATFORM_RULES = {
     sd: {
       label: "Stable Diffusion",
       currentModel: "SD 3.5 (plus SDXL)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "sd-35", kind: "models", url: "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", checked: "2026-12-31", status: "verified" },
@@ -1064,7 +1082,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Split into natural-language SD 3.5 default (multi-encoder, no automatic CLIP weights) and legacy SDXL tag/weight profile.", sources: ["sd-35", "sd-core"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "sd-3.5",
       rules: {
@@ -1102,6 +1121,7 @@ window.PLATFORM_RULES = {
         parameters: {
           aspectRatio: { to: "settings", template: "Aspect ratio: {value}" },
           resolution:  { to: "settings", template: "Resolution: {value}", fallbackFromAr: "Resolution: {sdSize}", defaultFallback: "Resolution: 1024 x 1024 (native)" },
+          seed:        { to: "settings", label: "Seed", min: 0, max: 2147483647 },
           extraFlags: []
         },
         settings: [
@@ -1138,7 +1158,7 @@ window.PLATFORM_RULES = {
     grok: {
       label: "Grok (Grok Imagine)",
       currentModel: "Grok Imagine 2.0 (grok-imagine-image-2.0)",
-      revision: 3,
+      revision: 4,
       lastChecked: "2026-12-31",
       sources: [
         { id: "xai-img", kind: "api", url: "https://docs.x.ai/developers/model-capabilities/images/generation", checked: "2026-12-31", status: "verified" }
@@ -1149,7 +1169,8 @@ window.PLATFORM_RULES = {
       changelog: [
         { revision: 1, date: "2026-12-31", summary: "Named grok-imagine-image-2.0 and noted separate API parameters while keeping consumer chat prose format.", sources: ["xai-img"] },
         { revision: 2, date: "2026-12-31", summary: "Added camera category for the Camera Equipment section.", sources: [] },
-        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] }
+        { revision: 3, date: "2026-12-31", summary: "Added reference category and hint for the Reference Image section.", sources: [] },
+        { revision: 4, date: "2026-12-31", summary: "Added v65 verified transparent background and seed rules.", sources: [] }
       ],
       defaultModel: "grok-imagine-2.0",
       rules: {
