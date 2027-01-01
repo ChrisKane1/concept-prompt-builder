@@ -574,6 +574,18 @@
   @media (max-width:760px){
     .lib-tabs button{flex:1 1 0;padding:9px 12px;min-height:42px}
   }
+  /* Avoid spans the first two columns of the section grid above it. */
+  @media (min-width:761px){
+    .sections-wrap{container-type:inline-size;container-name:sections-area}
+    #avoidBox{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 16px;align-items:start}
+    #avoidBox > .avoid-sec{grid-column:1 / -1;min-width:0}
+    @container sections-area (min-width:656px){
+      #avoidBox > .avoid-sec{grid-column:1 / span 2}
+    }
+  }
+  #avoidBox .avoid-grid{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))}
+  #avoidBox .av,#avoidBox .av span{min-width:0;overflow-wrap:anywhere}
+  #avoidBox .avoid-add input{min-width:0}
 </style>
 </head>
 <body>
@@ -1333,7 +1345,6 @@ function build(){
 
   const av = document.createElement("section");
   av.className = "section collapsed avoid-sec";
-  av.style.gridColumn = "1 / -1";
   av.innerHTML = `<h2 class="tog"><span class="ttl"><span class="chev">▸</span><span class="ttl-text" data-tooltip="Avoid (negative prompt)">Avoid (negative prompt)</span><span class="ttl-note">(things you don't want in the image)</span><span class="cnt" id="avoidCnt"></span></span><span class="hbtns"><button class="shuffle" id="avoidAll" data-tooltip="Tick every item">All</button><button class="shuffle" id="avoidNone" data-tooltip="Untick every item">None</button></span></h2>
     <div class="fields"><div class="avoid-grid" id="avoidList"></div>
     <div class="avoid-add"><input type="text" id="avoidNew" placeholder="Add something to avoid, then press Enter"><button class="btn-ghost" id="avoidAdd">Add</button></div></div>`;
