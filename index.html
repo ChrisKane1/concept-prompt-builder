@@ -493,6 +493,50 @@
   .lib-view[hidden]{display:none}
   body.lib-open{overflow:hidden}
   body.lib-open .mobile-bar{display:none}
+  .help-view{position:fixed;top:var(--header-h);left:0;right:0;bottom:0;z-index:67;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+  .help-view[hidden]{display:none}
+  body.help-open{overflow:hidden}
+  body.help-open .mobile-bar{display:none}
+  .help-inner{max-width:1100px;margin:0 auto;padding:20px 24px 64px}
+  .help-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+  .help-head h2{margin:0;font-size:21px;flex:1 1 auto}
+  .help-intro{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5;max-width:740px}
+  .help-index{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:4px;margin:0 0 22px}
+  .help-index a{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:12.5px;line-height:1.2}
+  .help-index a:hover,.help-index a:focus-visible{border-color:#4f7d5c;color:#4f7d5c}
+  body.dark .help-index a:hover,body.dark .help-index a:focus-visible{border-color:#6eb080;color:#8ad09c}
+  .help-index .hi-n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#4f7d5c;color:#fff;font-size:10.5px;font-weight:700;flex:0 0 auto}
+  .help-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:start;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:4px;margin:0 0 16px;scroll-margin-top:16px}
+  .help-step.no-img{grid-template-columns:minmax(0,1fr)}
+  .help-step-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .help-step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#4f7d5c;color:#fff;font-size:13px;font-weight:700;flex:0 0 auto}
+  .help-step h3{margin:0;font-size:16.5px;line-height:1.3}
+  .help-text p{margin:0 0 9px;font-size:13.8px;line-height:1.55;color:var(--ink)}
+  .help-text p:last-child{margin-bottom:0}
+  .help-text ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .help-text li{margin:0 0 4px}
+  .help-media{margin:0;min-width:0}
+  .help-media[hidden]{display:none}
+  .help-img-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--bg);overflow:hidden;cursor:zoom-in}
+  .help-img-btn:hover,.help-img-btn:focus-visible{border-color:#4f7d5c}
+  .help-img-btn img{display:block;width:100%;height:auto}
+  .help-cap{margin:6px 0 0;font-size:12px;color:var(--muted)}
+  .help-tips{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid #4f7d5c;border-radius:4px;margin:22px 0 0;scroll-margin-top:16px}
+  .help-tips h3{margin:0 0 10px;font-size:16px}
+  .help-tips ul{margin:0;padding-left:18px;font-size:13.8px;line-height:1.55}
+  .help-tips li{margin:0 0 6px}
+  .help-tips li:last-child{margin-bottom:0}
+  .help-lightbox{position:fixed;inset:0;z-index:95;background:rgba(10,13,16,.88);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .help-lightbox[hidden]{display:none}
+  .help-lightbox img{max-width:min(1280px,96vw);max-height:92vh;width:auto;height:auto;border-radius:4px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 36px rgba(0,0,0,.6)}
+  .help-lb-close{position:fixed;top:16px;right:18px;padding:6px 12px;border-radius:3px;border:1px solid rgba(255,255,255,.28);background:#252c33;color:#fff;font-size:13px;cursor:pointer}
+  .help-lb-close:hover{background:#343e47}
+  @media (max-width:760px){
+    .help-inner{padding:14px 14px 48px}
+    .help-step{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+    .help-index{padding:10px}
+    .help-index a{font-size:12px;padding:4px 8px}
+  }
   .lib-inner{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
   .lib-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .lib-head h2{margin:0;font-size:20px;flex:1 1 auto}
@@ -891,6 +935,7 @@
 
 <div class="app-menu" id="appMenu" role="menu" aria-label="Menu" hidden>
 <button type="button" role="menuitem" tabindex="-1" id="menuHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
+  <button type="button" role="menuitem" tabindex="-1" id="menuHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg><span>How to use</span></button>
   <div class="menu-divider" role="separator"></div>
   <button type="button" role="menuitem" tabindex="-1" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span><span class="menu-key">Ctrl+Z</span></button>
   <button type="button" role="menuitem" tabindex="-1" id="redoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Redo</span><span class="menu-key">Ctrl+Y</span></button>
@@ -7785,6 +7830,126 @@ document.addEventListener("keydown", e => {
 
   syncDOMFromState();
   syncVisibility(false);
+})();
+
+
+/* ---------- How to use (full-screen help tutorial, v64) ---------- */
+(function initHelpTutorial(){
+  const menuBtn = document.getElementById("menuHelp");
+  if (!menuBtn || document.getElementById("helpView")) return;
+
+  const view = document.createElement("section");
+  view.className = "help-view";
+  view.id = "helpView";
+  view.hidden = true;
+  view.setAttribute("aria-label", "How to use");
+  view.innerHTML = "<div class=\"help-inner\"><div class=\"help-head\"><button type=\"button\" class=\"lib-back\" id=\"helpBack\">Back to builder</button><h2>How to use</h2></div><p class=\"help-intro\">A quick walkthrough of the Image Concept Prompt Builder — from choosing a subject to exporting a finished set of prompts. Click or tap any screenshot to enlarge it.</p><nav class=\"help-index\" aria-label=\"Jump to step\"><a href=\"#help-step-1\"><span class=\"hi-n\">1</span><span>Subject</span></a><a href=\"#help-step-2\"><span class=\"hi-n\">2</span><span>Format</span></a><a href=\"#help-step-3\"><span class=\"hi-n\">3</span><span>Camera</span></a><a href=\"#help-step-4\"><span class=\"hi-n\">4</span><span>Canvas</span></a><a href=\"#help-step-5\"><span class=\"hi-n\">5</span><span>Art Style</span></a><a href=\"#help-step-6\"><span class=\"hi-n\">6</span><span>Mood & Color</span></a><a href=\"#help-step-7\"><span class=\"hi-n\">7</span><span>Specs</span></a><a href=\"#help-step-8\"><span class=\"hi-n\">8</span><span>Avoid</span></a><a href=\"#help-step-9\"><span class=\"hi-n\">9</span><span>Reference</span></a><a href=\"#help-step-10\"><span class=\"hi-n\">10</span><span>Controls</span></a><a href=\"#help-step-11\"><span class=\"hi-n\">11</span><span>Platform</span></a><a href=\"#help-step-12\"><span class=\"hi-n\">12</span><span>Bin & Export</span></a><a href=\"#help-tips\"><span class=\"hi-n\">★</span><span>Tips</span></a></nav><article class=\"help-step\" id=\"help-step-1\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">1</span><h3>Choose a subject</h3></div>\n      <p>Start on the landing grid by picking one of the 22 built-in subjects — from Landscape and Character to Fashion, Food, Product shot, Logo/icon, and Still life/botanical.</p><p>Need something outside the list? Pick <strong>Custom</strong> and type your own subject. Once you are inside the builder, the compact subject strip across the top lets you switch subjects anytime without losing compatible settings.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step01.webp\" data-lb-alt=\"Landing grid with 22 subjects and the Custom tile highlighted.\" aria-label=\"Enlarge screenshot for step 1\">\n        <img src=\"help/step01.webp\" alt=\"Landing grid with 22 subjects and the Custom tile highlighted.\" width=\"1020\" height=\"660\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Click any subject tile on the landing grid (1), or pick Custom (2) to type your own.</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-2\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">2</span><h3>Pick a format</h3></div>\n      <p>Open <strong>Format</strong> to choose the kind of image you want. For subjects that support both artwork and photography, the dropdown is split into <strong>Illustrated</strong> and <strong>Photo</strong> groups, sorted alphabetically, with <strong>Custom</strong> at the bottom.</p><p>Picking a format immediately reveals Art Style, Mood and Lighting, and Color Palette, and gently opens the next empty card so you can keep moving down the row.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step02.webp\" data-lb-alt=\"Subject strip at top and Format dropdown grouped into Illustrated and Photo sections.\" aria-label=\"Enlarge screenshot for step 2\">\n        <img src=\"help/step02.webp\" alt=\"Subject strip at top and Format dropdown grouped into Illustrated and Photo sections.\" width=\"1020\" height=\"620\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Switch subjects in the top strip (1) and pick a format from the Illustrated or Photo groups (2).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-3\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">3</span><h3>Camera Equipment</h3></div>\n      <p>Whenever you pick a photo format, a camera-shot format, or a photographic Art Style, <strong>Camera Equipment</strong> fades in between Format and Canvas.</p><p>Its dropdowns — Camera body, Sensor or film format, Lens, Aperture and depth of field, Shutter and exposure, and Film stock or color profile — automatically tailor their options to your subject and format (such as macro, aerial, portrait, or fashion).</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step03.webp\" data-lb-alt=\"Photo format selected in Format with Camera Equipment card open beside it.\" aria-label=\"Enlarge screenshot for step 3\">\n        <img src=\"help/step03.webp\" alt=\"Photo format selected in Format with Camera Equipment card open beside it.\" width=\"1020\" height=\"520\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Choosing a photo format (1) automatically reveals Camera Equipment (2) with tailored gear options.</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-4\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">4</span><h3>Canvas (aspect ratio and resolution)</h3></div>\n      <p>Use <strong>Canvas</strong> to set the image shape (<strong>Aspect ratio</strong>, from 1:1 square to 16:9 widescreen or 21:9 cinematic) and output size (<strong>Resolution</strong>, from 720p HD up to 8K UHD or maximum available resolution).</p><p>Each image platform automatically formats these settings the way it expects — for example, <code>--ar</code> flags for Midjourney or plain-language framing for prose models.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step04.webp\" data-lb-alt=\"Canvas card showing Aspect ratio and Resolution dropdowns.\" aria-label=\"Enlarge screenshot for step 4\">\n        <img src=\"help/step04.webp\" alt=\"Canvas card showing Aspect ratio and Resolution dropdowns.\" width=\"1020\" height=\"380\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Set your Aspect ratio and Resolution in Canvas (1).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-5\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">5</span><h3>Art Style and clash warnings</h3></div>\n      <p><strong>Art Style</strong> covers Medium, Rendering style, Linework, Shading, Finish, Texture, and Influences. Options are filtered to fit the format you picked — photo formats show photographic styles, while paintings and illustrations show painterly ones.</p><p>If an existing or imported pick clashes with a new format, the builder keeps your choice instead of deleting it and shows a small amber warning banner and <code>!</code> badge on the card so you can keep it or switch.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step05.webp\" data-lb-alt=\"Art Style card showing a clash warning banner when a croquis medium is paired with a fashion photo format.\" aria-label=\"Enlarge screenshot for step 5\">\n        <img src=\"help/step05.webp\" alt=\"Art Style card showing a clash warning banner when a croquis medium is paired with a fashion photo format.\" width=\"1020\" height=\"560\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Art Style (2) filters options to fit your format and flags any conflicting pick with a warning banner (1).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-6\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">6</span><h3>Mood and Lighting, and Color Palette</h3></div>\n      <p><strong>Mood and Lighting</strong> sets the Genre, Atmosphere, and Lighting tailored to your subject — for example, golden hour low sun on a landscape or softbox three-point lighting on a product shot.</p><p><strong>Color Palette</strong> lets you dial in Dominant, Secondary, and Accent colors along with Saturation and Color temperature.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step06.webp\" data-lb-alt=\"Mood and Lighting card and Color Palette card open side by side.\" aria-label=\"Enlarge screenshot for step 6\">\n        <img src=\"help/step06.webp\" alt=\"Mood and Lighting card and Color Palette card open side by side.\" width=\"1020\" height=\"480\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Set Genre, Atmosphere, and Lighting (1) alongside your Color Palette (2).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-7\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">7</span><h3>Subject specs, Scene Details, Composition & Sheet Extras</h3></div>\n      <p>Below the top row, the middle group holds cards tailored to your subject (like Character, Face and Skin, Clothing, or Terrain and Weather), followed by <strong>Scene Details</strong> and <strong>Composition</strong>.</p><p>Options in specs and Composition also adapt to your format — single images hide multi-view turnarounds, and painted portraits hide camera bokeh. When you pick a sheet, turnaround, lineup, blueprint, or sprite-sheet format, <strong>Sheet Extras</strong> appears for margin notes, color swatches, and callouts (and hides cleanly on single-image formats without losing your picks).</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step07.webp\" data-lb-alt=\"Character specs row with Character card and Sheet Extras card expanded.\" aria-label=\"Enlarge screenshot for step 7\">\n        <img src=\"help/step07.webp\" alt=\"Character specs row with Character card and Sheet Extras card expanded.\" width=\"1020\" height=\"640\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Subject-specific spec cards (1) sit in the middle row, with Sheet Extras (2) shown on sheet formats.</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-8\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">8</span><h3>Avoid (negative prompt)</h3></div>\n      <p>Open <strong>Avoid (negative prompt)</strong> at the bottom to list things you do not want in the image. Use the checkboxes or the <strong>All</strong> / <strong>None</strong> buttons for quick toggles, or type your own item and press Enter.</p><p>Each platform formats exclusions the way it supports — negative prompt blocks, <code>--no</code> flags, or positive phrasing for generators without a negative prompt box.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step08.webp\" data-lb-alt=\"Avoid card expanded with built-in checkboxes and custom add input.\" aria-label=\"Enlarge screenshot for step 8\">\n        <img src=\"help/step08.webp\" alt=\"Avoid card expanded with built-in checkboxes and custom add input.\" width=\"1020\" height=\"320\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Tick built-in styles to exclude (1), or type your own items and click Add (2).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-9\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">9</span><h3>Reference Image toggle and cards</h3></div>\n      <p>Using an existing photo or sketch as a starting point? Click <strong>Reference Image</strong> at the end of the subject strip to switch it <strong>ON</strong>.</p><p>Seven muted-blue cards appear between the top row and your subject specs: <strong>Reference Role</strong>, <strong>Influence Strength</strong>, <strong>Keep from Reference</strong>, <strong>Drop / Ignore</strong>, <strong>Change (Keep Similar, Vary)</strong>, <strong>Consistency</strong>, and <strong>Reference Notes</strong>. Turn the tile off anytime to omit reference instructions from your prompt.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step09.webp\" data-lb-alt=\"Reference Image toggle tile switched ON and the muted-blue Reference Image cards revealed.\" aria-label=\"Enlarge screenshot for step 9\">\n        <img src=\"help/step09.webp\" alt=\"Reference Image toggle tile switched ON and the muted-blue Reference Image cards revealed.\" width=\"1020\" height=\"680\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Click the Reference Image tile (1) to toggle the muted-blue Reference Image cards (2).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-10\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">10</span><h3>Section controls, Undo/Redo & Randomize all</h3></div>\n      <p>Every card header has three quick buttons: the <strong>die</strong> randomizes that card, the <strong>X</strong> clears it, and the <strong>padlock</strong> locks it so Randomize and Clear skip it. The icon column on the left side of each row expands/collapses, locks, randomizes, or clears the entire row at once.</p><p>Need a fresh starting point? Click <strong>Randomize all</strong> in the prompt panel — it respects your locks, format filters, and sheet visibility. You can step backward or forward anytime with <strong>Undo</strong> (<code>Ctrl+Z</code>) and <strong>Redo</strong> (<code>Ctrl+Y</code>) in the hamburger menu.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step10.webp\" data-lb-alt=\"Section header buttons, left-side group controls, and the Randomize all button highlighted.\" aria-label=\"Enlarge screenshot for step 10\">\n        <img src=\"help/step10.webp\" alt=\"Section header buttons, left-side group controls, and the Randomize all button highlighted.\" width=\"1040\" height=\"462\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Per-card buttons (1), row-level group buttons (2), and Randomize all (3).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-11\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">11</span><h3>Platform, tabs & prompt options</h3></div>\n      <p>In the prompt panel on the right, pick your <strong>Image generation platform</strong> (Generic, ChatGPT / GPT-Image, Midjourney, Google Flow / Gemini, Adobe Firefly, Grok, Flux, Stable Diffusion, and more) to tailor the syntax and settings.</p><p>Use <strong>Prompt</strong> / <strong>Summary</strong> to switch between the prompt and a plain-English summary of your image. On Generic, toggle <strong>Structured</strong> vs <strong>One paragraph</strong>. Check <strong>Live update</strong> to refresh automatically as you pick options, and <strong>Include avoid list</strong> to include or omit your Avoid items.</p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step11.webp\" data-lb-alt=\"Prompt panel showing Prompt/Summary and Structured/One paragraph tabs, platform selector, and checkboxes.\" aria-label=\"Enlarge screenshot for step 11\">\n        <img src=\"help/step11.webp\" alt=\"Prompt panel showing Prompt/Summary and Structured/One paragraph tabs, platform selector, and checkboxes.\" width=\"460\" height=\"620\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Switch views with the tabs (1), pick a generator (2), and toggle Live update or Include avoid list (3).</figcaption>\n    </figure>\n  </article>\n<article class=\"help-step\" id=\"help-step-12\">\n    <div class=\"help-text\">\n      <div class=\"help-step-head\"><span class=\"help-step-num\">12</span><h3>Copy, Prompt bin & Saved folders</h3></div>\n      <p>Click <strong>Copy prompt</strong> to copy straight to your clipboard, or click <strong>Add to bin</strong> to collect variations while you work. Open the <strong>Bin</strong> button (or <strong>Prompt bin</strong> in the menu) to review everything in full screen.</p><p>Inside the bin you can edit titles, add notes, drag cards to reorder, <strong>Copy all</strong> (with or without titles), export to <strong>.txt</strong>, <strong>PDF</strong>, or <strong>.docx</strong>, or click <strong>Save bin as folder</strong> to keep sets under the <strong>Saved</strong> tab. <em>Note: your bin, saved folders, and recent prompts stay in this browser on this device (local storage).</em></p>\n    </div>\n    <figure class=\"help-media\">\n      <button type=\"button\" class=\"help-img-btn\" data-lb-src=\"help/step12.webp\" data-lb-alt=\"Full-screen Prompt bin showing Bin and Saved tabs, export toolbar, and saved prompt cards.\" aria-label=\"Enlarge screenshot for step 12\">\n        <img src=\"help/step12.webp\" alt=\"Full-screen Prompt bin showing Bin and Saved tabs, export toolbar, and saved prompt cards.\" width=\"1040\" height=\"570\" loading=\"lazy\" onerror=\"const m=this.closest('.help-media');if(m)m.hidden=true;const st=this.closest('.help-step');if(st)st.classList.add('no-img');\">\n      </button>\n      <figcaption class=\"help-cap\">Switch between Bin and Saved (1), export or save as a folder (2), and edit, reorder, or copy cards (3).</figcaption>\n    </figure>\n  </article><aside class=\"help-tips\" id=\"help-tips\"><h3>Tips</h3><ul><li><strong>Hover tooltips:</strong> Rest your pointer over any button, icon, or section title to see a quick label of what it does.</li><li><strong>Animations toggle:</strong> Prefer instant transitions with no fades or auto-open card highlights? Switch <strong>Animations</strong> to <strong>Off</strong> in the hamburger menu.</li><li><strong>Home:</strong> Click <strong>Home</strong> at the top of the hamburger menu anytime to return to the full subject landing grid.</li></ul></aside></div>";
+  document.body.appendChild(view);
+
+  const lb = document.createElement("div");
+  lb.className = "help-lightbox";
+  lb.id = "helpLightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Enlarged screenshot");
+  lb.innerHTML = '<button type="button" class="help-lb-close" id="helpLbClose">Close (Esc)</button><img id="helpLbImg" alt="">';
+  document.body.appendChild(lb);
+
+  let helpOpen = false;
+  let helpReturn = null;
+
+  function closeMenuNow(){
+    const m = document.getElementById("appMenu");
+    const mb = document.getElementById("menuBtn");
+    if (m) m.hidden = true;
+    if (mb) mb.setAttribute("aria-expanded", "false");
+  }
+  function closeLightbox(){
+    if (lb.hidden) return;
+    lb.hidden = true;
+  }
+  function openHelp(){
+    closeMenuNow();
+    if (document.body.classList.contains("sheet-open") && typeof closePromptSheet === "function") closePromptSheet();
+    // If Prompt bin is open, close it first so Help opens cleanly
+    const libBack = document.getElementById("libBack");
+    if (document.body.classList.contains("lib-open") && libBack) libBack.click();
+    if (!helpOpen) helpReturn = document.activeElement;
+    helpOpen = true;
+    const showView = () => {
+      view.hidden = false;
+      document.body.classList.add("help-open");
+      view.scrollTop = 0;
+      if (!document.body.classList.contains("no-anim") && view.animate){
+        view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      }
+      const back = document.getElementById("helpBack");
+      if (back) back.focus({ preventScroll: true });
+    };
+    const mainEl = document.querySelector("main");
+    if (!document.body.classList.contains("no-anim") && mainEl && mainEl.animate && view.hidden){
+      const a = mainEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-in" });
+      a.onfinish = showView;
+    } else {
+      showView();
+    }
+  }
+  function closeHelp(){
+    if (!helpOpen) return;
+    closeLightbox();
+    helpOpen = false;
+    const finishClose = () => {
+      view.hidden = true;
+      document.body.classList.remove("help-open");
+      const mainEl = document.querySelector("main");
+      if (!document.body.classList.contains("no-anim") && mainEl && mainEl.animate){
+        mainEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      }
+      if (helpReturn && helpReturn.focus && helpReturn.isConnected) helpReturn.focus({ preventScroll: true });
+    };
+    if (!document.body.classList.contains("no-anim") && view.animate && !view.hidden){
+      const a = view.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in" });
+      a.onfinish = finishClose;
+    } else {
+      finishClose();
+    }
+  }
+
+  menuBtn.addEventListener("click", openHelp);
+  view.addEventListener("click", e => {
+    if (e.target.closest("#helpBack")){ closeHelp(); return; }
+    const imgBtn = e.target.closest(".help-img-btn");
+    if (imgBtn){
+      const img = document.getElementById("helpLbImg");
+      img.src = imgBtn.dataset.lbSrc || "";
+      img.alt = imgBtn.dataset.lbAlt || "";
+      lb.hidden = false;
+      document.getElementById("helpLbClose").focus({ preventScroll: true });
+      return;
+    }
+    const link = e.target.closest(".help-index a");
+    if (link){
+      e.preventDefault();
+      const target = view.querySelector(link.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: document.body.classList.contains("no-anim") ? "instant" : "smooth", block: "start" });
+    }
+  });
+  lb.addEventListener("click", e => {
+    if (e.target === lb || e.target.closest("#helpLbClose")) closeLightbox();
+  });
+  const homeBtn = document.getElementById("menuHome");
+  if (homeBtn) homeBtn.addEventListener("click", () => { if (helpOpen) closeHelp(); }, true);
+
+  document.addEventListener("keydown", e => {
+    if (!helpOpen) return;
+    if (e.key === "Escape"){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!lb.hidden) closeLightbox();
+      else closeHelp();
+    }
+  }, true);
 })();
 
 </script>
