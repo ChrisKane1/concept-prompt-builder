@@ -1111,7 +1111,7 @@ function subjectChosen(){
   return !!st.value;
 }
 const PHOTO_STYLE_RE = /photograph|photo\b|film portrait|35mm film/i;
-function isPhotoFormat(){
+function isPhotoFormatLegacy(){
   const f = sel("image_type", 1);
   if (!f || !f.value) return false;
   if (f.value === CUSTOM){
@@ -1123,6 +1123,35 @@ function isPhotoFormat(){
   const opts = fieldOptions(field, currentType) || [];
   const low = f.value.toLowerCase();
   return opts.some(o => typeof o !== "string" && o.photo && o.value.toLowerCase() === low);
+}
+// v61: additional photographic format wording. Legacy matches always keep their original behavior.
+function normalizedPhotoFormat(text){
+  return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function currentFormatText(){
+  const f = sel("image_type", 1);
+  if (!f || !f.value) return "";
+  if (f.value === CUSTOM){ const c = cus("image_type", 1); return c ? c.value : ""; }
+  return f.value;
+}
+const BROADER_PHOTO_WORDS = /\b(?:photos?|photographs?|photography|photographic|shots?|pack ?shots?|head ?shots?|mug ?shots?|snap ?shots?|pics?|pictures?|polaroids?|selfies?|dslrs?|instax|daguerreotypes?|tintypes?|ambrotypes?|candid|film stills?|film portraits?|(?:35 ?mm|120|analog|analogue|medium format) film|disposable cameras?|mirrorless camera|(?:taken|captured|shot) (?:with|on|by) (?:a |an )?camera|camera captures?)\b/;
+const BROADER_STRONG_PHOTO = /\b(?:dslrs?|polaroids?|instax|daguerreotypes?|tintypes?|ambrotypes?|(?:35 ?mm|120|analog|analogue|medium format) film|disposable cameras?|(?:taken|captured|shot) (?:with|on|by) (?:a |an )?(?:dslr |film )?camera)\b/;
+const BROADER_NONPHOTO_PHRASES = /\b(?:picture ?books?|picture perfect|motion pictures?|moving pictures?|silent pictures?|picture frames?|big picture|picture language|screen ?shots?|screen ?caps?|screen ?captures?|screen ?grabs?|shot glass(?:es)?|espresso shots?|(?:tequila|whiskey|vodka|liquor) shots?|shots? of (?:espresso|tequila|whiskey|vodka|liquor)|shot ?puts?|gun shots?|one shot comics?)\b/g;
+const BROADER_SCREEN_CONTEXT = /\b(?:screen ?shots?|screen ?caps?|screen ?captures?|screen ?grabs?|screen ?prints?|ui|gui|ux|hud|user interfaces?|mock ?ups?|wire ?frames?|game ?play|in game|video games?|game screens?|title screens?)\b/;
+const BROADER_ART_CONTEXT = /\b(?:story ?boards?|story ?boarded|animatics?|illustrat(?:e|ed|es|ion|ions|ive)|illustrators?|paint(?:s|ed|ing|ings|erly)?|paintings?|draw(?:n|ing|ings|s)?|sketch(?:es|ed|book|books)?|render(?:s|ed|ing|ings)?|cgi|3d|3 d|anime|manga|cartoons?|cartoonish|comics?|comic books?|water ?colou?rs?|gouache|acrylics?|oil on canvas|charcoal|pencil|ink(?:ed)?|engrav(?:ed|ing|ings)|etchings?|linocuts?|woodcuts?|vectors?|pixel(?:ated|s)?|sprites?|concept art|doodles?|cel ?shaded|crayons?|pastels?|murals?|blueprints?|diagrams?|isometric|low poly|claymation|stop motion animation|animated|animation)\b/;
+
+function isBroaderPhotoText(text){
+  const t = normalizedPhotoFormat(text);
+  if (!t) return false;
+  const remaining = t.replace(BROADER_NONPHOTO_PHRASES, " ");
+  if (!BROADER_PHOTO_WORDS.test(remaining)) return false;
+  if (BROADER_STRONG_PHOTO.test(remaining)) return true;
+  if (BROADER_SCREEN_CONTEXT.test(t) || BROADER_ART_CONTEXT.test(t)) return false;
+  return true;
+}
+function isPhotoFormat(){
+  if (isPhotoFormatLegacy()) return true;
+  return isBroaderPhotoText(currentFormatText());
 }
 function photoArtStyleValues(){
   const sec = SEC_BY_KEY.art_style;
@@ -2310,9 +2339,44 @@ function cameraProfileKey(){
     const byFmt = FORMAT_PROFILE[fmt.value.toLowerCase()];
     if (byFmt) return byFmt;
   }
+  if (!isPhotoFormatLegacy() && fmt && fmt.value && isBroaderPhotoText(currentFormatText())){
+    return broaderFormatProfile(currentFormatText());
+  }
   const byArt = profileKeyFromArtStyles(photoArtStyleValues());
   if (byArt) return byArt;
   return SUBJECT_CAMERA_PROFILE[currentType] || "stilllife";
+}
+const BROADER_FORMAT_PROFILE = {
+  "lifestyle editorial product shot": "product",
+  "clean e commerce packshot": "product",
+  "clean e commerce pack shot": "product",
+  "macro material detail shot": "macro"
+};
+function broaderFormatProfile(text){
+  const t = normalizedPhotoFormat(text);
+  if (BROADER_FORMAT_PROFILE[t]) return BROADER_FORMAT_PROFILE[t];
+  const subject = String(currentType || "").toLowerCase();
+  if (/\b(?:macro|macros|extreme close up|microscopic)\b/.test(t)) return "macro";
+  if (/\b(?:underwater|under water|scuba)\b/.test(t)) return "underwater";
+  if (/\b(?:aerial|drone|drones|birds eye|bird s eye)\b/.test(t)) return "aerial";
+  if (/\b(?:long exposures?|light trails)\b/.test(t)) return "longexp";
+  if (/\b(?:night ?time|night)\b/.test(t) && (subject === "cityscape" || /\b(?:city|cityscape|skyline|street)\b/.test(t))) return "nightcity";
+  if (/\b(?:food|foods|culinary|plated|dishes|dessert|desserts|meals?|cookbook|recipes?|cocktails?|drinks?|beverages?|coffee|cake|restaurant table)\b/.test(t)) return "food";
+  if (/\b(?:fashion|lookbooks?|runway|editorial outfit|street style|outfit)\b/.test(t)) return "fashion";
+  if (/\b(?:pets?|dogs?|cats?|puppy|puppies|kittens?)\b/.test(t)) return "pet";
+  if (/\bwildlife\b/.test(t)) return "wildlife";
+  if (/\b(?:products?|pack ?shots?|e ?commerce|catalog(?:ue)?|advertising|advert|merchandise|merch|packaging|props?|jewelry|jewellery)\b/.test(t)) return subject === "food" && !/\b(?:pack ?shots?|products?)\b/.test(t) ? "food" : "product";
+  if (/\b(?:head ?shots?|mug ?shots?|portraits?|selfies?|people|family|wedding|group|profile picture|profile pic)\b/.test(t)) return "portrait";
+  if (/\b(?:interiors?|rooms?|real estate)\b/.test(t)) return "interior";
+  if (/\b(?:architecture|architectural|buildings?|facades?)\b/.test(t)) return "architecture";
+  if (/\b(?:automotive|cars?|vehicles?|motorcycles?|trucks?)\b/.test(t)) return "vehicle";
+  if (/\b(?:city|cityscape|cities|street|streets|skyline|urban)\b/.test(t)) return "city";
+  if (/\b(?:seascape|sea|ocean|coastal|coast|beach|maritime|marine)\b/.test(t)) return "seascape";
+  if (/\b(?:telescope|deep sky)\b/.test(t)) return "space";
+  if (/\b(?:space|spacecraft|planetary|galaxy|galaxies|stars|star trails|night sky|milky way)\b/.test(t)) return "spacewide";
+  if (/\b(?:landscape|landscapes|mountains?|forest|nature)\b/.test(t)) return "landscape";
+  if (/\b(?:still life|still lifes|botanical|flowers?|floral)\b/.test(t)) return "stilllife";
+  return SUBJECT_CAMERA_PROFILE[currentType] || SUBJECT_CAMERA_PROFILE[subject] || "stilllife";
 }
 function cameraProfile(){
   const key = cameraProfileKey();
